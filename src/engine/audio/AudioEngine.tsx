@@ -1,0 +1,169 @@
+import React from "react";
+import { Audio, interpolate, staticFile, useVideoConfig } from "remotion";
+
+export interface BgmDropout {
+  /** Timeline start time (in seconds) when BGM dips to near-silence */
+  startSec: number;
+  /** Timeline end time (in seconds) when BGM swells smoothly back in */
+  endSec: number;
+  /** Minimum volume during dropout (default 0.008 — near-silence) */
+  dipVolume?: number;
+  /** Fade ramp duration in seconds (default 0.18s) */
+  rampSec?: number;
+}
+
+export interface AudioEngineProps {
+  /** Path relative to public/ for hero voiceover (e.g., "my-slug/voiceover.mp3") */
+  voiceoverSrc?: string;
+  /** Voiceover volume (locked >= 1.0 so hero speech is always full clarity) */
+  voiceoverVolume?: number;
+  /** Adjustable voiceover speed between 1.0 and 1.12 (default 1.06) */
+  playbackRate?: number;
+  /** Preserve original vocal pitch when sped up (default true) */
+  preservePitch?: boolean;
+  /** Explicit path relative to public/ for dark investigative BGM (no fallback track) */
+  bgmSrc?: string;
+  /** Soft BGM bed volume (-20dB to -24dB -> ~0.06 to 0.10, default 0.08) */
+  bgmVolume?: number;
+  /** Windows where BGM dips to near-silence right before major twists or takeaway */
+  dropouts?: BgmDropout[];
+  /** Loop BGM cleanly if shorter than composition (default true) */
+  bgmLoop?: boolean;
+  /** Seamless loop tail mode (keeps BGM active to final frame instead of fading to 0) */
+  seamlessLoop?: boolean;
+}
+
+const DEFAULT_PLAYBACK_RATE = 1.06;
+const MIN_PLAYBACK_RATE = 1.0;
+const MAX_PLAYBACK_RATE = 1.12;
+const DEFAULT_BGM_VOLUME = 0.08;
+const MAX_BGM_VOLUME = 0.11;
+
+export const clampPlaybackRate = (rate?: number): number => {
+  if (typeof rate !== "number" || Number.isNaN(rate)) {
+    return DEFAULT_PLAYBACK_RATE;
+  }
+  return Math.min(MAX_PLAYBACK_RATE, Math.max(MIN_PLAYBACK_RATE, rate));
+};
+
+/**
+ * Automatically computes composition duration in frames to match sped-up voiceover length.
+ */
+export const calculateSpedDurationFrames = (
+  rawAudioDurationSec: number,
+  fps = 60,
+  playbackRate = DEFAULT_PLAYBACK_RATE,
+  tailPaddingFrames = 0
+): number => {
+  const safeRate = clampPlaybackRate(playbackRate);
+  const spedSeconds = Math.max(0.1, rawAudioDurationSec / safeRate);
+  return Math.ceil(spedSeconds * fps) + tailPaddingFrames;
+};
+
+/**
+ * Maps a raw voiceover timestamp (seconds) into the sped-up timeline frame index.
+ */
+export const rawAudioSecToFrame = (
+  rawAudioSec: number,
+  fps = 60,
+  playbackRate = DEFAULT_PLAYBACK_RATE
+): number => {
+  const safeRate = clampPlaybackRate(playbackRate);
+  return Math.round((rawAudioSec / safeRate) * fps);
+};
+
+const resolveAssetSrc = (src: string): string => {
+  const trimmed = src.trim();
+  if (/^https?:\/\//i.test(trimmed) || trimmed.startsWith("/")) {
+    return trimmed;
+  }
+  return staticFile(trimmed);
+};
+
+/**
+ * Master Documentary Audio Engine:
+ * - Hero voiceover at 100% volume with configurable playbackRate (1.0 - 1.12, default 1.06)
+ * - Dark investigative BGM underscore mixed cleanly at -18dB..-22dB (~0.10 - 0.12)
+ * - Automated dropout ducking windows that dip BGM before twists and swell back smoothly
+ */
+export const AudioEngine: React.FC<AudioEngineProps> = ({
+  voiceoverSrc,
+  voiceoverVolume = 1.0,
+  playbackRate = DEFAULT_PLAYBACK_RATE,
+  preservePitch = true,
+  bgmSrc,
+  bgmVolume = DEFAULT_BGM_VOLUME,
+  dropouts = [],
+  bgmLoop = true,
+  seamlessLoop = false,
+}) => {
+  const { fps, durationInFrames } = useVideoConfig();
+
+  const safeRate = clampPlaybackRate(playbackRate);
+  // Voiceover is ALWAYS >= 1.0 (100% full clarity; never lowered)
+  const safeVoiceVol = Math.min(1.5, Math.max(1.0, voiceoverVolume));
+  // BGM is strictly capped low (<= 0.11, default 0.08) so speech stays dominant
+  const baseVol = Math.min(MAX_BGM_VOLUME, Math.max(0.03, bgmVolume));
+
+  const getBgmVolume = (frame: number): number => {
+    const tSec = frame / fps;
+    const totalSec = durationInFrames / fps;
+
+    // Gentle intro ramp (0.2s) and optional tail fade (0.45s when not seamless)
+    let envMultiplier = 1;
+    if (tSec < 0.2) {
+      envMultiplier *= interpolate(tSec, [0, 0.2], [0.25, 1], {
+        extrapolateLeft: "clamp",
+        extrapolateRight: "clamp",
+      });
+    }
+    if (!seamlessLoop && totalSec > 0.6 && tSec > totalSec - 0.45) {
+      envMultiplier *= interpolate(tSec, [totalSec - 0.45, totalSec], [1, 0], {
+        extrapolateLeft: "clamp",
+        extrapolateRight: "clamp",
+      });
+    }
+
+    // Apply all dropout dips cleanly (lowest active dip wins)
+    let currentVol = baseVol * envMultiplier;
+    for (const drop of dropouts) {
+      const ramp = Math.max(0.05, drop.rampSec ?? 0.18);
+      const dip = Math.max(0, drop.dipVolume ?? 0.008);
+      const s = drop.startSec;
+      const e = Math.max(s + 0.05, drop.endSec);
+
+      if (tSec >= s - ramp && tSec <= e + ramp) {
+        const dropMult = interpolate(
+          tSec,
+          [s - ramp, s, e, e + ramp],
+          [baseVol, dip, dip, baseVol],
+          { extrapolateLeft: "clamp", extrapolateRight: "clamp" }
+        );
+        currentVol = Math.min(currentVol, dropMult * envMultiplier);
+      }
+    }
+
+    return Math.max(0, Math.min(MAX_BGM_VOLUME, currentVol));
+  };
+
+  return (
+    <>
+      {voiceoverSrc && (
+        <Audio
+          src={resolveAssetSrc(voiceoverSrc)}
+          volume={safeVoiceVol}
+          playbackRate={safeRate}
+          preservePitch={preservePitch}
+        />
+      )}
+
+      {bgmSrc && (
+        <Audio
+          src={resolveAssetSrc(bgmSrc)}
+          volume={getBgmVolume}
+          loop={bgmLoop}
+        />
+      )}
+    </>
+  );
+};

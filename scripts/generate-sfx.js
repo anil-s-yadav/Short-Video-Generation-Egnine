@@ -1,0 +1,254 @@
+#!/usr/bin/env node
+/**
+ * Generates clean, subtle synthesized physical foley MP3 files in public/sfx/
+ * for any missing entries required by src/engine/audio/sfxMap.ts.
+ * Existing files in public/sfx/ are preserved untouched.
+ */
+const fs = require("node:fs");
+const path = require("node:path");
+const { execFileSync } = require("node:child_process");
+
+const ROOT = path.resolve(__dirname, "..");
+const SFX_DIR = path.join(ROOT, "public", "sfx");
+const FFMPEG = path.join(
+  ROOT,
+  "node_modules",
+  "@remotion",
+  "compositor-win32-x64-msvc",
+  "ffmpeg.exe"
+);
+
+const SAMPLE_RATE = 44100;
+
+function writeWav(filePath, samples) {
+  const numSamples = samples.length;
+  const buffer = Buffer.alloc(44 + numSamples * 2);
+
+  buffer.write("RIFF", 0);
+  buffer.writeUInt32LE(36 + numSamples * 2, 4);
+  buffer.write("WAVE", 8);
+  buffer.write("fmt ", 12);
+  buffer.writeUInt32LE(16, 16); // PCM
+  buffer.writeUInt16LE(1, 20); // Linear PCM
+  buffer.writeUInt16LE(1, 22); // Mono
+  buffer.writeUInt32LE(SAMPLE_RATE, 24);
+  buffer.writeUInt32LE(SAMPLE_RATE * 2, 28);
+  buffer.writeUInt16LE(2, 32);
+  buffer.writeUInt16LE(16, 34);
+  buffer.write("data", 36);
+  buffer.writeUInt32LE(numSamples * 2, 40);
+
+  for (let i = 0; i < numSamples; i++) {
+    const clamped = Math.max(-1, Math.min(1, samples[i]));
+    buffer.writeInt16LE(Math.round(clamped * 32767), 44 + i * 2);
+  }
+  fs.writeFileSync(filePath, buffer);
+}
+
+// Deterministic PRNG for repeatable organic noise
+function createRng(seed = 42) {
+  let s = seed;
+  return () => {
+    s = (s * 1664525 + 1013904223) >>> 0;
+    return (s / 4294967296) * 2 - 1;
+  };
+}
+
+function makeSamples(durationSec, fn) {
+  const len = Math.floor(durationSec * SAMPLE_RATE);
+  const arr = new Float32Array(len);
+  const rng = createRng(Math.round(durationSec * 10000));
+  for (let i = 0; i < len; i++) {
+    const t = i / SAMPLE_RATE;
+    arr[i] = fn(t, durationSec, rng, i, arr);
+  }
+  // Smooth micro fade-in/out to guarantee zero DC click
+  const fadeSamples = Math.min(Math.floor(0.004 * SAMPLE_RATE), Math.floor(len / 4));
+  for (let i = 0; i < fadeSamples; i++) {
+    const g = i / fadeSamples;
+    arr[i] *= g;
+    arr[len - 1 - i] *= g;
+  }
+  return arr;
+}
+
+const GENERATORS = {
+  // 1. SplitFlapCounter -> mechanical plastic/card flap snap
+  "flip-click.mp3": () => {
+    let lp = 0;
+    return makeSamples(0.055, (t, _d, rng) => {
+      const env = Math.exp(-t * 95);
+      const body = Math.sin(2 * Math.PI * (650 * Math.exp(-t * 45) + 180) * t) * 0.35;
+      lp = lp * 0.55 + rng() * 0.45;
+      return (body + lp * 0.5) * env * 0.55;
+    });
+  },
+
+  // 2. FlipCalendar3D -> soft crisp paper page turn
+  "page-flip.mp3": () => {
+    let prev = 0;
+    let lp = 0;
+    return makeSamples(0.24, (t, d, rng) => {
+      const bell = Math.sin((Math.PI * t) / d);
+      const env = Math.pow(bell, 0.7) * Math.exp(-Math.max(0, t - 0.08) * 10);
+      const n = rng();
+      const hp = n - prev * 0.85;
+      prev = n;
+      lp = lp * 0.6 + hp * 0.4;
+      const flutter = 0.7 + 0.3 * Math.sin(2 * Math.PI * 26 * t);
+      return lp * env * flutter * 0.65;
+    });
+  },
+
+  // 3. ForegroundSlide -> subtle airy whoosh
+  "soft-whoosh.mp3": () => {
+    let lp1 = 0;
+    let lp2 = 0;
+    return makeSamples(0.3, (t, d, rng) => {
+      const env = Math.pow(Math.sin((Math.PI * t) / d), 1.4);
+      const alpha = 0.08 + 0.14 * Math.sin((Math.PI * t) / d);
+      const raw = rng();
+      lp1 = lp1 + alpha * (raw - lp1);
+      lp2 = lp2 + alpha * 0.7 * (lp1 - lp2);
+      return (lp1 - lp2) * env * 1.4 * 0.42;
+    });
+  },
+
+  // 4. RubberStamp -> heavy tactile desk thud + crisp contact tap
+  "stamp-thud.mp3": () => {
+    return makeSamples(0.22, (t, _d, rng) => {
+      const lowEnv = Math.exp(-t * 28);
+      const freq = 48 + 75 * Math.exp(-t * 55);
+      const thump = Math.sin(2 * Math.PI * freq * t) * lowEnv * 0.75;
+      const snapEnv = Math.exp(-t * 140);
+      const snap = (Math.sin(2 * Math.PI * 1150 * t) * 0.3 + rng() * 0.45) * snapEnv;
+      return (thump + snap) * 0.65;
+    });
+  },
+
+  // 5. PinnedCard -> crisp corkboard pushpin click
+  "pin-click.mp3": () => {
+    return makeSamples(0.08, (t, _d, rng) => {
+      const env = Math.exp(-t * 85);
+      const ping =
+        Math.sin(2 * Math.PI * 2900 * t) * 0.35 +
+        Math.sin(2 * Math.PI * 4400 * t) * 0.25;
+      const cork = Math.sin(2 * Math.PI * 220 * t) * Math.exp(-t * 60) * 0.4;
+      const transient = rng() * Math.exp(-t * 220) * 0.35;
+      return (ping * env + cork + transient) * 0.48;
+    });
+  },
+
+  // 6. LaserScanReveal -> subtle clean optical scan sweep
+  "laser-sweep.mp3": () => {
+    return makeSamples(0.6, (t, d) => {
+      const norm = t / d;
+      const env = Math.sin(Math.PI * norm) * 0.35;
+      const f = 360 + norm * 520;
+      const s1 = Math.sin(2 * Math.PI * f * t);
+      const s2 = Math.sin(2 * Math.PI * (f * 1.5) * t) * 0.25;
+      return (s1 + s2) * env * 0.4;
+    });
+  },
+
+  // 7. IconRatioBar -> soft bubble pop
+  "ui-pop.mp3": () => {
+    return makeSamples(0.085, (t) => {
+      const env = Math.exp(-t * 52);
+      const f = 420 + 480 * (1 - Math.exp(-t * 45));
+      return Math.sin(2 * Math.PI * f * t) * env * 0.45;
+    });
+  },
+
+  // 8. IconRatioBar finish -> warm crystal ding
+  "success-ding.mp3": () => {
+    return makeSamples(0.65, (t) => {
+      const e1 = Math.exp(-t * 6.5);
+      const e2 = Math.exp(-t * 11);
+      const tone =
+        Math.sin(2 * Math.PI * 880 * t) * e1 * 0.5 +
+        Math.sin(2 * Math.PI * 1318.5 * t) * e2 * 0.3 +
+        Math.sin(2 * Math.PI * 1760 * t) * e2 * 0.15;
+      return tone * 0.5;
+    });
+  },
+
+  // 9. SocialCTA -> crisp soft keystroke tap
+  "typing.mp3": () => {
+    let lp = 0;
+    return makeSamples(0.06, (t, _d, rng) => {
+      const env = Math.exp(-t * 115);
+      lp = lp * 0.45 + rng() * 0.55;
+      const tick = Math.sin(2 * Math.PI * 1950 * t) * 0.3;
+      return (lp * 0.55 + tick) * env * 0.45;
+    });
+  },
+
+  // 10. SocialCTA -> two-note clean message pop
+  "notif-pop.mp3": () => {
+    return makeSamples(0.24, (t) => {
+      if (t < 0.09) {
+        const e = Math.exp(-t * 32);
+        return Math.sin(2 * Math.PI * 587.33 * t) * e * 0.45;
+      }
+      const t2 = t - 0.09;
+      const e2 = Math.exp(-t2 * 18);
+      return Math.sin(2 * Math.PI * 880 * t2) * e2 * 0.48;
+    });
+  },
+
+  // 11. SocialCTA -> crisp micro mouse click
+  "mouse-click.mp3": () => {
+    return makeSamples(0.055, (t, _d, rng) => {
+      const e = Math.exp(-t * 130);
+      const click = Math.sin(2 * Math.PI * 3200 * t) * 0.45 + rng() * 0.4;
+      const release =
+        t > 0.022 ? Math.sin(2 * Math.PI * 2400 * (t - 0.022)) * Math.exp(-(t - 0.022) * 140) * 0.25 : 0;
+      return (click * e + release) * 0.48;
+    });
+  },
+
+  // 12. SocialCTA -> bright positive chime chord
+  "chime.mp3": () => {
+    return makeSamples(0.7, (t) => {
+      const e1 = Math.exp(-t * 5.2);
+      const e2 = Math.exp(-Math.max(0, t - 0.05) * 5.5);
+      const e3 = Math.exp(-Math.max(0, t - 0.1) * 6.0);
+      const c5 = Math.sin(2 * Math.PI * 523.25 * t) * e1 * 0.35;
+      const e5 = t > 0.05 ? Math.sin(2 * Math.PI * 659.25 * (t - 0.05)) * e2 * 0.32 : 0;
+      const g5 = t > 0.1 ? Math.sin(2 * Math.PI * 783.99 * (t - 0.1)) * e3 * 0.32 : 0;
+      return (c5 + e5 + g5) * 0.5;
+    });
+  },
+};
+
+fs.mkdirSync(SFX_DIR, { recursive: true });
+
+if (!fs.existsSync(FFMPEG)) {
+  console.error(`FFmpeg not found at: ${FFMPEG}`);
+  process.exit(1);
+}
+
+let created = 0;
+let skipped = 0;
+
+for (const [filename, synthesize] of Object.entries(GENERATORS)) {
+  const targetMp3 = path.join(SFX_DIR, filename);
+  if (fs.existsSync(targetMp3)) {
+    skipped++;
+    continue;
+  }
+  const tmpWav = path.join(SFX_DIR, filename.replace(/\.mp3$/i, ".tmp.wav"));
+  const samples = synthesize();
+  writeWav(tmpWav, samples);
+  execFileSync(
+    FFMPEG,
+    ["-y", "-loglevel", "error", "-i", tmpWav, "-codec:a", "libmp3lame", "-qscale:a", "4", targetMp3],
+    { stdio: "inherit" }
+  );
+  fs.unlinkSync(tmpWav);
+  console.log(`Generated placeholder SFX: public/sfx/${filename}`);
+  created++;
+}
+
+console.log(`SFX check complete: ${created} generated, ${skipped} existing preserved.`);

@@ -16,6 +16,11 @@ import { VideoProjectConfig } from "./types";
 import { DemoNoirShort } from "./scenes/demo-noir/DemoNoirShort";
 import { DemoNoirThumb } from "./compositions/DemoNoirThumb";
 import { DEMONOIR_FPS, DEMONOIR_TOTAL_FRAMES } from "./scenes/demo-noir/captionsConfig";
+import {
+  ENGINE_SHOWCASE_FPS,
+  ENGINE_SHOWCASE_FRAMES,
+  EngineShowcase,
+} from "./videos/engine-showcase/EngineShowcase";
 // __AUTO_EPISODE_IMPORTS__
 
 export const RemotionRoot: React.FC = () => {
@@ -27,6 +32,15 @@ export const RemotionRoot: React.FC = () => {
 
   return (
     <>
+      {/* --- Reusable 2.5D Shorts Engine Showcase (1080x1920, 60fps, 10s) --- */}
+      <Composition
+        id="EngineShowcase"
+        component={EngineShowcase}
+        durationInFrames={ENGINE_SHOWCASE_FRAMES}
+        fps={ENGINE_SHOWCASE_FPS}
+        width={1080}
+        height={1920}
+      />
       {/* --- Episode: Doctor Doom Mask Mystery Short (1080x1920, 60fps) --- */}
       <Composition
         id="DoomMaskShort"
