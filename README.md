@@ -1,0 +1,136 @@
+# Remotion YouTube Video Production Engine
+
+A programmatic YouTube Shorts (`1080x1920`, `9:16`) and horizontal video (`1920x1080`) production engine built with **Remotion + React + TypeScript**. Includes broadcast-grade compositions (`DoomMaskShort`, `LastGtaShort`), native React/SVG paper-cutout components, word-synced viral captions, and an **incremental scene-cached renderer** so small edits take minutes instead of 30+ minutes.
+
+---
+
+## 1. Quick Setup on a New PC
+
+### Prerequisites
+- **Node.js 18+** (LTS recommended)
+- **Git**
+
+*(FFmpeg and headless Chromium are bundled automatically by Remotion during `npm install` — no manual FFmpeg or Chrome setup required.)*
+
+### Clone & Run (3 Commands)
+```bash
+git clone <your-github-repo-url>
+cd Video
+npm install
+```
+
+Start the interactive Remotion Studio preview:
+```bash
+npm run dev
+```
+Open `http://localhost:3000` in your browser to scrub timelines, inspect scenes, and preview audio/captions live.
+
+---
+
+## 2. How It Works (Architecture & Mechanism)
+
+```text
+Video/
+├── public/                     # Media assets (voiceover.mp3, BGM, B-roll .mp4, SFX)
+│   ├── sfx/                    # Shared sound effects (whoosh, stamp, etc.)
+│   ├── doom-mask/              # Assets for DoomMaskShort
+│   └── last-gta/               # Assets for LastGtaShort
+├── src/
+│   ├── Root.tsx                # Registers all Remotion <Composition> & <Still> targets
+│   ├── components/             # Shared UI: DynamicCaptions, RetentionPolish, AudioLayer, paper/ cutouts
+│   ├── compositions/           # DoomMaskThumb, LastGtaShort, LastGtaThumb, YouTubeShort
+│   └── scenes/doom-mask/       # 8 timed scenes + captionsConfig.ts for DoomMaskShort
+├── scripts/
+│   ├── smart-render.js         # Incremental scene-cached renderer (npm run render:doom)
+│   ├── transcribe-captions.js  # Auto speech-burst & caption timing generator (npm run transcribe)
+│   ├── slice-broll.js          # Fast-seek short-GOP B-roll proxy slicer (npm run slice:broll)
+│   ├── new-episode.js          # One-command episode + thumbnail scaffold (npm run new:episode)
+│   └── measure-audio.js        # Audio duration & pause detector
+├── remotion.config.ts          # Default codec (h264), CRF (18), image format (jpeg)
+└── out/                        # Final rendered .mp4 / .png outputs (git-ignored)
+```
+
+### Rendering Mechanism
+- **Standard Remotion Render:** Bundles `src/index.ts`, renders frames across concurrent headless Chromium tabs, mixes audio tracks (`voiceover.mp3` at `100%`, ducked BGM, and frame-synced SFX), and encodes H.264 + AAC `.mp4`.
+- **Incremental Scene-Cached Render (`scripts/smart-render.js`):**
+  1. Hashes each scene file (`Scene1_HookDeal.tsx` .. `Scene8_MasterstrokeVote.tsx`) together with shared components in `src/components/`.
+  2. **Re-renders only modified scenes** as video-only `.mp4` segments inside `.render-cache/doom-mask/` using `--x264-preset=veryfast --concurrency=4 --gl=angle`. Unchanged scenes are reused in `0s`.
+  3. Mixes the master audio track (`audio.aac`) in ~5 seconds.
+  4. Concatenates cached scene segments and muxes audio into `out/doom-mask-short.mp4` via `ffmpeg -c copy` in ~2 seconds.
+  5. Uses `.remotion-tmp/` inside the project folder so `C:\` temp space never runs low.
+
+---
+
+## 3. Step-by-Step Usage
+
+### Preview in Studio
+```bash
+npm run dev
+```
+
+### Fast Incremental Render (`DoomMaskShort`)
+Auto-detect changed scenes, render only those, and mux final MP4:
+```bash
+npm run render:doom
+```
+
+Force re-render only specific scene(s) (e.g. Scene 2, or Scenes 2 & 7):
+```bash
+node scripts/smart-render.js --scene=2
+node scripts/smart-render.js --scene=2,7
+```
+
+Force re-render all scenes from scratch:
+```bash
+node scripts/smart-render.js --all
+```
+
+### Standard Full Render (Any Composition)
+```bash
+npx remotion render src/index.ts DoomMaskShort out/doom-mask-short.mp4
+npx remotion render src/index.ts LastGtaShort out/last-gta.mp4
+npx remotion still src/index.ts LastGtaThumb out/last-gta-thumb.png
+```
+
+### TypeScript Check
+```bash
+npm run typecheck
+```
+
+---
+
+## 4. Next-Level Workflow Tools
+
+### Auto Speech-Beat & Caption Generator
+Measure active speech bursts and output ready-to-use `startFrame` / `endFrame` caption timings:
+```bash
+npm run transcribe public/doom-mask/voiceover.mp3 -- --fps=60
+# With your script lines or GEMINI_API_KEY:
+node scripts/transcribe-captions.js public/my-ep/voiceover.mp3 --script=script.txt
+node scripts/transcribe-captions.js public/my-ep/voiceover.mp3 --gemini
+```
+
+### Pre-Sliced B-Roll Proxies (Faster Seek Rendering)
+Extract muted, keyframe-dense (`-g 15`) `1080px` proxy clips so `<OffthreadVideo>` avoids seeking inside large 3-minute trailers:
+```bash
+npm run slice:broll public/doom-mask/broll-manifest.json
+```
+
+### One-Command Episode Generator (Multi-Topic & Multi-Style)
+Create new Shorts in any topic and switch between 3 curated non-AI editorial styles (`paper-mystery`, `kinetic-noir`, `neon-cinema`):
+```bash
+npm run new:episode iron-man-secret -- --style=kinetic-noir --title="TONY STARK SECRET"
+npm run new:episode gta7-myth -- --style=neon-cinema
+```
+Each new episode includes 3 styled scenes, `HookPunchOverlay` (0–1.5s retention opener), `SeamlessLoopBridge`, and an `episode.config.json` wired into [Root.tsx](file:///D:/Video/src/Root.tsx).
+
+### Fast Incremental Render & `--draft` Preview (Any Episode)
+```bash
+# Rapid 540x960 draft preview (test pacing & hooks in seconds):
+npm run render -- iron-man-secret --draft
+
+# Production 1080x1920 incremental render (only re-renders changed scenes):
+npm run render -- iron-man-secret
+npm run render -- doom-mask --scene=2
+```
+

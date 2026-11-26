@@ -1,0 +1,128 @@
+import React from "react";
+import { Composition, Still } from "remotion";
+import { defaultProjectConfig } from "./defaultConfig";
+import {
+  calculateTotalFrames,
+  YouTubeExplainer,
+} from "./compositions/YouTubeExplainer";
+import { YouTubeShort } from "./compositions/YouTubeShort";
+import { ShortThumbnail } from "./components/ShortThumbnail";
+import { LastGtaShort, LAST_GTA_TOTAL_FRAMES } from "./compositions/LastGtaShort";
+import { LastGtaThumb } from "./compositions/LastGtaThumb";
+import { DoomMaskShort } from "./scenes/doom-mask/DoomMaskShort";
+import { DoomMaskThumb } from "./compositions/DoomMaskThumb";
+import { DOOM_TOTAL_FRAMES } from "./scenes/doom-mask/captionsConfig";
+import { VideoProjectConfig } from "./types";
+import { DemoNoirShort } from "./scenes/demo-noir/DemoNoirShort";
+import { DemoNoirThumb } from "./compositions/DemoNoirThumb";
+import { DEMONOIR_FPS, DEMONOIR_TOTAL_FRAMES } from "./scenes/demo-noir/captionsConfig";
+// __AUTO_EPISODE_IMPORTS__
+
+export const RemotionRoot: React.FC = () => {
+  const fps = defaultProjectConfig.fps || 30;
+  const totalDuration = calculateTotalFrames(
+    defaultProjectConfig.scenes,
+    fps
+  );
+
+  return (
+    <>
+      {/* --- Episode: Doctor Doom Mask Mystery Short (1080x1920, 60fps) --- */}
+      <Composition
+        id="DoomMaskShort"
+        component={DoomMaskShort}
+        durationInFrames={DOOM_TOTAL_FRAMES}
+        fps={60}
+        width={1080}
+        height={1920}
+      />
+
+      {/* --- Episode: Doctor Doom Mask Thumbnail Still (1080x1920 Cinema Poster) --- */}
+      <Still
+        id="DoomMaskThumb"
+        component={DoomMaskThumb}
+        width={1080}
+        height={1920}
+      />
+
+      {/* --- Episode: DemoNoir (kinetic-noir) --- */}
+      <Composition
+        id="DemoNoirShort"
+        component={DemoNoirShort}
+        durationInFrames={DEMONOIR_TOTAL_FRAMES}
+        fps={DEMONOIR_FPS}
+        width={1080}
+        height={1920}
+      />
+      <Still
+        id="DemoNoirThumb"
+        component={DemoNoirThumb}
+        width={1080}
+        height={1920}
+      />
+
+      {/* __AUTO_EPISODES__ */}
+
+      {/* --- Episode: Last GTA Short (1080x1920 Broadcast Grade) --- */}
+      <Composition
+        id="LastGtaShort"
+        component={LastGtaShort}
+        durationInFrames={LAST_GTA_TOTAL_FRAMES}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+
+      {/* --- Episode: Last GTA Thumbnail Still (1080x1920 Cinema Poster) --- */}
+      <Still
+        id="LastGtaThumb"
+        component={LastGtaThumb}
+        width={1080}
+        height={1920}
+      />
+
+      {/* Reusable Engine Compositions */}
+      <Composition<any, VideoProjectConfig>
+        id="YouTubeShort"
+        component={YouTubeShort}
+        durationInFrames={totalDuration}
+        fps={fps}
+        width={1080}
+        height={1920}
+        defaultProps={defaultProjectConfig}
+        calculateMetadata={({ props }) => {
+          const currentFps = props.fps || 30;
+          return {
+            durationInFrames: calculateTotalFrames(props.scenes, currentFps),
+            fps: currentFps,
+          };
+        }}
+      />
+
+      <Still<any, VideoProjectConfig>
+        id="Thumbnail"
+        component={ShortThumbnail}
+        width={1080}
+        height={1920}
+        defaultProps={defaultProjectConfig}
+      />
+
+      <Composition<any, VideoProjectConfig>
+        id="YouTubeExplainer"
+        component={YouTubeExplainer}
+        durationInFrames={totalDuration}
+        fps={fps}
+        width={1920}
+        height={1080}
+        defaultProps={defaultProjectConfig}
+        calculateMetadata={({ props }) => {
+          const currentFps = props.fps || 30;
+          return {
+            durationInFrames: calculateTotalFrames(props.scenes, currentFps),
+            fps: currentFps,
+          };
+        }}
+      />
+    </>
+  );
+};

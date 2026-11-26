@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "kuchi": {
+      "serverUrl": "https://kuchi.kalarislabs.com/mcp"
+    }
+  }
+}

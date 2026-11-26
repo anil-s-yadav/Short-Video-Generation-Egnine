@@ -1,0 +1,28 @@
+{
+  "slug": "demo-noir",
+  "style": "kinetic-noir",
+  "fps": 30,
+  "compositionId": "DemoNoirShort",
+  "thumbId": "DemoNoirThumb",
+  "outFile": "demo-noir.mp4",
+  "scenes": [
+    {
+      "id": 1,
+      "name": "Scene1_Hook",
+      "start": 0,
+      "end": 269
+    },
+    {
+      "id": 2,
+      "name": "Scene2_Breakdown",
+      "start": 270,
+      "end": 629
+    },
+    {
+      "id": 3,
+      "name": "Scene3_VerdictLoop",
+      "start": 630,
+      "end": 899
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "name": "remotion-video-engine",
+  "version": "1.0.0",
+  "description": "On-demand YouTube video production engine powered by Remotion",
+  "scripts": {
+    "start": "remotion studio src/index.ts",
+    "dev": "remotion studio src/index.ts",
+    "preview": "remotion studio src/index.ts",
+    "measure": "node scripts/measure-audio.js",
+    "transcribe": "node scripts/transcribe-captions.js",
+    "slice:broll": "node scripts/slice-broll.js",
+    "new:episode": "node scripts/new-episode.js",
+    "typecheck": "tsc --noEmit",
+    "render": "node scripts/smart-render.js",
+    "render:doom": "node scripts/smart-render.js doom-mask"
+  },
+  "dependencies": {
+    "@remotion/captions": "^4.0.546",
+    "@remotion/cli": "^4.0.546",
+    "@remotion/google-fonts": "^4.0.546",
+    "@remotion/media": "^4.0.546",
+    "@remotion/transitions": "^4.0.546",
+    "@types/node": "^26.6.6",
+    "@types/react": "^18.3.31",
+    "@types/react-dom": "^18.3.7",
+    "lucide-react": "^1.79.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.546",
+    "typescript": "^7.0.2"
+  }
+}
