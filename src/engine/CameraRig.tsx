@@ -151,10 +151,15 @@ export const CameraRig: React.FC<CameraRigProps> = ({
         extrapolateLeft: "clamp",
         extrapolateRight: "clamp",
       });
-      const rampOut = interpolate(frame, [wEnd - ramp, wEnd], [1, 0], {
-        extrapolateLeft: "clamp",
-        extrapolateRight: "clamp",
-      });
+      const rampOut = interpolate(
+        frame,
+        [Math.max(wStart, wEnd - ramp), Math.max(wStart + 1, wEnd)],
+        [1, 0],
+        {
+          extrapolateLeft: "clamp",
+          extrapolateRight: "clamp",
+        }
+      );
       blurFactor = Math.min(rampIn, rampOut);
     }
   } else if (focusForeground) {

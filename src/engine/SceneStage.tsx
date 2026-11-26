@@ -134,7 +134,7 @@ export const SceneStage: React.FC<SceneStageProps> = ({
   let dimOverlay = 0;
 
   if (transitionIn && transitionIn.type !== "none") {
-    const fCount = transitionIn.frames ?? 9;
+    const fCount = Math.max(1, transitionIn.frames ?? 9);
     const p = interpolate(frame, [0, fCount], [0, 1], {
       extrapolateLeft: "clamp",
       extrapolateRight: "clamp",
@@ -146,9 +146,10 @@ export const SceneStage: React.FC<SceneStageProps> = ({
   }
 
   if (transitionOut && transitionOut.type !== "none") {
-    const fCount = transitionOut.frames ?? 9;
-    const startOut = Math.max(0, durationInFrames - fCount);
-    const p = interpolate(frame, [startOut, durationInFrames], [0, 1], {
+    const fCount = Math.max(1, transitionOut.frames ?? 9);
+    const safeTotal = Math.max(1, durationInFrames);
+    const startOut = Math.max(0, safeTotal - fCount);
+    const p = interpolate(frame, [startOut, Math.max(startOut + 1, safeTotal)], [0, 1], {
       extrapolateLeft: "clamp",
       extrapolateRight: "clamp",
     });

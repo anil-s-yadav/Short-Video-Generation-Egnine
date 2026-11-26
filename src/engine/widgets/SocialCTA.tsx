@@ -410,7 +410,7 @@ export const SocialCTA: React.FC<SocialCTAProps> = ({
           const clickRel = frame - followClickFrame;
 
           // Cursor glide in before click
-          const cursorP = interpolate(rel, [4, followClickOffset], [0, 1], {
+          const cursorP = interpolate(rel, [4, Math.max(5, followClickOffset)], [0, 1], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",
           });

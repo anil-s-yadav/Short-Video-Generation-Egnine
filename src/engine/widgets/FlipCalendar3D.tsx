@@ -63,7 +63,7 @@ export const FlipCalendar3D: React.FC<FlipCalendar3DProps> = ({
 
   const isFlipping = rel >= 0 && stepIndex < maxTransitions;
   const flipProgress = isFlipping
-    ? interpolate(stepLocal, [0, Math.round(framesPerFlip * 0.72)], [0, 1], {
+    ? interpolate(stepLocal, [0, Math.max(1, Math.round(framesPerFlip * 0.72))], [0, 1], {
         extrapolateLeft: "clamp",
         extrapolateRight: "clamp",
         easing: Easing.inOut(Easing.cubic),
