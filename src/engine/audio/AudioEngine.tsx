@@ -17,7 +17,7 @@ export interface AudioEngineProps {
   voiceoverSrc?: string;
   /** Voiceover volume (locked >= 1.0 so hero speech is always full clarity) */
   voiceoverVolume?: number;
-  /** Adjustable voiceover speed between 1.0 and 1.12 (default 1.06) */
+  /** Adjustable voiceover speed between 1.0 and 1.35 (default 1.2) */
   playbackRate?: number;
   /** Preserve original vocal pitch when sped up (default true) */
   preservePitch?: boolean;
@@ -33,9 +33,9 @@ export interface AudioEngineProps {
   seamlessLoop?: boolean;
 }
 
-const DEFAULT_PLAYBACK_RATE = 1.06;
+const DEFAULT_PLAYBACK_RATE = 1.2;
 const MIN_PLAYBACK_RATE = 1.0;
-const MAX_PLAYBACK_RATE = 1.12;
+const MAX_PLAYBACK_RATE = 1.35;
 const DEFAULT_BGM_VOLUME = 0.08;
 const MAX_BGM_VOLUME = 0.11;
 
@@ -82,7 +82,7 @@ const resolveAssetSrc = (src: string): string => {
 
 /**
  * Master Documentary Audio Engine:
- * - Hero voiceover at 100% volume with configurable playbackRate (1.0 - 1.12, default 1.06)
+ * - Hero voiceover at 100% volume with configurable playbackRate (1.0 - 1.35, default 1.2)
  * - Dark investigative BGM underscore mixed cleanly at -18dB..-22dB (~0.10 - 0.12)
  * - Automated dropout ducking windows that dip BGM before twists and swell back smoothly
  */

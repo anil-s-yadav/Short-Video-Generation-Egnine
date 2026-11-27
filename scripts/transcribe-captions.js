@@ -30,6 +30,7 @@ function parseArgs() {
   return {
     audioInput: audioArg || "public/doom-mask/voiceover.mp3",
     fps: Number(getVal("--fps=", "60")),
+    playbackRate: Number(getVal("--rate=", "1.2")),
     scriptPath: getVal("--script=", null),
     outPath: getVal("--out=", null),
     useGemini: argv.includes("--gemini"),
@@ -117,7 +118,7 @@ function detectSpeechSegments(absAudio) {
   }
 }
 
-async function transcribeWithGemini(absAudio, durationSec, fps) {
+async function transcribeWithGemini(absAudio, durationSec, fps, playbackRate = 1.2) {
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) {
     throw new Error("--gemini requested, but GEMINI_API_KEY env var is not set.");
@@ -150,17 +151,17 @@ async function transcribeWithGemini(absAudio, durationSec, fps) {
   const text = data.candidates?.[0]?.content?.parts?.[0]?.text || "[]";
   const parsed = JSON.parse(text);
   return parsed.map((p) => ({
-    startFrame: Math.round(p.startSec * fps),
-    endFrame: Math.round(p.endSec * fps),
+    startFrame: Math.round((p.startSec / playbackRate) * fps),
+    endFrame: Math.round((p.endSec / playbackRate) * fps),
     words: (p.words || []).map((w) => ({
       text: String(w.text).toUpperCase(),
-      startFrame: Math.round(w.startSec * fps),
-      endFrame: Math.round(w.endSec * fps),
+      startFrame: Math.round((w.startSec / playbackRate) * fps),
+      endFrame: Math.round((w.endSec / playbackRate) * fps),
     })),
   }));
 }
 
-function buildPhrasesFromSegments(segments, fps, scriptText) {
+function buildPhrasesFromSegments(segments, fps, scriptText, playbackRate = 1.2) {
   const lines = scriptText
     ? scriptText
         .split(/\r?\n/)
@@ -169,8 +170,10 @@ function buildPhrasesFromSegments(segments, fps, scriptText) {
     : [];
 
   return segments.map((seg, idx) => {
-    const startFrame = Math.round(seg.startSec * fps);
-    const endFrame = Math.round(seg.endSec * fps);
+    const startSec = seg.startSec / playbackRate;
+    const endSec = seg.endSec / playbackRate;
+    const startFrame = Math.round(startSec * fps);
+    const endFrame = Math.round(endSec * fps);
     const text = (lines[idx] || `PHRASE ${idx + 1}`).toUpperCase();
     const rawWords = text.split(/\s+/).filter(Boolean);
     const span = Math.max(rawWords.length, endFrame - startFrame);
@@ -179,8 +182,8 @@ function buildPhrasesFromSegments(segments, fps, scriptText) {
     return {
       startFrame,
       endFrame,
-      startSec: Number(seg.startSec.toFixed(2)),
-      endSec: Number(seg.endSec.toFixed(2)),
+      startSec: Number(startSec.toFixed(2)),
+      endSec: Number(endSec.toFixed(2)),
       words: rawWords.map((w, wi) => ({
         text: w,
         startFrame: Math.round(startFrame + wi * step),
@@ -202,18 +205,19 @@ function buildPhrasesFromSegments(segments, fps, scriptText) {
   }
 
   const durationSec = getDuration(absAudio);
-  const totalFrames = Math.round((durationSec + 0.5) * opts.fps);
+  const spedDurationSec = durationSec / opts.playbackRate;
+  const totalFrames = Math.ceil(spedDurationSec * opts.fps) + Math.round(0.5 * opts.fps);
   const segments = detectSpeechSegments(absAudio);
 
   let phrases;
   if (opts.useGemini) {
     console.log("Calling Gemini 2.5 Flash for word-level timestamps...");
-    phrases = await transcribeWithGemini(absAudio, durationSec, opts.fps);
+    phrases = await transcribeWithGemini(absAudio, durationSec, opts.fps, opts.playbackRate);
   } else {
     const scriptText = opts.scriptPath
       ? fs.readFileSync(path.resolve(ROOT, opts.scriptPath), "utf8")
       : "";
-    phrases = buildPhrasesFromSegments(segments, opts.fps, scriptText);
+    phrases = buildPhrasesFromSegments(segments, opts.fps, scriptText, opts.playbackRate);
   }
 
   const defaultOut = path.join(path.dirname(absAudio), "captions.generated.json");
@@ -221,7 +225,9 @@ function buildPhrasesFromSegments(segments, fps, scriptText) {
   const payload = {
     sourceAudio: path.relative(ROOT, absAudio).replace(/\\/g, "/"),
     fps: opts.fps,
-    durationSec: Number(durationSec.toFixed(3)),
+    playbackRate: opts.playbackRate,
+    rawDurationSec: Number(durationSec.toFixed(3)),
+    durationSec: Number(spedDurationSec.toFixed(3)),
     recommendedTotalFrames: totalFrames,
     phraseCount: phrases.length,
     phrases,
@@ -229,7 +235,9 @@ function buildPhrasesFromSegments(segments, fps, scriptText) {
 
   fs.writeFileSync(absOut, JSON.stringify(payload, null, 2));
   console.log(`\nAudio: ${payload.sourceAudio}`);
-  console.log(`Duration: ${payload.durationSec}s (${totalFrames} frames @ ${opts.fps}fps)`);
+  console.log(
+    `Duration @ ${opts.playbackRate}x: ${payload.durationSec}s (raw ${payload.rawDurationSec}s -> ${totalFrames} frames @ ${opts.fps}fps)`
+  );
   console.log(`Detected speech phrases: ${phrases.length}`);
   console.log(`Wrote: ${absOut}`);
 })();
