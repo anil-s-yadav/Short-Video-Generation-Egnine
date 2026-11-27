@@ -16,3 +16,4 @@ export * from "./widgets/RubberStamp";
 export * from "./widgets/SocialCTA";
 export * from "./widgets/SplitFlapCounter";
 export * from "./widgets/SwingTag";
+export * from "./widgets/TopHinglishCaptions";

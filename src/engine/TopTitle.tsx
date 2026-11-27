@@ -1,6 +1,6 @@
 import React from "react";
 import { interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
-import { antonFont, bebasFont } from "../components/paper/fonts";
+import { montserratFont } from "../components/paper/fonts";
 
 export type TitleEmotion = "danger" | "reveal" | "solution" | "success";
 
@@ -80,16 +80,17 @@ export const TopTitle: React.FC<TopTitleProps> = ({
         pointerEvents: "none",
       }}
     >
-      {/* Line 1: Setup (Smaller Pure White) */}
+      {/* Line 1: Setup (Bold Wide Clean White) */}
       <div
         style={{
-          fontFamily: `${antonFont}, ${bebasFont}, Impact, sans-serif`,
+          fontFamily: montserratFont,
+          fontWeight: 900,
           fontSize: setupFontSize,
-          lineHeight: 1.06,
-          letterSpacing: "2.5px",
+          lineHeight: 1.08,
+          letterSpacing: "0.5px",
           textTransform: "uppercase",
           color: "#FFFFFF",
-          WebkitTextStroke: "8px #050608",
+          WebkitTextStroke: "9px #050608",
           paintOrder: "stroke fill",
           textShadow: "0 6px 14px rgba(0, 0, 0, 0.92), 0 2px 4px rgba(0, 0, 0, 0.95)",
           transform: `translateY(${interpolate(enter, [0, 1], [-22, 0])}px)`,
@@ -99,19 +100,20 @@ export const TopTitle: React.FC<TopTitleProps> = ({
         {setupLine}
       </div>
 
-      {/* Line 2: Punch Keyword (1.6x Larger, Emotion Color) */}
+      {/* Line 2: Punch Keyword (1.5x Larger Wide Black, Emotion Color) */}
       <div
         style={{
           marginTop: 4,
-          fontFamily: `${antonFont}, Impact, ${bebasFont}, sans-serif`,
-          fontSize: punchFontSize,
-          lineHeight: 0.98,
-          letterSpacing: "3px",
+          fontFamily: montserratFont,
+          fontWeight: 900,
+          fontSize: Math.round(setupFontSize * 1.48),
+          lineHeight: 1.0,
+          letterSpacing: "0.5px",
           textTransform: "uppercase",
           color: punchColor,
-          WebkitTextStroke: "12px #050608",
+          WebkitTextStroke: "13px #050608",
           paintOrder: "stroke fill",
-          filter: `drop-shadow(0 8px 18px rgba(0, 0, 0, 0.92)) drop-shadow(0 0 22px ${punchColor}44)`,
+          filter: `drop-shadow(0 8px 18px rgba(0, 0, 0, 0.92)) drop-shadow(0 0 24px ${punchColor}48)`,
           transform: `scale(${interpolate(punchSpring, [0, 1], [1.18, 1])}) translateY(${interpolate(
             punchSpring,
             [0, 1],

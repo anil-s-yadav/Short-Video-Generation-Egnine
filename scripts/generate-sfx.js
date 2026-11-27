@@ -220,6 +220,39 @@ const GENERATORS = {
       return (c5 + e5 + g5) * 0.5;
     });
   },
+
+  // 13. Door-lock metallic latch snap + solid wood thud
+  "door-lock.mp3": () => {
+    return makeSamples(0.32, (t, _d, rng) => {
+      const thudEnv = Math.exp(-t * 24);
+      const thud = Math.sin(2 * Math.PI * (72 * Math.exp(-t * 18) + 45) * t) * thudEnv * 0.65;
+      // Metallic slide at t=0.055s
+      const dt = Math.max(0, t - 0.055);
+      const latchEnv = t > 0.055 ? Math.exp(-dt * 95) : 0;
+      const latch =
+        (Math.sin(2 * Math.PI * 1650 * dt) * 0.35 +
+          Math.sin(2 * Math.PI * 2900 * dt) * 0.22 +
+          rng() * 0.45) *
+        latchEnv;
+      // Secondary deadbolt lock click at t=0.125s
+      const dt2 = Math.max(0, t - 0.125);
+      const boltEnv = t > 0.125 ? Math.exp(-dt2 * 110) : 0;
+      const bolt = (Math.sin(2 * Math.PI * 2200 * dt2) * 0.4 + rng() * 0.35) * boltEnv;
+      return (thud + latch * 0.65 + bolt * 0.55) * 0.68;
+    });
+  },
+
+  // 14. Subtle double low heartbeat thump ("lub-dub")
+  "heartbeat-low.mp3": () => {
+    return makeSamples(0.85, (t) => {
+      const f1 = 46 + 24 * Math.exp(-t * 28);
+      const b1 = Math.sin(2 * Math.PI * f1 * t) * Math.exp(-t * 14) * 0.85;
+      const t2 = Math.max(0, t - 0.24);
+      const f2 = 42 + 20 * Math.exp(-t2 * 30);
+      const b2 = t > 0.24 ? Math.sin(2 * Math.PI * f2 * t2) * Math.exp(-t2 * 16) * 0.62 : 0;
+      return (b1 + b2) * 0.72;
+    });
+  },
 };
 
 fs.mkdirSync(SFX_DIR, { recursive: true });

@@ -1,6 +1,6 @@
 import React from "react";
 import { interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
-import { antonFont, bebasFont } from "../../components/paper/fonts";
+import { antonFont, bebasFont, montserratFont } from "../../components/paper/fonts";
 import { WidgetSfx } from "../audio/sfxMap";
 
 export interface SwingTagProps {
@@ -232,10 +232,11 @@ export const SwingTag: React.FC<SwingTagProps> = ({
 
           <span
             style={{
-              fontFamily: `${antonFont}, Impact, sans-serif`,
-              fontSize: 44,
-              lineHeight: 1.02,
-              letterSpacing: "1.5px",
+              fontFamily: montserratFont,
+              fontWeight: 900,
+              fontSize: 42,
+              lineHeight: 1.06,
+              letterSpacing: "0.5px",
               color: fg,
               textTransform: "uppercase",
               textAlign: "center",
@@ -248,9 +249,10 @@ export const SwingTag: React.FC<SwingTagProps> = ({
             <span
               style={{
                 marginTop: 6,
-                fontFamily: bebasFont,
+                fontFamily: montserratFont,
+                fontWeight: 800,
                 fontSize: 24,
-                letterSpacing: "2.5px",
+                letterSpacing: "1px",
                 color: accentColor,
                 textTransform: "uppercase",
               }}

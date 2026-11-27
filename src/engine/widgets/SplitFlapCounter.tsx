@@ -167,7 +167,7 @@ export const SplitFlapCounter: React.FC<SplitFlapCounterProps> = ({
                 </div>
 
                 {/* Hinged top-half mechanical flap during roll */}
-                {isDigit && isCounting && idx >= chars.length - 3 && (
+                {isDigit && isCounting && (
                   <div
                     style={{
                       position: "absolute",

@@ -1,0 +1,18 @@
+{
+  "slug": "gas-geyser",
+  "compositionId": "GasGeyserShort",
+  "outFile": "gas-geyser-short.mp4",
+  "fps": 60,
+  "totalFrames": 5298,
+  "playbackRate": 1.05,
+  "rawDurationSec": 92.186063,
+  "scenes": [
+    { "id": 1, "name": "Scene1_Hook", "start": 0, "end": 725 },
+    { "id": 2, "name": "Scene2_Culprit", "start": 726, "end": 966 },
+    { "id": 3, "name": "Scene3_OxygenDrop", "start": 967, "end": 2030 },
+    { "id": 4, "name": "Scene4_InvisibleSteam", "start": 2031, "end": 2771 },
+    { "id": 5, "name": "Scene5_BloodHijack", "start": 2772, "end": 3898 },
+    { "id": 6, "name": "Scene6_ThreeRules", "start": 3899, "end": 4846 },
+    { "id": 7, "name": "Scene7_SocialCTA", "start": 4847, "end": 5297 }
+  ]
+}

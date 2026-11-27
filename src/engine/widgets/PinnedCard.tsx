@@ -156,9 +156,10 @@ export const PinnedCard: React.FC<PinnedCardProps> = ({
             {title && (
               <span
                 style={{
-                  fontFamily: `${antonFont}, Impact, sans-serif`,
-                  fontSize: 40,
-                  letterSpacing: "1.5px",
+                  fontFamily: montserratFont,
+                  fontWeight: 900,
+                  fontSize: 42,
+                  letterSpacing: "0.5px",
                   color: textCol,
                   textTransform: "uppercase",
                 }}
@@ -169,12 +170,13 @@ export const PinnedCard: React.FC<PinnedCardProps> = ({
             {badge && (
               <span
                 style={{
-                  padding: "4px 14px",
-                  borderRadius: 8,
+                  padding: "6px 16px",
+                  borderRadius: 10,
                   backgroundColor: accentColor,
-                  fontFamily: bebasFont,
+                  fontFamily: montserratFont,
+                  fontWeight: 800,
                   fontSize: 22,
-                  letterSpacing: "2px",
+                  letterSpacing: "1px",
                   color: "#FFFFFF",
                   textTransform: "uppercase",
                 }}

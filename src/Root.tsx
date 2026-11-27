@@ -21,6 +21,9 @@ import {
   ENGINE_SHOWCASE_FRAMES,
   EngineShowcase,
 } from "./videos/engine-showcase/EngineShowcase";
+import { GasGeyserShort } from "./scenes/gas-geyser/GasGeyserShort";
+import { GasGeyserThumb } from "./scenes/gas-geyser/GasGeyserThumb";
+import { GAS_GEYSER_FPS, GAS_GEYSER_TOTAL_FRAMES } from "./scenes/gas-geyser/timeline";
 // __AUTO_EPISODE_IMPORTS__
 
 export const RemotionRoot: React.FC = () => {
@@ -32,6 +35,22 @@ export const RemotionRoot: React.FC = () => {
 
   return (
     <>
+      {/* --- Novel Facts: Gas Geyser Syndrome Documentary Short (1080x1920, 60fps) --- */}
+      <Composition
+        id="GasGeyserShort"
+        component={GasGeyserShort}
+        durationInFrames={GAS_GEYSER_TOTAL_FRAMES}
+        fps={GAS_GEYSER_FPS}
+        width={1080}
+        height={1920}
+      />
+      <Still
+        id="GasGeyserThumb"
+        component={GasGeyserThumb}
+        width={1080}
+        height={1920}
+      />
+
       {/* --- Reusable 2.5D Shorts Engine Showcase (1080x1920, 60fps, 10s) --- */}
       <Composition
         id="EngineShowcase"

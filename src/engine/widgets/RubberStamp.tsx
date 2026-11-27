@@ -1,6 +1,6 @@
 import React from "react";
 import { Easing, interpolate, useCurrentFrame } from "remotion";
-import { antonFont, bebasFont } from "../../components/paper/fonts";
+import { montserratFont } from "../../components/paper/fonts";
 import { WidgetSfx } from "../audio/sfxMap";
 import { getImpactShakeAt } from "../CameraRig";
 
@@ -84,12 +84,14 @@ export const RubberStamp: React.FC<RubberStampProps> = ({
       >
         <span
           style={{
-            fontFamily: `${antonFont}, Impact, sans-serif`,
+            fontFamily: montserratFont,
+            fontWeight: 900,
             fontSize,
-            lineHeight: 0.98,
-            letterSpacing: "3px",
+            lineHeight: 1.02,
+            letterSpacing: "1px",
             color,
             textTransform: "uppercase",
+            whiteSpace: "nowrap",
           }}
         >
           {text}
@@ -98,10 +100,11 @@ export const RubberStamp: React.FC<RubberStampProps> = ({
         {subText && (
           <span
             style={{
-              marginTop: 4,
-              fontFamily: bebasFont,
+              marginTop: 6,
+              fontFamily: montserratFont,
+              fontWeight: 800,
               fontSize: Math.round(fontSize * 0.42),
-              letterSpacing: "3.5px",
+              letterSpacing: "1.5px",
               color: "#FFFFFF",
               textTransform: "uppercase",
             }}

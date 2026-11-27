@@ -33,6 +33,7 @@ export interface SceneStageProps {
   driftScaleEnd?: number;
   focusForeground?: boolean;
   focusWindow?: [number, number];
+  blurMaxPx?: number;
   shakeAtFrame?: number | number[] | ShakeTrigger[];
   shakeMagnitude?: number;
 
@@ -104,6 +105,7 @@ export const SceneStage: React.FC<SceneStageProps> = ({
   driftScaleEnd = 1.06,
   focusForeground = false,
   focusWindow,
+  blurMaxPx,
   shakeAtFrame,
   shakeMagnitude = 3,
   surfaceGradient = "linear-gradient(180deg, #1E293B 0%, #0F172A 45%, #070B14 100%)",
@@ -378,6 +380,7 @@ export const SceneStage: React.FC<SceneStageProps> = ({
         driftScaleEnd={driftScaleEnd}
         focusForeground={focusForeground}
         focusWindow={focusWindow}
+        blurMaxPx={blurMaxPx}
         shakeAtFrame={shakeAtFrame}
         shakeMagnitude={shakeMagnitude}
         foreground={

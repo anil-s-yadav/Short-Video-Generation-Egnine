@@ -126,11 +126,15 @@ const masterTsx =
     .readdirSync(epScenesDir)
     .find((f) => f.endsWith("Short.tsx")) || `${epConfig.compositionId}.tsx`;
 
+const epHelperFiles = getAllFiles(epScenesDir).filter(
+  (f) => !f.includes("Scene") && (f.endsWith(".ts") || f.endsWith(".tsx") || f.endsWith(".json"))
+);
+
 const sharedFiles = [
   ...getAllFiles(path.join(ROOT, "src", "components")),
+  ...getAllFiles(path.join(ROOT, "src", "engine")),
   ...getAllFiles(path.join(ROOT, "src", "styles")),
-  path.join(epScenesDir, "captionsConfig.ts"),
-  path.join(epScenesDir, masterTsx),
+  ...epHelperFiles,
 ];
 
 const renderFlags = isDraft
@@ -167,9 +171,9 @@ for (const scene of epConfig.scenes) {
 // 2. Render audio track if composition contains audio
 const audioPath = path.join(CACHE_DIR, "audio.aac");
 const audioHash = hashFiles([
-  path.join(epScenesDir, masterTsx),
-  path.join(epScenesDir, "captionsConfig.ts"),
+  ...epHelperFiles,
   ...epConfig.scenes.map((s) => path.join(epScenesDir, `${s.name}.tsx`)),
+  ...getAllFiles(path.join(ROOT, "src", "engine", "audio")),
 ]);
 
 let hasAudio = fs.existsSync(audioPath);
