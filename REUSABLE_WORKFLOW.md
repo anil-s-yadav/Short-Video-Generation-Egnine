@@ -74,3 +74,11 @@ Style Prompt:
 2. Updates `src/defaultConfig.ts` with matching visual modes, safe zones, and B-roll clips.
 3. Renders the finished video and thumbnail to `D:\Video\out\`.
 4. You open `D:\Video\out\` in File Explorer and upload straight to YouTube Studio!
+
+---
+
+## 🎯 4. Clean Editing-First Shorts Strategy (Cross-PC Standard)
+Every episode follows `AGENTS.md` and `.agents/skills/shorts-editing-strategy/SKILL.md`:
+- **One Focus Per Beat:** 1 dominant hero cutout, prop, or video clip at a time (never stacked multi-box cards).
+- **Zero Walls of Text:** Captions carry spoken sentences; overlays stay `<= 3` punchy words (`WordPunch`), without persistent 2-line light+bold titles or paragraph bullets.
+- **Edit Like a Human Editor:** Use `PunchZoom`, `WhipCut`, `ImpactFlash`, and `FocalSpotlight` (`src/engine/EditFX.tsx`) instead of bordered static boxes.

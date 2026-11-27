@@ -1,6 +1,7 @@
 export * from "./audio/AudioEngine";
 export * from "./audio/sfxMap";
 export * from "./CameraRig";
+export * from "./EditFX";
 export * from "./ForegroundSlide";
 export * from "./LightingRig";
 export * from "./SceneStage";

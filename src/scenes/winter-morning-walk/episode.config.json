@@ -1,0 +1,18 @@
+{
+  "slug": "winter-morning-walk",
+  "compositionId": "WinterMorningWalkShort",
+  "outFile": "winter-morning-walk-short.mp4",
+  "fps": 60,
+  "totalFrames": 4041,
+  "playbackRate": 1.0,
+  "rawDurationSec": 66.847313,
+  "scenes": [
+    { "id": 1, "name": "Scene1_Hook", "start": 0, "end": 555 },
+    { "id": 2, "name": "Scene2_ToxicSmog", "start": 556, "end": 955 },
+    { "id": 3, "name": "Scene3_InversionTrap", "start": 956, "end": 1794 },
+    { "id": 4, "name": "Scene4_DeepBreathing", "start": 1795, "end": 2102 },
+    { "id": 5, "name": "Scene5_BodyDamage", "start": 2103, "end": 2869 },
+    { "id": 6, "name": "Scene6_ThreeRules", "start": 2870, "end": 3633 },
+    { "id": 7, "name": "Scene7_SocialCTA", "start": 3634, "end": 4040 }
+  ]
+}

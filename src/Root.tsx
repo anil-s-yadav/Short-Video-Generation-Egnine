@@ -24,6 +24,9 @@ import {
 import { GasGeyserShort } from "./scenes/gas-geyser/GasGeyserShort";
 import { GasGeyserThumb } from "./scenes/gas-geyser/GasGeyserThumb";
 import { GAS_GEYSER_FPS, GAS_GEYSER_TOTAL_FRAMES } from "./scenes/gas-geyser/timeline";
+import { WinterMorningWalkShort } from "./scenes/winter-morning-walk/WinterMorningWalkShort";
+import { WinterMorningWalkThumb } from "./scenes/winter-morning-walk/WinterMorningWalkThumb";
+import { WINTER_FPS, WINTER_TOTAL_FRAMES } from "./scenes/winter-morning-walk/timeline";
 // __AUTO_EPISODE_IMPORTS__
 
 export const RemotionRoot: React.FC = () => {
@@ -35,6 +38,21 @@ export const RemotionRoot: React.FC = () => {
 
   return (
     <>
+      {/* --- Novel Facts: Winter Morning Walk Documentary Short (1080x1920, 60fps) --- */}
+      <Composition
+        id="WinterMorningWalkShort"
+        component={WinterMorningWalkShort}
+        durationInFrames={WINTER_TOTAL_FRAMES}
+        fps={WINTER_FPS}
+        width={1080}
+        height={1920}
+      />
+      <Still
+        id="WinterMorningWalkThumb"
+        component={WinterMorningWalkThumb}
+        width={1080}
+        height={1920}
+      />
       {/* --- Novel Facts: Gas Geyser Syndrome Documentary Short (1080x1920, 60fps) --- */}
       <Composition
         id="GasGeyserShort"

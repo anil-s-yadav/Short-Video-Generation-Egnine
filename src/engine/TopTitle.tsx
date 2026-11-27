@@ -12,9 +12,9 @@ export const EMOTION_COLORS: Record<TitleEmotion, string> = {
 };
 
 export interface TopTitleProps {
-  /** Line 1 setup text (smaller pure white #FFFFFF) */
-  setupLine: string;
-  /** Line 2 punch keyword (1.6x larger, colored by emotion) */
+  /** Optional Line 1 setup text (omit for ultra-clean single-line punch mode!) */
+  setupLine?: string;
+  /** Punch keyword / crisp 2-3 word headline */
   punchLine: string;
   /** Semantic accent color preset */
   emotion?: TitleEmotion;
@@ -80,25 +80,27 @@ export const TopTitle: React.FC<TopTitleProps> = ({
         pointerEvents: "none",
       }}
     >
-      {/* Line 1: Setup (Bold Wide Clean White) */}
-      <div
-        style={{
-          fontFamily: montserratFont,
-          fontWeight: 900,
-          fontSize: setupFontSize,
-          lineHeight: 1.08,
-          letterSpacing: "0.5px",
-          textTransform: "uppercase",
-          color: "#FFFFFF",
-          WebkitTextStroke: "9px #050608",
-          paintOrder: "stroke fill",
-          textShadow: "0 6px 14px rgba(0, 0, 0, 0.92), 0 2px 4px rgba(0, 0, 0, 0.95)",
-          transform: `translateY(${interpolate(enter, [0, 1], [-22, 0])}px)`,
-          opacity: interpolate(rel, [0, 6], [0, 1], { extrapolateRight: "clamp" }),
-        }}
-      >
-        {setupLine}
-      </div>
+      {/* Optional Line 1: Setup (omit for cleaner single-line punch hooks) */}
+      {setupLine ? (
+        <div
+          style={{
+            fontFamily: montserratFont,
+            fontWeight: 900,
+            fontSize: setupFontSize,
+            lineHeight: 1.08,
+            letterSpacing: "0.5px",
+            textTransform: "uppercase",
+            color: "#FFFFFF",
+            WebkitTextStroke: "9px #050608",
+            paintOrder: "stroke fill",
+            textShadow: "0 6px 14px rgba(0, 0, 0, 0.92), 0 2px 4px rgba(0, 0, 0, 0.95)",
+            transform: `translateY(${interpolate(enter, [0, 1], [-22, 0])}px)`,
+            opacity: interpolate(rel, [0, 6], [0, 1], { extrapolateRight: "clamp" }),
+          }}
+        >
+          {setupLine}
+        </div>
+      ) : null}
 
       {/* Line 2: Punch Keyword (1.5x Larger Wide Black, Emotion Color) */}
       <div
