@@ -27,6 +27,9 @@ import { GAS_GEYSER_FPS, GAS_GEYSER_TOTAL_FRAMES } from "./scenes/gas-geyser/tim
 import { WinterMorningWalkShort } from "./scenes/winter-morning-walk/WinterMorningWalkShort";
 import { WinterMorningWalkThumb } from "./scenes/winter-morning-walk/WinterMorningWalkThumb";
 import { WINTER_FPS, WINTER_TOTAL_FRAMES } from "./scenes/winter-morning-walk/timeline";
+import { ReheatedCookingOilShort } from "./scenes/reheated-cooking-oil/ReheatedCookingOilShort";
+import { ReheatedCookingOilThumb } from "./scenes/reheated-cooking-oil/ReheatedCookingOilThumb";
+import { OIL_FPS, OIL_TOTAL_FRAMES } from "./scenes/reheated-cooking-oil/timeline";
 // __AUTO_EPISODE_IMPORTS__
 
 export const RemotionRoot: React.FC = () => {
@@ -38,6 +41,21 @@ export const RemotionRoot: React.FC = () => {
 
   return (
     <>
+      {/* --- Novel Facts: Reheated Cooking Oil Documentary Short (1080x1920, 60fps, 42.5s) --- */}
+      <Composition
+        id="ReheatedCookingOilShort"
+        component={ReheatedCookingOilShort}
+        durationInFrames={OIL_TOTAL_FRAMES}
+        fps={OIL_FPS}
+        width={1080}
+        height={1920}
+      />
+      <Still
+        id="ReheatedCookingOilThumb"
+        component={ReheatedCookingOilThumb}
+        width={1080}
+        height={1920}
+      />
       {/* --- Novel Facts: Winter Morning Walk Documentary Short (1080x1920, 60fps) --- */}
       <Composition
         id="WinterMorningWalkShort"

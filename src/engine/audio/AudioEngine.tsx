@@ -23,7 +23,7 @@ export interface AudioEngineProps {
   preservePitch?: boolean;
   /** Explicit path relative to public/ for dark investigative BGM (no fallback track) */
   bgmSrc?: string;
-  /** Soft BGM bed volume (-20dB to -24dB -> ~0.06 to 0.10, default 0.08) */
+  /** Soft BGM bed volume (default 0.08; configurable up to 0.32 for quiet tracks) */
   bgmVolume?: number;
   /** Windows where BGM dips to near-silence right before major twists or takeaway */
   dropouts?: BgmDropout[];
@@ -37,7 +37,7 @@ const DEFAULT_PLAYBACK_RATE = 1.2;
 const MIN_PLAYBACK_RATE = 1.0;
 const MAX_PLAYBACK_RATE = 1.35;
 const DEFAULT_BGM_VOLUME = 0.08;
-const MAX_BGM_VOLUME = 0.11;
+const MAX_BGM_VOLUME = 0.32;
 
 export const clampPlaybackRate = (rate?: number): number => {
   if (typeof rate !== "number" || Number.isNaN(rate)) {
@@ -102,7 +102,7 @@ export const AudioEngine: React.FC<AudioEngineProps> = ({
   const safeRate = clampPlaybackRate(playbackRate);
   // Voiceover is ALWAYS >= 1.0 (100% full clarity; never lowered)
   const safeVoiceVol = Math.min(1.5, Math.max(1.0, voiceoverVolume));
-  // BGM is strictly capped low (<= 0.11, default 0.08) so speech stays dominant
+  // BGM is clamped cleanly under hero voiceover (<= 0.32, default 0.08)
   const baseVol = Math.min(MAX_BGM_VOLUME, Math.max(0.03, bgmVolume));
 
   const getBgmVolume = (frame: number): number => {

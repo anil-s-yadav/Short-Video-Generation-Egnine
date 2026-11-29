@@ -1,0 +1,17 @@
+{
+  "slug": "reheated-cooking-oil",
+  "compositionId": "ReheatedCookingOilShort",
+  "outFile": "reheated-cooking-oil-short.mp4",
+  "fps": 60,
+  "totalFrames": 2178,
+  "playbackRate": 1.0,
+  "rawDurationSec": 36.205688,
+  "scenes": [
+    { "id": 1, "name": "Scene1_Hook", "start": 0, "end": 295 },
+    { "id": 2, "name": "Scene2_IllusionVsBlast", "start": 296, "end": 715 },
+    { "id": 3, "name": "Scene3_ToxicBreakdown", "start": 716, "end": 1106 },
+    { "id": 4, "name": "Scene4_ArteryBlockage", "start": 1107, "end": 1502 },
+    { "id": 5, "name": "Scene5_StreetTenXBoil", "start": 1503, "end": 1742 },
+    { "id": 6, "name": "Scene6_ThreeRulesLoop", "start": 1743, "end": 2177 }
+  ]
+}
