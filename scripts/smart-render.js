@@ -208,7 +208,7 @@ run(
 
 if (hasAudio) {
   run(
-    `npx remotion ffmpeg -y -i "${videoOnlyPath}" -i "${audioPath}" -c:v copy -c:a copy -movflags +faststart "${OUT_FILE}"`
+    `npx remotion ffmpeg -y -i "${videoOnlyPath}" -i "${audioPath}" -c:v copy -c:a copy -shortest -movflags +faststart "${OUT_FILE}"`
   );
 } else {
   fs.copyFileSync(videoOnlyPath, OUT_FILE);

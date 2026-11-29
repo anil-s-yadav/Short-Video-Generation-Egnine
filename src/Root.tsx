@@ -30,6 +30,9 @@ import { WINTER_FPS, WINTER_TOTAL_FRAMES } from "./scenes/winter-morning-walk/ti
 import { ReheatedCookingOilShort } from "./scenes/reheated-cooking-oil/ReheatedCookingOilShort";
 import { ReheatedCookingOilThumb } from "./scenes/reheated-cooking-oil/ReheatedCookingOilThumb";
 import { OIL_FPS, OIL_TOTAL_FRAMES } from "./scenes/reheated-cooking-oil/timeline";
+import { ThePainkillerTrapShort } from "./scenes/the-painkiller-trap/ThePainkillerTrapShort";
+import { ThePainkillerTrapThumb } from "./scenes/the-painkiller-trap/ThePainkillerTrapThumb";
+import { PK_FPS, PK_TOTAL_FRAMES } from "./scenes/the-painkiller-trap/timeline";
 // __AUTO_EPISODE_IMPORTS__
 
 export const RemotionRoot: React.FC = () => {
@@ -41,6 +44,21 @@ export const RemotionRoot: React.FC = () => {
 
   return (
     <>
+      {/* --- Novel Facts: The Painkiller Trap Documentary Short (1080x1920, 60fps, 34.33s) --- */}
+      <Composition
+        id="ThePainkillerTrapShort"
+        component={ThePainkillerTrapShort}
+        durationInFrames={PK_TOTAL_FRAMES}
+        fps={PK_FPS}
+        width={1080}
+        height={1920}
+      />
+      <Still
+        id="ThePainkillerTrapThumb"
+        component={ThePainkillerTrapThumb}
+        width={1080}
+        height={1920}
+      />
       {/* --- Novel Facts: Reheated Cooking Oil Documentary Short (1080x1920, 60fps, 42.5s) --- */}
       <Composition
         id="ReheatedCookingOilShort"

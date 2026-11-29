@@ -1,0 +1,16 @@
+{
+  "slug": "the-painkiller-trap",
+  "compositionId": "ThePainkillerTrapShort",
+  "outFile": "the-painkiller-trap-short.mp4",
+  "fps": 60,
+  "totalFrames": 2046,
+  "playbackRate": 1.0,
+  "rawDurationSec": 34.272625,
+  "scenes": [
+    { "id": 1, "name": "Scene1_Hook", "start": 0, "end": 235 },
+    { "id": 2, "name": "Scene2_ReliefIllusion", "start": 236, "end": 617 },
+    { "id": 3, "name": "Scene3_VesselPinch", "start": 618, "end": 1071 },
+    { "id": 4, "name": "Scene4_FiltersDying", "start": 1072, "end": 1654 },
+    { "id": 5, "name": "Scene5_SmartRulesLoop", "start": 1655, "end": 2045 }
+  ]
+}
