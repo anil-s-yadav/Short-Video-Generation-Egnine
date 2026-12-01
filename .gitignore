@@ -5,6 +5,7 @@ node_modules/
 out/
 .render-cache/
 .remotion-tmp/
+raw-assets/
 dist/
 build/
 
