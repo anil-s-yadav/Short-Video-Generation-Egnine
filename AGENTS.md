@@ -1,6 +1,6 @@
 # YouTube Shorts Video Generation Rules (Cross-PC Strategy)
 
-These rules govern every Short generated in this repository (`1080×1920`, `60fps`). Follow them strictly on every episode (`src/scenes/<slug>/`).
+These rules govern every Short generated in this repository (**Full HD `1080×1920` minimum — never ship sub-1080p drafts**, **`60fps` locked**). Follow them strictly on every episode (`src/scenes/<slug>/`).
 
 ## 1. Visual Minimalism, Mobile Safe Zone & Anti-Clutter (CRITICAL)
 - **ONE focus per beat:** Show **1 clear hero prop, diagram, or video clip** at a time. Never stack 3+ cards, comparison panels, or multi-bullet `PinnedCard` lists simultaneously.

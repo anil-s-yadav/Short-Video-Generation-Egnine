@@ -39,7 +39,7 @@ import { ELECTRIC_WIRE_FPS, ELECTRIC_WIRE_TOTAL_FRAMES } from "./scenes/electric
 // __AUTO_EPISODE_IMPORTS__
 
 export const RemotionRoot: React.FC = () => {
-  const fps = defaultProjectConfig.fps || 30;
+  const fps = defaultProjectConfig.fps || 60;
   const totalDuration = calculateTotalFrames(
     defaultProjectConfig.scenes,
     fps
@@ -198,7 +198,7 @@ export const RemotionRoot: React.FC = () => {
         height={1920}
         defaultProps={defaultProjectConfig}
         calculateMetadata={({ props }) => {
-          const currentFps = props.fps || 30;
+          const currentFps = props.fps || 60;
           return {
             durationInFrames: calculateTotalFrames(props.scenes, currentFps),
             fps: currentFps,
@@ -223,7 +223,7 @@ export const RemotionRoot: React.FC = () => {
         height={1080}
         defaultProps={defaultProjectConfig}
         calculateMetadata={({ props }) => {
-          const currentFps = props.fps || 30;
+          const currentFps = props.fps || 60;
           return {
             durationInFrames: calculateTotalFrames(props.scenes, currentFps),
             fps: currentFps,

@@ -4,7 +4,7 @@ import { defaultTheme } from "./styles/theme";
 export const defaultProjectConfig: VideoProjectConfig = {
   title: "The GTA 6 PC Trap",
   topic: "GTA 6 Warning",
-  fps: 30,
+  fps: 60,
   seamlessLoop: true,
   safeZoneShorts: true,
   theme: {
