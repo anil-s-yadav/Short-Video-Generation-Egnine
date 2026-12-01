@@ -21,6 +21,7 @@ export const SFX_MAP = {
   chime: "sfx/chime.mp3",
   doorLock: "sfx/door-lock.mp3",
   heartbeatLow: "sfx/heartbeat-low.mp3",
+  electricZap: "sfx/electric-zap.mp3",
 } as const;
 
 export type SfxKey = keyof typeof SFX_MAP;
@@ -40,6 +41,7 @@ export const SFX_DEFAULT_VOLUME: Record<SfxKey, number> = {
   chime: 0.18,
   doorLock: 0.2,
   heartbeatLow: 0.22,
+  electricZap: 0.22,
 };
 
 export const MAX_SFX_VOLUME = 0.26;

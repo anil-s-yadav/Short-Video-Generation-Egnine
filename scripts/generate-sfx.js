@@ -253,6 +253,17 @@ const GENERATORS = {
       return (b1 + b2) * 0.72;
     });
   },
+
+  // 15. Crisp high-voltage electric arc crackle + punch
+  "electric-zap.mp3": () => {
+    return makeSamples(0.38, (t, _d, rng) => {
+      const thump = Math.sin(2 * Math.PI * (90 * Math.exp(-t * 22) + 45) * t) * Math.exp(-t * 18) * 0.5;
+      const burst1 = Math.exp(-t * 14);
+      const buzz = Math.sin(2 * Math.PI * 100 * t) * 0.3 + Math.sin(2 * Math.PI * 240 * t) * 0.25;
+      const arcCrack = Math.abs(rng()) > 0.72 ? rng() * 0.95 : rng() * 0.32;
+      return (thump + (buzz + arcCrack) * burst1 * 0.65) * 0.78;
+    });
+  },
 };
 
 fs.mkdirSync(SFX_DIR, { recursive: true });

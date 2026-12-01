@@ -1,0 +1,17 @@
+{
+  "slug": "electric-wire",
+  "compositionId": "ElectricWireShort",
+  "outFile": "electric-wire-short.mp4",
+  "fps": 60,
+  "totalFrames": 2782,
+  "playbackRate": 1.0,
+  "scenes": [
+    { "id": 1, "name": "Scene1_Hook", "start": 0, "end": 275 },
+    { "id": 2, "name": "Scene2_PanicRun", "start": 276, "end": 597 },
+    { "id": 3, "name": "Scene3_VoltageRings", "start": 598, "end": 1069 },
+    { "id": 4, "name": "Scene4_CuriosityParadox", "start": 1070, "end": 1395 },
+    { "id": 5, "name": "Scene5_BirdPhysics", "start": 1396, "end": 1894 },
+    { "id": 6, "name": "Scene6_StepVoltage", "start": 1895, "end": 2418 },
+    { "id": 7, "name": "Scene7_ShuffleLoop", "start": 2419, "end": 2781 }
+  ]
+}

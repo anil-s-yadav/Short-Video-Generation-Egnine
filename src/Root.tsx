@@ -33,6 +33,9 @@ import { OIL_FPS, OIL_TOTAL_FRAMES } from "./scenes/reheated-cooking-oil/timelin
 import { ThePainkillerTrapShort } from "./scenes/the-painkiller-trap/ThePainkillerTrapShort";
 import { ThePainkillerTrapThumb } from "./scenes/the-painkiller-trap/ThePainkillerTrapThumb";
 import { PK_FPS, PK_TOTAL_FRAMES } from "./scenes/the-painkiller-trap/timeline";
+import { ElectricWireShort } from "./scenes/electric-wire/ElectricWireShort";
+import { ElectricWireThumb } from "./scenes/electric-wire/ElectricWireThumb";
+import { ELECTRIC_WIRE_FPS, ELECTRIC_WIRE_TOTAL_FRAMES } from "./scenes/electric-wire/timeline";
 // __AUTO_EPISODE_IMPORTS__
 
 export const RemotionRoot: React.FC = () => {
@@ -89,6 +92,22 @@ export const RemotionRoot: React.FC = () => {
         width={1080}
         height={1920}
       />
+      {/* --- Novel Facts: Rain Electric Wire Step Voltage Short (1080x1920, 60fps, Sharp Loop) --- */}
+      <Composition
+        id="ElectricWireShort"
+        component={ElectricWireShort}
+        durationInFrames={ELECTRIC_WIRE_TOTAL_FRAMES}
+        fps={ELECTRIC_WIRE_FPS}
+        width={1080}
+        height={1920}
+      />
+      <Still
+        id="ElectricWireThumb"
+        component={ElectricWireThumb}
+        width={1080}
+        height={1920}
+      />
+
       {/* --- Novel Facts: Gas Geyser Syndrome Documentary Short (1080x1920, 60fps) --- */}
       <Composition
         id="GasGeyserShort"
