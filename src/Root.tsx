@@ -47,6 +47,7 @@ export const RemotionRoot: React.FC = () => {
 
   return (
     <>
+      {/* __AUTO_EPISODES__ */}
       {/* --- Novel Facts: The Painkiller Trap Documentary Short (1080x1920, 60fps, 34.33s) --- */}
       <Composition
         id="ThePainkillerTrapShort"

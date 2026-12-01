@@ -2,26 +2,25 @@
 
 These rules govern every Short generated in this repository (`1080×1920`, `60fps`). Follow them strictly on every episode (`src/scenes/<slug>/`).
 
-## 1. Visual Minimalism & Anti-Clutter (CRITICAL)
-- **ONE focus per beat:** Show **1 clear hero prop, diagram, or video clip** at a time. Never stack 3+ cards, comparison panels, badges, or icon bars simultaneously on screen.
-- **No reading overload (`<= 3` words rule):** `TopHinglishCaptions` already carries the full spoken narration word-by-word. On-screen text overlays (`WordPunch` or labels) must NEVER exceed **1–3 punchy words** (e.g., `342+ AQI`, `30x SMALLER`, `LUNGS`, `N95`). Never render explanatory sentences or multi-bullet `PinnedCard` lists on screen.
-- **Break the two-line title habit:** Do NOT slap a 2-line `"Small white line + Big bold line"` `TopTitle` across every scene. Omit `setupLine` for single punch hooks when used, or drop persistent top titles mid-scene once the beat starts so only one short caption line + clean visuals compete for attention.
-- **Keep Bottom 25% Clear (`y >= 1440px`):** Never place captions or critical graphics inside the bottom YouTube Shorts UI zone.
+## 1. Visual Minimalism, Mobile Safe Zone & Anti-Clutter (CRITICAL)
+- **ONE focus per beat:** Show **1 clear hero prop, diagram, or video clip** at a time. Never stack 3+ cards, comparison panels, or multi-bullet `PinnedCard` lists simultaneously.
+- **No top-caption eye-bounce:** Default to a clean **UltraMinds-style HUD focus** (omit full-sentence top caption bars unless explicitly requested). Keep HUD callouts (`WordPunch`, `HudBadge`, `CounterPunch`) to **1–3 punchy words/numbers max**.
+- **Strict Mobile Shorts Safe Zone:** Keep ALL critical text, badges, counters, and labels between **`18%` from top (`y >= 346px`) and `28%` from bottom (`y <= 1382px`)**, with at least **`12%` right-edge clearance (`right >= 136px`)** so YouTube's top/bottom/right UI never overlaps them.
+- **Zero visual repetition & grounded cutouts:** Never spoil future character cutouts in the hook; advance cleanly every `2–3s` (`clips/*.mp4`, physics SVG, grounded action). For road/floor cutouts, skip pasted neon glow outlines and ground them with `<ContactShadow />`, matching ground lines, pan parallax, and foreground atmosphere.
 
-## 2. Editing-First Visual Craft (Instead of Text Boxes)
-Use `src/engine/EditFX.tsx` primitives and camera motion instead of wrapping assets inside bordered dark boxes:
-- **`PunchZoom`:** Animate scale ramps, speed push-ins (`1.0 -> 1.18`), breathing/heartbeat scale pulses, and directional pans anchored to the focal subject.
-- **`WhipCut`:** Use brisk `8–12 frame` horizontal, vertical, or zoom-through cuts between internal beats instead of static fading cards.
-- **`ImpactFlash` & Micro-Shake (`CameraRig`):** Accentuate key reveals and sound effects with brief optical flashes and `3–5px` decaying camera shakes.
-- **`FocalSpotlight`:** Isolate cutouts and footage directly on full-bleed atmospheric backdrops using soft radial vignettes instead of drawing bordered rounded-rectangle UI boxes around them.
-- **`WordPunch`:** Flash short 1–3 word anchors cleanly on stroke/shadow typography (`Montserrat 900`, NO pill backgrounds) and exit them once the beat passes.
+## 2. Editing-First Visual Craft & Seamless Loop (`src/engine/EditFX.tsx`)
+Drive pacing with camera motion and crisp HUD primitives instead of boxed UI layouts:
+- **`PunchZoom`:** Slow pull-outs (`1.18 → 1.05`), push-ins (`1.0 → 1.15`), and focal zoom ramps (`transformOrigin`).
+- **`WhipCut` & `GlitchSplit`:** Brisk `8–10f` directional cuts and `3–5f` chromatic micro-glitches on sudden impacts.
+- **`ImpactFlash` & `CameraRig`:** Brief optical flashes + crisp `2–5f` camera shakes synced to spoken punches and SFX.
+- **`HudBadge`, `WordPunch`, `CounterPunch`, `ArcPointer`, `FocalSpotlight`:** Clean strokes/pills/counters inside the safe zone over radial depth vignettes.
+- **Seamless Loop Ending:** Trim outro CTA drag; leave a `~0.20s` micro-beat before the final unsped (`0.92x–1.0x`) loop connector word + `~0.08s–0.12s` safety pad + `0.3s` opening-frame visual snap back to `0:00.0`.
 
 ## 3. Audio & Timing Discipline
-- **Voiceover is hero (`1.0` = `100%` volume):** Respect the user's supplied speed (`playbackRate = 1.0` when pre-sped).
-- **BGM subtle (`0.08–0.11` volume):** Always fade (`dropouts`) before key twists; keep SFX `<= 0.25`.
+- **Voiceover is hero (`1.0` = `100%` volume):** Align every scene cut and beat to FFmpeg `silencedetect` timestamps (`atrim` before `atempo` when pacing speed).
+- **Centralized BGM (`public/bgm/` + `bgmKey`):** Store ALL BGM tracks in `public/bgm/` registered in `src/engine/audio/bgmMap.ts` (`0.08–0.11` volume with silence `dropouts` before reveals). Keep SFX in `public/sfx/` (`<= 0.25`).
 - **Never use `default.mp3` anywhere.**
 
 ## 4. Folder & Asset Hygiene (`public/`)
-- **One canonical `kebab-case` folder per episode (`public/<slug>/`):** Never create a second `public/<slug>/` folder if assets were dropped into a space or underscore folder (e.g., `public/Topic Name/` or `public/Topic_Name/`). Rename/adopt that folder to `public/<slug>/` first (`npm run new:episode` and `npm run clean:public -- --fix` enforce this automatically).
-- **Centralized Background Music (`public/bgm/`):** Store ALL background music tracks inside `public/bgm/` and register them in `src/engine/audio/bgmMap.ts` (`<AudioEngine bgmKey="..." />`). Never duplicate or cross-borrow BGM MP3s across episode folders.
-- **Keep processed derivatives inside `public/<slug>/clips/` and `public/<slug>/cutouts/`** and move unreferenced raw source originals to `raw-assets/<slug>/` once finished, since Remotion copies active `public/` assets during renders.
+- **One canonical `kebab-case` folder per episode (`public/<slug>/`):** Never create a second `public/<slug>/` folder if assets were dropped into a space or underscore folder (`npm run new:episode` and `npm run clean:public -- --fix` enforce this automatically).
+- **Keep processed derivatives inside `public/<slug>/clips/` and `public/<slug>/cutouts/`** and move unreferenced raw source originals to git-ignored `raw-assets/<slug>/` once finished, keeping GitHub lean and `smart-render.js` staging fast.

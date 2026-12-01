@@ -128,13 +128,13 @@ Extract muted, keyframe-dense (`-g 15`) `1080px` proxy clips so `<OffthreadVideo
 npm run slice:broll public/doom-mask/broll-manifest.json
 ```
 
-### One-Command Episode Generator (Multi-Topic & Multi-Style)
-Create new Shorts in any topic and switch between 3 curated non-AI editorial styles (`paper-mystery`, `kinetic-noir`, `neon-cinema`):
+### One-Command Episode Generator (`60fps` High-Retention Editing-First)
+Scaffold a new `60fps` Short pre-wired with `SceneStage`, `EditFX` HUD primitives (`WordPunch`, `HudBadge`, `CounterPunch`, `WhipCut`, `PunchZoom`, `ImpactFlash`), centralized BGM (`--bgm=`), and seamless loop bridging:
 ```bash
-npm run new:episode iron-man-secret -- --style=kinetic-noir --title="TONY STARK SECRET"
-npm run new:episode gta7-myth -- --style=neon-cinema
+npm run new:episode fake-paneer -- --title="FAKE PANEER" --bgm=investigativePulse
+npm run new:episode topic-slug -- --title="YOUR HOOK" --bgm=rainThriller
 ```
-Each new episode includes 3 styled scenes, `HookPunchOverlay` (0–1.5s retention opener), `SeamlessLoopBridge`, and an `episode.config.json` wired into [Root.tsx](src/Root.tsx).
+Each new episode registers `Short` + `Thumb` in [Root.tsx](src/Root.tsx), creates `public/<slug>/` (adopting any existing Space/underscore folder automatically), and sets up `episode.config.json` + `timeline.ts`.
 
 ### Fast Incremental Render & `--draft` Preview (Any Episode)
 ```bash
