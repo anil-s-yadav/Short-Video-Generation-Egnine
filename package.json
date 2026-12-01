@@ -10,6 +10,7 @@
     "transcribe": "node scripts/transcribe-captions.js",
     "slice:broll": "node scripts/slice-broll.js",
     "new:episode": "node scripts/new-episode.js",
+    "clean:public": "node scripts/normalize-public.js",
     "typecheck": "tsc --noEmit",
     "render": "node scripts/smart-render.js",
     "render:doom": "node scripts/smart-render.js doom-mask"

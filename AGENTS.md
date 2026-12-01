@@ -20,3 +20,7 @@ Use `src/engine/EditFX.tsx` primitives and camera motion instead of wrapping ass
 - **Voiceover is hero (`1.0` = `100%` volume):** Respect the user's supplied speed (`playbackRate = 1.0` when pre-sped).
 - **BGM subtle (`0.08–0.11` volume):** Always fade (`dropouts`) before key twists; keep SFX `<= 0.25`.
 - **Never use `default.mp3` anywhere.**
+
+## 4. Folder & Asset Hygiene (`public/`)
+- **One canonical `kebab-case` folder per episode (`public/<slug>/`):** Never create a second `public/<slug>/` folder if assets were dropped into a space or underscore folder (e.g., `public/Topic Name/` or `public/Topic_Name/`). Rename/adopt that folder to `public/<slug>/` first (`npm run new:episode` and `npm run clean:public -- --fix` enforce this automatically).
+- **Keep processed derivatives inside `public/<slug>/clips/` and `public/<slug>/cutouts/`** and avoid leaving duplicate raw folders in `public/`, since Remotion copies the entire `public/` directory on every render.

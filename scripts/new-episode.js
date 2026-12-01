@@ -60,7 +60,14 @@ const s2Frames = Math.round(12 * fps);
 const s3Frames = Math.round(9 * fps);
 const totalFrames = s1Frames + s2Frames + s3Frames;
 
-const publicDir = path.join(ROOT, "public", slug);
+const toKebabSlug = (name) =>
+  name
+    .toLowerCase()
+    .replace(/[^a-z0-9-]+/g, "-")
+    .replace(/^-|-$/g, "");
+
+const publicRoot = path.join(ROOT, "public");
+const publicDir = path.join(publicRoot, slug);
 const scenesDir = path.join(ROOT, "src", "scenes", slug);
 const thumbFile = path.join(ROOT, "src", "compositions", `${pascal}Thumb.tsx`);
 const rootTsx = path.join(ROOT, "src", "Root.tsx");
@@ -68,6 +75,17 @@ const rootTsx = path.join(ROOT, "src", "Root.tsx");
 if (fs.existsSync(scenesDir)) {
   console.error(`Episode already exists: ${scenesDir}`);
   process.exit(1);
+}
+
+// Adopt any existing user-dropped folder (e.g. "Fake Paneer" or "fake_paneer") instead of duplicating it
+if (!fs.existsSync(publicDir) && fs.existsSync(publicRoot)) {
+  const match = fs
+    .readdirSync(publicRoot, { withFileTypes: true })
+    .find((d) => d.isDirectory() && d.name !== slug && toKebabSlug(d.name) === slug);
+  if (match) {
+    fs.renameSync(path.join(publicRoot, match.name), publicDir);
+    console.log(`Adopted existing folder public/${match.name} -> public/${slug}`);
+  }
 }
 
 fs.mkdirSync(publicDir, { recursive: true });

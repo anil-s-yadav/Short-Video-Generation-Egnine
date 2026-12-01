@@ -8,6 +8,14 @@ out/
 dist/
 build/
 
+# Python & Temp Caches
+__pycache__/
+*.pyc
+*.pyo
+tmp_*
+*.tmp
+.cache/
+
 # Logs & OS files
 *.log
 .DS_Store

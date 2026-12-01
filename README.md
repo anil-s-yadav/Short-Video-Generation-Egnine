@@ -3,6 +3,8 @@
 A programmatic YouTube Shorts (`1080x1920`, `9:16`) and horizontal video (`1920x1080`) production engine built with **Remotion + React + TypeScript**. Includes broadcast-grade compositions (`DoomMaskShort`, `LastGtaShort`), native React/SVG paper-cutout components, word-synced viral captions, and an **incremental scene-cached renderer** so small edits take minutes instead of 30+ minutes.
 
 ---
+After creating a new video - We commit new push with that video name.
+---
 
 ## 1. Quick Setup on a New PC
 
