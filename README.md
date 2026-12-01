@@ -33,20 +33,23 @@ Open `http://localhost:3000` in your browser to scrub timelines, inspect scenes,
 
 ```text
 Video/
+├── AGENTS.md                   # Video quality, anti-clutter, audio & folder hygiene rules
 ├── public/                     # Media assets (voiceover.mp3, BGM, B-roll .mp4, SFX)
 │   ├── sfx/                    # Shared sound effects (whoosh, stamp, etc.)
-│   ├── doom-mask/              # Assets for DoomMaskShort
-│   └── last-gta/               # Assets for LastGtaShort
+│   ├── electric-wire/          # Assets for ElectricWireShort
+│   └── gas-geyser/             # Assets for GasGeyserShort
 ├── src/
 │   ├── Root.tsx                # Registers all Remotion <Composition> & <Still> targets
+│   ├── engine/                 # Universal 2.5D engine (SceneStage, EditFX, AudioEngine, TopTitle)
 │   ├── components/             # Shared UI: DynamicCaptions, RetentionPolish, AudioLayer, paper/ cutouts
 │   ├── compositions/           # DoomMaskThumb, LastGtaShort, LastGtaThumb, YouTubeShort
-│   └── scenes/doom-mask/       # 8 timed scenes + captionsConfig.ts for DoomMaskShort
+│   └── scenes/<slug>/          # Timed scenes, timeline.ts & episode.config.json per episode
 ├── scripts/
-│   ├── smart-render.js         # Incremental scene-cached renderer (npm run render:doom)
+│   ├── smart-render.js         # Incremental scene-cached renderer (npm run render -- <slug>)
+│   ├── new-episode.js          # One-command episode + thumbnail scaffold (npm run new:episode)
+│   ├── normalize-public.js     # Audit/clean duplicate public/ folders (npm run clean:public)
 │   ├── transcribe-captions.js  # Auto speech-burst & caption timing generator (npm run transcribe)
 │   ├── slice-broll.js          # Fast-seek short-GOP B-roll proxy slicer (npm run slice:broll)
-│   ├── new-episode.js          # One-command episode + thumbnail scaffold (npm run new:episode)
 │   └── measure-audio.js        # Audio duration & pause detector
 ├── remotion.config.ts          # Default codec (h264), CRF (18), image format (jpeg)
 └── out/                        # Final rendered .mp4 / .png outputs (git-ignored)
@@ -78,13 +81,19 @@ npm run render:doom
 
 Force re-render only specific scene(s) (e.g. Scene 2, or Scenes 2 & 7):
 ```bash
-node scripts/smart-render.js --scene=2
-node scripts/smart-render.js --scene=2,7
+npm run render -- <slug> --scene=2
+npm run render -- <slug> --scene=2,7
 ```
 
 Force re-render all scenes from scratch:
 ```bash
-node scripts/smart-render.js --all
+npm run render -- <slug> --all
+```
+
+Audit or clean duplicate `public/` episode folders:
+```bash
+npm run clean:public
+node scripts/normalize-public.js --fix
 ```
 
 ### Standard Full Render (Any Composition)
@@ -124,7 +133,7 @@ Create new Shorts in any topic and switch between 3 curated non-AI editorial sty
 npm run new:episode iron-man-secret -- --style=kinetic-noir --title="TONY STARK SECRET"
 npm run new:episode gta7-myth -- --style=neon-cinema
 ```
-Each new episode includes 3 styled scenes, `HookPunchOverlay` (0–1.5s retention opener), `SeamlessLoopBridge`, and an `episode.config.json` wired into [Root.tsx](file:///D:/Video/src/Root.tsx).
+Each new episode includes 3 styled scenes, `HookPunchOverlay` (0–1.5s retention opener), `SeamlessLoopBridge`, and an `episode.config.json` wired into [Root.tsx](src/Root.tsx).
 
 ### Fast Incremental Render & `--draft` Preview (Any Episode)
 ```bash
