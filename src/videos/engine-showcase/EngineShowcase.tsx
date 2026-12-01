@@ -306,7 +306,7 @@ export const EngineShowcase: React.FC = () => {
         voiceoverSrc="doom-mask/voiceover.mp3"
         voiceoverVolume={1.0}
         playbackRate={1.06}
-        bgmSrc="doom-mask/bgm-mystery.mp3"
+        bgmKey="noirMystery"
         bgmVolume={0.08}
         dropouts={[{ startSec: 4.35, endSec: 5.35, dipVolume: 0.008, rampSec: 0.18 }]}
       />

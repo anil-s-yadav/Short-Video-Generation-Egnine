@@ -1,7 +1,11 @@
 import { loadFont } from "@remotion/google-fonts/Montserrat";
 import { ThemeConfig } from "../types";
 
-export const { fontFamily: montserratFont } = loadFont();
+export const { fontFamily: montserratFont } = loadFont("normal", {
+  weights: ["600", "700", "800", "900"],
+  subsets: ["latin"],
+  ignoreTooManyRequestsWarning: true,
+});
 
 export const defaultTheme: ThemeConfig = {
   primaryColor: "#3B82F6",

@@ -23,4 +23,5 @@ Use `src/engine/EditFX.tsx` primitives and camera motion instead of wrapping ass
 
 ## 4. Folder & Asset Hygiene (`public/`)
 - **One canonical `kebab-case` folder per episode (`public/<slug>/`):** Never create a second `public/<slug>/` folder if assets were dropped into a space or underscore folder (e.g., `public/Topic Name/` or `public/Topic_Name/`). Rename/adopt that folder to `public/<slug>/` first (`npm run new:episode` and `npm run clean:public -- --fix` enforce this automatically).
-- **Keep processed derivatives inside `public/<slug>/clips/` and `public/<slug>/cutouts/`** and avoid leaving duplicate raw folders in `public/`, since Remotion copies the entire `public/` directory on every render.
+- **Centralized Background Music (`public/bgm/`):** Store ALL background music tracks inside `public/bgm/` and register them in `src/engine/audio/bgmMap.ts` (`<AudioEngine bgmKey="..." />`). Never duplicate or cross-borrow BGM MP3s across episode folders.
+- **Keep processed derivatives inside `public/<slug>/clips/` and `public/<slug>/cutouts/`** and move unreferenced raw source originals to `raw-assets/<slug>/` once finished, since Remotion copies active `public/` assets during renders.

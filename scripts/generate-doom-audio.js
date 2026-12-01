@@ -223,7 +223,7 @@ function applyBiquadLowpass(arr, sampleRate, cutoffHz, q = 0.707) {
     right[i] = (subFiltered[i] + percR[i] + arpR[i] + delayedR) * env;
   }
 
-  writeWavAndMp3(left, right, sr, path.join(doomDir, "bgm-mystery.mp3"), "bgm-mystery");
+  writeWavAndMp3(left, right, sr, path.join(__dirname, "..", "public", "bgm", "noir-mystery.mp3"), "noir-mystery");
 }
 
 // =========================================================================

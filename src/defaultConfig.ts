@@ -16,7 +16,7 @@ export const defaultProjectConfig: VideoProjectConfig = {
   },
   audio: {
     voiceoverSrc: "doom-mask/voiceover.mp3",
-    bgmSrc: "doom-mask/bgm-mystery.mp3",
+    bgmSrc: "bgm/noir-mystery.mp3",
     bgmVolume: 0.11,
   },
   captions: {

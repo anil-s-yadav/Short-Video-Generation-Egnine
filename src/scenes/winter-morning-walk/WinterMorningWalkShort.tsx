@@ -47,7 +47,7 @@ export const WinterMorningWalkShort: React.FC = () => {
         voiceoverSrc="winter-morning-walk/voiceover.mp3"
         voiceoverVolume={1.0}
         playbackRate={WINTER_PLAYBACK_RATE}
-        bgmSrc="gas-geyser/bgm.mp3"
+        bgmKey="suspenseMystery"
         bgmVolume={0.095}
         dropouts={WINTER_BGM_DROPOUTS}
         bgmLoop

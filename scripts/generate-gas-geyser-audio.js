@@ -9,7 +9,7 @@ const path = require("node:path");
 const { execFileSync } = require("node:child_process");
 
 const ROOT = path.resolve(__dirname, "..");
-const OUT_MP3 = path.join(ROOT, "public", "gas-geyser", "bgm.mp3");
+const OUT_MP3 = path.join(ROOT, "public", "bgm", "suspense-mystery.mp3");
 const TMP_DIR = path.join(ROOT, ".remotion-tmp");
 const TMP_WAV = path.join(TMP_DIR, "gas-geyser-mystery-bgm.wav");
 const FFMPEG = path.join(

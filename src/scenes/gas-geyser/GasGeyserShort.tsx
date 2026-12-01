@@ -47,7 +47,7 @@ export const GasGeyserShort: React.FC = () => {
         voiceoverSrc="gas-geyser/voiceover.mp3"
         voiceoverVolume={1.0}
         playbackRate={GAS_GEYSER_PLAYBACK_RATE}
-        bgmSrc="gas-geyser/bgm.mp3"
+        bgmKey="suspenseMystery"
         bgmVolume={0.11}
         dropouts={GAS_GEYSER_BGM_DROPOUTS}
         bgmLoop

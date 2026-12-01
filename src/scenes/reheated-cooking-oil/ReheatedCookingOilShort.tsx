@@ -39,7 +39,7 @@ export const ReheatedCookingOilShort: React.FC = () => {
         voiceoverSrc="reheated-cooking-oil/voiceover.mp3"
         voiceoverVolume={1.0}
         playbackRate={OIL_PLAYBACK_RATE}
-        bgmSrc="reheated-cooking-oil/bgm.mp3"
+        bgmKey="investigativePulse"
         bgmVolume={0.105}
         dropouts={OIL_BGM_DROPOUTS}
         bgmLoop

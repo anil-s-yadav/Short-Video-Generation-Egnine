@@ -37,7 +37,7 @@ export const ThePainkillerTrapShort: React.FC = () => {
         voiceoverSrc="the-painkiller-trap/voiceover.mp3"
         voiceoverVolume={1.5}
         playbackRate={PK_PLAYBACK_RATE}
-        bgmSrc="the-painkiller-trap/bgm.mp3"
+        bgmKey="investigativePulse"
         bgmVolume={0.13}
         dropouts={PK_BGM_DROPOUTS}
         bgmLoop

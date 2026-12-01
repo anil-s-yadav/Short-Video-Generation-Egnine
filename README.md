@@ -34,8 +34,9 @@ Open `http://localhost:3000` in your browser to scrub timelines, inspect scenes,
 ```text
 Video/
 ├── AGENTS.md                   # Video quality, anti-clutter, audio & folder hygiene rules
-├── public/                     # Media assets (voiceover.mp3, BGM, B-roll .mp4, SFX)
-│   ├── sfx/                    # Shared sound effects (whoosh, stamp, etc.)
+├── public/                     # Active media assets
+│   ├── bgm/                    # Shared background music library (src/engine/audio/bgmMap.ts)
+│   ├── sfx/                    # Shared sound effects (src/engine/audio/sfxMap.ts)
 │   ├── electric-wire/          # Assets for ElectricWireShort
 │   └── gas-geyser/             # Assets for GasGeyserShort
 ├── src/

@@ -1,4 +1,5 @@
 export * from "./audio/AudioEngine";
+export * from "./audio/bgmMap";
 export * from "./audio/sfxMap";
 export * from "./CameraRig";
 export * from "./EditFX";

@@ -36,7 +36,7 @@ export const LastGtaShort: React.FC = () => {
       {/* 2. Ducked Background Music Layer (~11% volume, seamless loop) */}
       <Loop durationInFrames={LAST_GTA_TOTAL_FRAMES}>
         <Audio
-          src={staticFile("doom-mask/bgm-mystery.mp3")}
+          src={staticFile("bgm/noir-mystery.mp3")}
           volume={0.11}
           startFrom={0}
         />

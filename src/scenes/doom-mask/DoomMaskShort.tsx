@@ -56,7 +56,7 @@ export const DoomMaskShort: React.FC = () => {
 
       {/* 2. Energetic Dark Investigative Mystery BGM (132 BPM, ducked ~10.5%–16%) */}
       <Audio
-        src={staticFile("doom-mask/bgm-mystery.mp3")}
+        src={staticFile("bgm/noir-mystery.mp3")}
         volume={getBgmVolume}
       />
 

@@ -95,7 +95,7 @@ fs.mkdirSync(scenesDir, { recursive: true });
 fs.writeFileSync(
   path.join(publicDir, "DROP_ASSETS_HERE.txt"),
   `Episode: ${slug} (style: ${styleId}, fps: ${fps})\n\n` +
-    `1. Drop voiceover.mp3 + optional bgm.mp3 into public/${slug}/\n` +
+    `1. Drop voiceover.mp3 into public/${slug}/ (keep shared BGMs inside public/bgm/ + src/engine/audio/bgmMap.ts)\n` +
     `2. Extract fast-seek proxy B-roll clips into public/${slug}/clips/:\n` +
     `   node scripts/slice-broll.js public/${slug}/raw.mp4 12.0 3.5 public/${slug}/clips/cut1.mp4\n` +
     `3. Auto-detect exact speech caption timestamps:\n` +

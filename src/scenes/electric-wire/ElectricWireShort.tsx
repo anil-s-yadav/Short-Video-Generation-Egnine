@@ -44,7 +44,7 @@ export const ElectricWireShort: React.FC = () => {
         voiceoverSrc="electric-wire/voiceover-synced.mp3"
         voiceoverVolume={1.0}
         playbackRate={ELECTRIC_WIRE_PLAYBACK_RATE}
-        bgmSrc="electric-wire/bgm.mp3"
+        bgmKey="rainThriller"
         bgmVolume={0.1}
         dropouts={ELECTRIC_WIRE_BGM_DROPOUTS}
         bgmLoop

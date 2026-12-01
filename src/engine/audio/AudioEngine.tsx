@@ -1,5 +1,6 @@
 import React from "react";
 import { Audio, interpolate, staticFile, useVideoConfig } from "remotion";
+import { BGM_MAP, BgmKey } from "./bgmMap";
 
 export interface BgmDropout {
   /** Timeline start time (in seconds) when BGM dips to near-silence */
@@ -21,7 +22,9 @@ export interface AudioEngineProps {
   playbackRate?: number;
   /** Preserve original vocal pitch when sped up (default true) */
   preservePitch?: boolean;
-  /** Explicit path relative to public/ for dark investigative BGM (no fallback track) */
+  /** Shared BGM key from `BGM_MAP` inside `public/bgm/` (preferred) */
+  bgmKey?: BgmKey;
+  /** Optional custom BGM path relative to public/ (overrides bgmKey) */
   bgmSrc?: string;
   /** Soft BGM bed volume (default 0.08; configurable up to 0.32 for quiet tracks) */
   bgmVolume?: number;
@@ -91,6 +94,7 @@ export const AudioEngine: React.FC<AudioEngineProps> = ({
   voiceoverVolume = 1.0,
   playbackRate = DEFAULT_PLAYBACK_RATE,
   preservePitch = true,
+  bgmKey,
   bgmSrc,
   bgmVolume = DEFAULT_BGM_VOLUME,
   dropouts = [],
@@ -98,6 +102,7 @@ export const AudioEngine: React.FC<AudioEngineProps> = ({
   seamlessLoop = false,
 }) => {
   const { fps, durationInFrames } = useVideoConfig();
+  const resolvedBgmSrc = bgmSrc ?? (bgmKey ? BGM_MAP[bgmKey] : undefined);
 
   const safeRate = clampPlaybackRate(playbackRate);
   // Voiceover is ALWAYS >= 1.0 (100% full clarity; never lowered)
@@ -157,9 +162,9 @@ export const AudioEngine: React.FC<AudioEngineProps> = ({
         />
       )}
 
-      {bgmSrc && (
+      {resolvedBgmSrc && (
         <Audio
-          src={resolveAssetSrc(bgmSrc)}
+          src={resolveAssetSrc(resolvedBgmSrc)}
           volume={getBgmVolume}
           loop={bgmLoop}
         />
