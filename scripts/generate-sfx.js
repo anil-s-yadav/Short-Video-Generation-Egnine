@@ -264,6 +264,85 @@ const GENERATORS = {
       return (thump + (buzz + arcCrack) * burst1 * 0.65) * 0.78;
     });
   },
+
+  // 16. Crystalline glass-stress resonant ping (hook / pinhole accent)
+  "glass-ping.mp3": () => {
+    return makeSamples(0.42, (t, _d, rng) => {
+      const atk = Math.min(1, t / 0.002);
+      const body =
+        Math.sin(2 * Math.PI * 2420 * t) * Math.exp(-t * 14) * 0.42 +
+        Math.sin(2 * Math.PI * 3690 * t) * Math.exp(-t * 19) * 0.28 +
+        Math.sin(2 * Math.PI * 5180 * t) * Math.exp(-t * 25) * 0.16;
+      const tick = rng() * Math.exp(-t * 160) * 0.32;
+      return (body * atk + tick) * 0.62;
+    });
+  },
+
+  // 17. High-pitched pressurized cabin air suction hiss
+  "air-hiss.mp3": () => {
+    let prev1 = 0;
+    let prev2 = 0;
+    let lp = 0;
+    return makeSamples(1.15, (t, d, rng) => {
+      const env =
+        Math.min(1, t / 0.08) *
+        Math.pow(Math.max(0, Math.sin((Math.PI * t) / d)), 0.55) *
+        Math.exp(-Math.max(0, t - 0.55) * 2.2);
+      const r = rng();
+      const hp = r - 0.88 * prev1 + 0.12 * prev2;
+      prev2 = prev1;
+      prev1 = r;
+      lp = lp * 0.38 + hp * 0.62;
+      const whistle = Math.sin(2 * Math.PI * (2950 + 480 * Math.sin(t * 9)) * t) * 0.08;
+      return (lp * 0.75 + whistle) * env * 0.65;
+    });
+  },
+
+  // 18. Crisp commercial aircraft cabin alert chime ("ding-dong" / warm alert ping)
+  "cabin-ping.mp3": () => {
+    return makeSamples(0.75, (t) => {
+      const e1 = Math.min(1, t / 0.004) * Math.exp(-t * 8.5);
+      const n1 =
+        (Math.sin(2 * Math.PI * 987.77 * t) + Math.sin(2 * Math.PI * 1975.53 * t) * 0.18) *
+        e1 *
+        0.48;
+      const dt2 = Math.max(0, t - 0.18);
+      const e2 = t > 0.18 ? Math.min(1, dt2 / 0.004) * Math.exp(-dt2 * 7.2) : 0;
+      const n2 =
+        t > 0.18
+          ? (Math.sin(2 * Math.PI * 783.99 * dt2) + Math.sin(2 * Math.PI * 1567.98 * dt2) * 0.16) *
+            e2 *
+            0.52
+          : 0;
+      return (n1 + n2) * 0.62;
+    });
+  },
+
+  // 19. Sharp multi-transient glass fracture crack
+  "glass-crack.mp3": () => {
+    let prev = 0;
+    return makeSamples(0.55, (t, _d, rng) => {
+      const hitTimes = [0.0, 0.018, 0.044, 0.082, 0.135];
+      let impulse = 0;
+      for (let i = 0; i < hitTimes.length; i++) {
+        const dt = t - hitTimes[i];
+        if (dt >= 0) {
+          const scale = 1 - i * 0.16;
+          impulse += Math.exp(-dt * (95 + i * 25)) * scale;
+        }
+      }
+      const r = rng();
+      const bright = r - prev * 0.9;
+      prev = r;
+      const shard =
+        (Math.sin(2 * Math.PI * 3200 * t) * 0.25 +
+          Math.sin(2 * Math.PI * 4850 * t) * 0.2 +
+          bright * 0.85) *
+        impulse;
+      const punch = Math.sin(2 * Math.PI * (140 * Math.exp(-t * 35) + 65) * t) * Math.exp(-t * 32) * 0.55;
+      return (shard * 0.65 + punch) * 0.78;
+    });
+  },
 };
 
 fs.mkdirSync(SFX_DIR, { recursive: true });

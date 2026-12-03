@@ -1,0 +1,20 @@
+{
+  "slug": "airplane-hole-myth",
+  "compositionId": "AirplaneBleedHoleShort",
+  "thumbId": "AirplaneBleedHoleThumb",
+  "outFile": "airplane-bleed-hole-short.mp4",
+  "fps": 30,
+  "totalFrames": 1066,
+  "playbackRate": 1.0,
+  "scenes": [
+    { "id": 1, "name": "Scene1_Hook", "start": 0, "end": 97 },
+    { "id": 2, "name": "Scene2_Altitude", "start": 98, "end": 194 },
+    { "id": 3, "name": "Scene3_LeakMyth", "start": 195, "end": 291 },
+    { "id": 4, "name": "Scene4A_BreathTrap", "start": 292, "end": 402 },
+    { "id": 5, "name": "Scene4B_WhyHole", "start": 403, "end": 456 },
+    { "id": 6, "name": "Scene5_ThreeLayers", "start": 457, "end": 635 },
+    { "id": 7, "name": "Scene6_PressureBalance", "start": 636, "end": 789 },
+    { "id": 8, "name": "Scene7_OuterCrackSave", "start": 790, "end": 942 },
+    { "id": 9, "name": "Scene8_SafetyLoop", "start": 943, "end": 1065 }
+  ]
+}

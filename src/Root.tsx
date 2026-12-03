@@ -36,6 +36,9 @@ import { PK_FPS, PK_TOTAL_FRAMES } from "./scenes/the-painkiller-trap/timeline";
 import { ElectricWireShort } from "./scenes/electric-wire/ElectricWireShort";
 import { ElectricWireThumb } from "./scenes/electric-wire/ElectricWireThumb";
 import { ELECTRIC_WIRE_FPS, ELECTRIC_WIRE_TOTAL_FRAMES } from "./scenes/electric-wire/timeline";
+import { AirplaneBleedHoleShort } from "./scenes/airplane-hole-myth/AirplaneBleedHoleShort";
+import { AirplaneBleedHoleThumb } from "./scenes/airplane-hole-myth/AirplaneBleedHoleThumb";
+import { AIRPLANE_FPS, AIRPLANE_TOTAL_FRAMES } from "./scenes/airplane-hole-myth/timeline";
 // __AUTO_EPISODE_IMPORTS__
 
 export const RemotionRoot: React.FC = () => {
@@ -48,6 +51,21 @@ export const RemotionRoot: React.FC = () => {
   return (
     <>
       {/* __AUTO_EPISODES__ */}
+      {/* --- Novel Facts: Airplane Bleed Hole Science Short (1080x1920, 30fps, 35.52s) --- */}
+      <Composition
+        id="AirplaneBleedHoleShort"
+        component={AirplaneBleedHoleShort}
+        durationInFrames={AIRPLANE_TOTAL_FRAMES}
+        fps={AIRPLANE_FPS}
+        width={1080}
+        height={1920}
+      />
+      <Still
+        id="AirplaneBleedHoleThumb"
+        component={AirplaneBleedHoleThumb}
+        width={1080}
+        height={1920}
+      />
       {/* --- Novel Facts: The Painkiller Trap Documentary Short (1080x1920, 60fps, 34.33s) --- */}
       <Composition
         id="ThePainkillerTrapShort"
