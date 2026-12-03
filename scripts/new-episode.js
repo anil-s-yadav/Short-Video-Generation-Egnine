@@ -90,8 +90,9 @@ fs.writeFileSync(
   path.join(publicDir, "DROP_ASSETS_HERE.txt"),
   `Episode: ${slug} (${fps}fps, bgmKey: ${bgmKey})\n\n` +
     `1. Keep voiceover.mp3 inside public/${slug}/ (keep shared BGMs inside public/bgm/ + src/engine/audio/bgmMap.ts)\n` +
-    `2. Store processed proxy B-roll in public/${slug}/clips/ and clean transparent cutouts in public/${slug}/cutouts/\n` +
-    `3. Measure voiceover pauses with ffmpeg silencedetect before locking src/scenes/${slug}/timeline.ts\n` +
+    `2. Trim any pause > 0.10s and generate Remotion segment timings:\n` +
+    `   npm run tighten:vo ${slug}\n` +
+    `3. Store processed proxy B-roll in public/${slug}/clips/ and clean transparent cutouts in public/${slug}/cutouts/\n` +
     `4. Render fast draft preview:  npm run render -- ${slug} --draft\n` +
     `5. Render production 1080x1920: npm run render -- ${slug}\n`
 );

@@ -21,7 +21,8 @@ Apply these mandatory rules whenever building or editing any Remotion episode in
    - Cut cleanly every `2–3s` across varied visual subjects (live `clips/*.mp4` B-roll, SVG diagrams, grounded character actions) using hard cuts or brisk `8–10f` `<WhipCut />`, `<GlitchSplit />`, `<ImpactFlash />`, and `<PunchZoom />` (`scale 1.0 → 1.15` push-ins or `1.18 → 1.05` pull-outs).
    - **Grounded Cutout Rule:** Remove artificial neon outer glows (`drop-shadow(0 0 ... red)`) from floor/road cutouts; seat shoes directly onto the road horizon using `<ContactShadow />` + gentle parallax + atmospheric particles/rain in front (`zIndex > cutout`).
 
-4. **Sample-Accurate Audio Sync & Seamless Replay Loop:**
-   - Measure exact speech pauses via `ffmpeg silencedetect` before setting cut frames or SFX. When speeding voiceover (`1.15x–1.2x`), use pre-`atempo` `atrim` in FFmpeg (`voiceover-synced.mp3`) so timestamps never drift mid-video.
+4. **Sample-Accurate Audio Sync, `<= 0.10s` Pause Trim & Seamless Replay Loop:**
+   - Trim **every pause longer than `0.10s`** (e.g., right before *"पर रुकिए"*, *"ताकि"*, transitions) down to a crisp `0.08s` breath via `npm run tighten:vo <slug>` or passing `voiceSegments` directly to `<AudioEngine />` (`src/engine/audio/trimPauses.ts`).
+   - Measure exact speech bursts via `ffmpeg silencedetect` before setting cut frames or SFX. When speeding voiceover (`1.15x–1.2x`), use pre-`atempo` `atrim` in FFmpeg (`voiceover-synced.mp3`) so timestamps never drift mid-video.
    - Insert a **`0.18s–0.22s` silence micro-beat** before the ending loop hook word (e.g. `"क्योंकि—"`), keep that closing word unsped (`0.92x–1.0x`), leave **`0.08s–0.12s` safety pad**, remove clutter text on the final `0.3s`, and flash straight into Frame `0`'s opening visual shot.
    - `voiceoverVolume = 1.0`, BGM in `public/bgm/` via `bgmKey` (`0.08–0.11`, dipped smoothly on reveals), SFX `<= 0.25`, zero `default.mp3`.

@@ -47,6 +47,7 @@ Video/
 │   └── scenes/<slug>/          # Timed scenes, timeline.ts & episode.config.json per episode
 ├── scripts/
 │   ├── smart-render.js         # Incremental scene-cached renderer (npm run render -- <slug>)
+│   ├── tighten-voiceover.js    # Trim any pause > 0.10s + emit Remotion segments (npm run tighten:vo)
 │   ├── new-episode.js          # One-command episode + thumbnail scaffold (npm run new:episode)
 │   ├── normalize-public.js     # Audit/clean duplicate public/ folders (npm run clean:public)
 │   ├── transcribe-captions.js  # Auto speech-burst & caption timing generator (npm run transcribe)

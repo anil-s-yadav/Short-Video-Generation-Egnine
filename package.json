@@ -7,6 +7,7 @@
     "dev": "remotion studio src/index.ts",
     "preview": "remotion studio src/index.ts",
     "measure": "node scripts/measure-audio.js",
+    "tighten:vo": "node scripts/tighten-voiceover.js",
     "transcribe": "node scripts/transcribe-captions.js",
     "slice:broll": "node scripts/slice-broll.js",
     "new:episode": "node scripts/new-episode.js",

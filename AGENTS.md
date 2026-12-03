@@ -18,6 +18,7 @@ Drive pacing with camera motion and crisp HUD primitives instead of boxed UI lay
 
 ## 3. Audio & Timing Discipline
 - **Voiceover is hero (`1.0` = `100%` volume):** Align every scene cut and beat to FFmpeg `silencedetect` timestamps (`atrim` before `atempo` when pacing speed).
+- **Mandatory `<= 0.10s` Pause Trim:** Trim any silent pause longer than **`0.10s`** (right before phrases like *"पर रुकिए"*, *"ताकि"*, scene switches) down to `~0.08s` using `npm run tighten:vo <slug>` or `<AudioEngine voiceSegments={VOICE_SEGMENTS} />` ([trimPauses.ts](src/engine/audio/trimPauses.ts)).
 - **Centralized BGM (`public/bgm/` + `bgmKey`):** Store ALL BGM tracks in `public/bgm/` registered in `src/engine/audio/bgmMap.ts` (`0.08–0.11` volume with silence `dropouts` before reveals). Keep SFX in `public/sfx/` (`<= 0.25`).
 - **Never use `default.mp3` anywhere.**
 

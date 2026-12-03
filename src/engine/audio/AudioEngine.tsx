@@ -1,6 +1,7 @@
 import React from "react";
-import { Audio, interpolate, staticFile, useVideoConfig } from "remotion";
+import { Audio, Sequence, interpolate, staticFile, useVideoConfig } from "remotion";
 import { BGM_MAP, BgmKey } from "./bgmMap";
+import { TightVoiceSegment } from "./trimPauses";
 
 export interface BgmDropout {
   /** Timeline start time (in seconds) when BGM dips to near-silence */
@@ -22,6 +23,12 @@ export interface AudioEngineProps {
   playbackRate?: number;
   /** Preserve original vocal pitch when sped up (default true) */
   preservePitch?: boolean;
+  /**
+   * Optional pre-computed speech bursts from `buildTightVoiceSegments` / `npm run tighten:vo`.
+   * When provided alongside raw `voiceoverSrc`, Remotion renders only active speech slices
+   * so any pause longer than `0.10s` (e.g., before "पर रुकिए", "ताकि") is trimmed cleanly!
+   */
+  voiceSegments?: TightVoiceSegment[];
   /** Shared BGM key from `BGM_MAP` inside `public/bgm/` (preferred) */
   bgmKey?: BgmKey;
   /** Optional custom BGM path relative to public/ (overrides bgmKey) */
@@ -94,6 +101,7 @@ export const AudioEngine: React.FC<AudioEngineProps> = ({
   voiceoverVolume = 1.0,
   playbackRate = DEFAULT_PLAYBACK_RATE,
   preservePitch = true,
+  voiceSegments,
   bgmKey,
   bgmSrc,
   bgmVolume = DEFAULT_BGM_VOLUME,
@@ -153,7 +161,43 @@ export const AudioEngine: React.FC<AudioEngineProps> = ({
 
   return (
     <>
-      {voiceoverSrc && (
+      {voiceoverSrc && voiceSegments && voiceSegments.length > 0 && (
+        <>
+          {voiceSegments.map((seg) => {
+            const fromFrame = Math.max(0, Math.round(seg.timelineStartSec * fps));
+            const rawLenSec = Math.max(0.03, seg.rawEndSec - seg.rawStartSec);
+            const segRate = clampPlaybackRate(seg.playbackRate ?? safeRate);
+            const seqDur = Math.max(2, Math.round((rawLenSec / segRate) * fps));
+            const trimBeforeFrames = Math.max(0, Math.round(seg.rawStartSec * fps));
+            const sourceFrames = Math.max(2, Math.round(rawLenSec * fps));
+            const segGain = seg.volume ?? safeVoiceVol;
+
+            return (
+              <Sequence
+                key={`vo-seg-${seg.index}`}
+                from={fromFrame}
+                durationInFrames={seqDur}
+              >
+                <Audio
+                  src={resolveAssetSrc(voiceoverSrc)}
+                  trimBefore={trimBeforeFrames}
+                  durationInFrames={sourceFrames}
+                  playbackRate={segRate}
+                  preservePitch={preservePitch}
+                  volume={(localF) => {
+                    // Subtle 1-frame (~16ms) edge micro-ramp prevents slice boundary clicks
+                    const fadeIn = localF < 1 ? 0.65 : 1;
+                    const fadeOut = localF >= seqDur - 1 ? 0.65 : 1;
+                    return segGain * Math.min(fadeIn, fadeOut);
+                  }}
+                />
+              </Sequence>
+            );
+          })}
+        </>
+      )}
+
+      {voiceoverSrc && (!voiceSegments || voiceSegments.length === 0) && (
         <Audio
           src={resolveAssetSrc(voiceoverSrc)}
           volume={safeVoiceVol}
