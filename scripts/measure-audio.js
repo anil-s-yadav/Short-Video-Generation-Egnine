@@ -1,4 +1,4 @@
-const { execSync } = require("child_process");
+const { execSync, spawnSync } = require("child_process");
 const fs = require("fs");
 const path = require("path");
 
@@ -18,15 +18,22 @@ function measureAudio(audioPath, { maxPauseSec = DEFAULT_MAX_PAUSE_SEC, noiseDb 
   const totalDuration = parseFloat(probeData.format.duration);
 
   // 2. Detect any pause > maxPauseSec (0.10s default) so zero dead air slips through
-  let silenceLogs = "";
-  try {
-    silenceLogs = execSync(
-      `npx remotion ffmpeg -i "${audioPath}" -af silencedetect=noise=${noiseDb}dB:d=${(maxPauseSec + 0.005).toFixed(3)} -f null -`,
-      { encoding: "utf-8", stdio: ["pipe", "pipe", "pipe"] }
-    );
-  } catch (err) {
-    silenceLogs = (err.stderr || "") + (err.stdout || "");
-  }
+  const silRes = spawnSync(
+    "npx",
+    [
+      "remotion",
+      "ffmpeg",
+      "-i",
+      audioPath,
+      "-af",
+      `silencedetect=noise=${noiseDb}dB:d=${(maxPauseSec + 0.005).toFixed(3)}`,
+      "-f",
+      "null",
+      "-",
+    ],
+    { encoding: "utf-8", shell: true }
+  );
+  const silenceLogs = `${silRes.stdout || ""}\n${silRes.stderr || ""}`;
 
   const silenceStarts = [...silenceLogs.matchAll(/silence_start:\s*([0-9.]+)/g)].map((m) =>
     parseFloat(m[1])
