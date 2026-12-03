@@ -26,6 +26,9 @@ export const SFX_MAP = {
   airHiss: "sfx/air-hiss.mp3",
   cabinPing: "sfx/cabin-ping.mp3",
   glassCrack: "sfx/glass-crack.mp3",
+  relaySnap: "sfx/relay-snap.mp3",
+  voltHum: "sfx/volt-hum.mp3",
+  thermalRumble: "sfx/thermal-rumble.mp3",
 } as const;
 
 export type SfxKey = keyof typeof SFX_MAP;
@@ -50,6 +53,9 @@ export const SFX_DEFAULT_VOLUME: Record<SfxKey, number> = {
   airHiss: 0.18,
   cabinPing: 0.17,
   glassCrack: 0.23,
+  relaySnap: 0.21,
+  voltHum: 0.15,
+  thermalRumble: 0.17,
 };
 
 export const MAX_SFX_VOLUME = 0.26;

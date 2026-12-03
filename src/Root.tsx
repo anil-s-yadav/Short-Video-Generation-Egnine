@@ -39,6 +39,9 @@ import { ELECTRIC_WIRE_FPS, ELECTRIC_WIRE_TOTAL_FRAMES } from "./scenes/electric
 import { AirplaneBleedHoleShort } from "./scenes/airplane-hole-myth/AirplaneBleedHoleShort";
 import { AirplaneBleedHoleThumb } from "./scenes/airplane-hole-myth/AirplaneBleedHoleThumb";
 import { AIRPLANE_FPS, AIRPLANE_TOTAL_FRAMES } from "./scenes/airplane-hole-myth/timeline";
+import { OverchargingPhoneShort } from "./scenes/overcharging-phone/OverchargingPhoneShort";
+import { OverchargingPhoneThumb } from "./scenes/overcharging-phone/OverchargingPhoneThumb";
+import { OVERCHARGING_FPS, OVERCHARGING_TOTAL_FRAMES } from "./scenes/overcharging-phone/timeline";
 // __AUTO_EPISODE_IMPORTS__
 
 export const RemotionRoot: React.FC = () => {
@@ -51,6 +54,21 @@ export const RemotionRoot: React.FC = () => {
   return (
     <>
       {/* __AUTO_EPISODES__ */}
+      {/* --- Novel Facts: Overnight Phone Charging Battery Degradation (1080x1920, 30fps, 36.48s) --- */}
+      <Composition
+        id="OverchargingPhoneShort"
+        component={OverchargingPhoneShort}
+        durationInFrames={OVERCHARGING_TOTAL_FRAMES}
+        fps={OVERCHARGING_FPS}
+        width={1080}
+        height={1920}
+      />
+      <Still
+        id="OverchargingPhoneThumb"
+        component={OverchargingPhoneThumb}
+        width={1080}
+        height={1920}
+      />
       {/* --- Novel Facts: Airplane Bleed Hole Science Short (1080x1920, 30fps, 35.52s) --- */}
       <Composition
         id="AirplaneBleedHoleShort"

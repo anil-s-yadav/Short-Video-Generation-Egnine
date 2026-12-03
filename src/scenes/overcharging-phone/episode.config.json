@@ -1,0 +1,19 @@
+{
+  "slug": "overcharging-phone",
+  "compositionId": "OverchargingPhoneShort",
+  "thumbId": "OverchargingPhoneThumb",
+  "outFile": "overcharging-phone-short.mp4",
+  "fps": 30,
+  "totalFrames": 1095,
+  "playbackRate": 1.0,
+  "scenes": [
+    { "id": 1, "name": "Scene1_Hook100", "start": 0, "end": 122 },
+    { "id": 2, "name": "Scene2_ChipCutoff", "start": 123, "end": 290 },
+    { "id": 3, "name": "Scene3_NightMyth", "start": 291, "end": 451 },
+    { "id": 4, "name": "Scene4_MaxVoltage", "start": 452, "end": 624 },
+    { "id": 5, "name": "Scene5_MicroCycle", "start": 625, "end": 778 },
+    { "id": 6, "name": "Scene6_HeatDegrade", "start": 779, "end": 901 },
+    { "id": 7, "name": "Scene7A_TohKareinKya", "start": 902, "end": 924 },
+    { "id": 8, "name": "Scene7B_Limit80Loop", "start": 925, "end": 1094 }
+  ]
+}

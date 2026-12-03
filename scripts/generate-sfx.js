@@ -343,6 +343,55 @@ const GENERATORS = {
       return (shard * 0.65 + punch) * 0.78;
     });
   },
+
+  // 20. Crisp solid-state / electronic relay power cutoff snap
+  "relay-snap.mp3": () => {
+    return makeSamples(0.28, (t, _d, rng) => {
+      const click =
+        (Math.sin(2 * Math.PI * 2650 * t) * 0.45 + Math.sin(2 * Math.PI * 4100 * t) * 0.3 + rng() * 0.55) *
+        Math.exp(-t * 145);
+      const drop =
+        Math.sin(2 * Math.PI * (340 * Math.exp(-t * 28) + 85) * t) * Math.exp(-t * 24) * 0.62;
+      const latch =
+        t > 0.045
+          ? (Math.sin(2 * Math.PI * 1850 * (t - 0.045)) * 0.32 + rng() * 0.25) *
+            Math.exp(-(t - 0.045) * 120)
+          : 0;
+      return (click * 0.72 + drop + latch * 0.6) * 0.74;
+    });
+  },
+
+  // 21. Taut high-voltage lithium-cell tension hum
+  "volt-hum.mp3": () => {
+    return makeSamples(1.35, (t, d, rng) => {
+      const env =
+        Math.min(1, t / 0.12) * Math.min(1, Math.max(0, (d - t) / 0.28));
+      const base =
+        Math.sin(2 * Math.PI * 110 * t) * 0.44 +
+        Math.sin(2 * Math.PI * 220 * t) * 0.28 +
+        Math.sin(2 * Math.PI * 330 * t) * 0.16;
+      const tensionLfo = 0.8 + 0.2 * Math.sin(2 * Math.PI * 6.5 * t);
+      const hiss = rng() * 0.04;
+      return (base * tensionLfo + hiss) * env * 0.46;
+    });
+  },
+
+  // 22. Warm thermal heat rumble + subtle cell overheat sizzle
+  "thermal-rumble.mp3": () => {
+    let lp = 0;
+    let prev = 0;
+    return makeSamples(1.15, (t, d, rng) => {
+      const env =
+        Math.min(1, t / 0.14) * Math.exp(-Math.max(0, t - 0.55) * 3.2) * Math.min(1, (d - t) / 0.12);
+      const r = rng();
+      lp = lp * 0.94 + r * 0.06;
+      const sub = Math.sin(2 * Math.PI * (52 + 12 * Math.sin(t * 7)) * t) * 0.45;
+      const hp = r - prev * 0.92;
+      prev = r;
+      const sizzle = hp * 0.22 * (0.65 + 0.35 * Math.sin(t * 19));
+      return (lp * 1.4 + sub + sizzle) * env * 0.58;
+    });
+  },
 };
 
 fs.mkdirSync(SFX_DIR, { recursive: true });
