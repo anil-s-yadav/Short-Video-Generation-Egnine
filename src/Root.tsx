@@ -42,6 +42,12 @@ import { AIRPLANE_FPS, AIRPLANE_TOTAL_FRAMES } from "./scenes/airplane-hole-myth
 import { OverchargingPhoneShort } from "./scenes/overcharging-phone/OverchargingPhoneShort";
 import { OverchargingPhoneThumb } from "./scenes/overcharging-phone/OverchargingPhoneThumb";
 import { OVERCHARGING_FPS, OVERCHARGING_TOTAL_FRAMES } from "./scenes/overcharging-phone/timeline";
+import { MainVideo as ChickenThaliShort } from "./scenes/180rs-chicken-thali/MainVideo";
+import { ChickenThaliThumb } from "./scenes/180rs-chicken-thali/ChickenThaliThumb";
+import {
+  CHICKEN_THALI_FPS,
+  CHICKEN_THALI_TOTAL_FRAMES,
+} from "./scenes/180rs-chicken-thali/timeline";
 // __AUTO_EPISODE_IMPORTS__
 
 export const RemotionRoot: React.FC = () => {
@@ -54,6 +60,21 @@ export const RemotionRoot: React.FC = () => {
   return (
     <>
       {/* __AUTO_EPISODES__ */}
+      {/* --- 180RS Chicken Thali 3 Kitchen Secrets (1080x1920, 30fps, 39.63s) --- */}
+      <Composition
+        id="ChickenThaliShort"
+        component={ChickenThaliShort}
+        durationInFrames={CHICKEN_THALI_TOTAL_FRAMES}
+        fps={CHICKEN_THALI_FPS}
+        width={1080}
+        height={1920}
+      />
+      <Still
+        id="ChickenThaliThumb"
+        component={ChickenThaliThumb}
+        width={1080}
+        height={1920}
+      />
       {/* --- Novel Facts: Overnight Phone Charging Battery Degradation (1080x1920, 30fps, 36.48s) --- */}
       <Composition
         id="OverchargingPhoneShort"
