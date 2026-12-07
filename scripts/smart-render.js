@@ -289,7 +289,8 @@ async function main() {
       enableCaching: true,
     });
 
-    const chromiumOptions = { gl: "angle" };
+    const glArg = args.find((a) => a.startsWith("--gl="));
+    const chromiumOptions = glArg ? { gl: glArg.split("=")[1] } : {};
     const browser = await openBrowser("chrome", { chromiumOptions });
 
     try {

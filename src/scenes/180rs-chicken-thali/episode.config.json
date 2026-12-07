@@ -1,57 +1,19 @@
 {
   "slug": "180rs-chicken-thali",
-  "fps": 30,
   "compositionId": "ChickenThaliShort",
   "thumbId": "ChickenThaliThumb",
   "outFile": "chicken_thali_short.mp4",
+  "fps": 60,
+  "totalFrames": 2012,
+  "playbackRate": 1.0,
   "scenes": [
-    {
-      "id": 1,
-      "name": "Scene1_Hook",
-      "start": 0,
-      "end": 169
-    },
-    {
-      "id": 2,
-      "name": "Scene2_ThreeSecrets",
-      "start": 170,
-      "end": 335
-    },
-    {
-      "id": 3,
-      "name": "Scene3_FixedChicken",
-      "start": 336,
-      "end": 476
-    },
-    {
-      "id": 4,
-      "name": "Scene4_Rassa15Rs",
-      "start": 477,
-      "end": 565
-    },
-    {
-      "id": 5,
-      "name": "Scene5_BhakriEating",
-      "start": 566,
-      "end": 667
-    },
-    {
-      "id": 6,
-      "name": "Scene6_KatoriXray",
-      "start": 668,
-      "end": 803
-    },
-    {
-      "id": 7,
-      "name": "Scene7_SolkadhiChaas",
-      "start": 804,
-      "end": 1058
-    },
-    {
-      "id": 8,
-      "name": "Scene8_OutroProfit",
-      "start": 1059,
-      "end": 1188
-    }
+    { "id": 1, "name": "Scene1_Hook", "start": 0, "end": 298 },
+    { "id": 2, "name": "Scene2_KitchenSecrets", "start": 299, "end": 591 },
+    { "id": 3, "name": "Scene3_FixedChicken", "start": 592, "end": 814 },
+    { "id": 4, "name": "Scene4_Rassa15Rs", "start": 815, "end": 963 },
+    { "id": 5, "name": "Scene5_BhakriEating", "start": 964, "end": 1125 },
+    { "id": 6, "name": "Scene6_KatoriXray", "start": 1126, "end": 1362 },
+    { "id": 7, "name": "Scene7_SolkadhiChaas", "start": 1363, "end": 1788 },
+    { "id": 8, "name": "Scene8_OutroProfit", "start": 1789, "end": 2011 }
   ]
 }

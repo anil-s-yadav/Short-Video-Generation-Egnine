@@ -42,7 +42,7 @@ import { AIRPLANE_FPS, AIRPLANE_TOTAL_FRAMES } from "./scenes/airplane-hole-myth
 import { OverchargingPhoneShort } from "./scenes/overcharging-phone/OverchargingPhoneShort";
 import { OverchargingPhoneThumb } from "./scenes/overcharging-phone/OverchargingPhoneThumb";
 import { OVERCHARGING_FPS, OVERCHARGING_TOTAL_FRAMES } from "./scenes/overcharging-phone/timeline";
-import { MainVideo as ChickenThaliShort } from "./scenes/180rs-chicken-thali/MainVideo";
+import { ChickenThaliShort } from "./scenes/180rs-chicken-thali/ChickenThaliShort";
 import { ChickenThaliThumb } from "./scenes/180rs-chicken-thali/ChickenThaliThumb";
 import {
   CHICKEN_THALI_FPS,
@@ -60,7 +60,7 @@ export const RemotionRoot: React.FC = () => {
   return (
     <>
       {/* __AUTO_EPISODES__ */}
-      {/* --- 180RS Chicken Thali 3 Kitchen Secrets (1080x1920, 30fps, 39.63s) --- */}
+      {/* --- 180RS Chicken Thali 3 Kitchen Secrets (1080x1920, 60fps, 33.53s) --- */}
       <Composition
         id="ChickenThaliShort"
         component={ChickenThaliShort}
