@@ -1,98 +1,53 @@
 import React from "react";
-import { OffthreadVideo, staticFile } from "remotion";
+import { ViralThumbnail } from "../../engine";
 import { HINDI_CAPTION_FONT, HUD_UI_FONT } from "./fonts";
 
 /**
  * High-CTR 9:16 (1080x1920) Thumbnail Still for FraudCallShort.
+ * Built with ViralThumbnail:
+ * - Startled red-lit man glaring at glowing bot-eye phone (startFrom=24, unobstructed eyes)
+ * - Huge upper Hindi hook + slanted danger stamp above hairline
+ * - Glowing target reticle + curved CTR arrow directly onto the bot-eye phone screen
+ * - Lower curiosity-gap stakes strip driving immediate tap urgency
  */
 export const FraudCallThumb: React.FC = () => {
   return (
-    <div
-      style={{
-        width: 1080,
-        height: 1920,
-        backgroundColor: "#06080D",
-        position: "relative",
-        overflow: "hidden",
+    <ViralThumbnail
+      clipSrc="fraud-call/clips/01_frame0_trap_call.mp4"
+      clipStartFrom={24}
+      mediaScale={1.07}
+      mediaTransformOrigin="center 34%"
+      mediaObjectPosition="center 30%"
+      mediaFilter="contrast(1.18) saturate(1.24) brightness(1.04)"
+      accentColor="#FF2D20"
+      highlightColor="#FACC15"
+      liveBadge="UNKNOWN CALL • 00:03"
+      headline="'हेलो' मत बोलना!"
+      headlineAccent="'हेलो'"
+      headlineFontSize={106}
+      stampText="🚫 बॉट कॉल ट्रैप!"
+      bottomHook="1 'हेलो' → SPAM LIST पक्की! ⚠️"
+      spotlight={{
+        x: 365,
+        y: 1300,
+        radius: 132,
+        color: "#FACC15",
+        label: "BOT ACTIVE!",
       }}
-    >
-      <OffthreadVideo
-        src={staticFile("fraud-call/clips/01_frame0_trap_call.mp4")}
-        startFrom={36}
-        muted
-        style={{
-          position: "absolute",
-          inset: 0,
-          width: "100%",
-          height: "100%",
-          objectFit: "cover",
-          transform: "scale(1.08)",
-          transformOrigin: "center 42%",
-          filter: "contrast(1.12) saturate(1.15)",
-        }}
-      />
-
-      <div
-        style={{
-          position: "absolute",
-          inset: 0,
-          background:
-            "linear-gradient(180deg, rgba(4, 6, 12, 0.88) 0%, rgba(4, 6, 12, 0.30) 36%, rgba(4, 6, 12, 0.16) 66%, rgba(4, 6, 12, 0.88) 100%)",
-        }}
-      />
-
-      <div
-        style={{
-          position: "absolute",
-          top: 230,
-          left: 56,
-          right: 56,
-          display: "flex",
-          flexDirection: "column",
-          alignItems: "center",
-          gap: 20,
-          zIndex: 40,
-        }}
-      >
-        <div
-          style={{
-            fontFamily: HINDI_CAPTION_FONT,
-            fontWeight: 900,
-            fontSize: 94,
-            lineHeight: 1.24,
-            color: "#FFFFFF",
-            textAlign: "center",
-            WebkitTextStroke: "14px #04060B",
-            paintOrder: "stroke fill",
-            textShadow: "0 12px 32px rgba(0, 0, 0, 0.95)",
-          }}
-        >
-          &apos;हेलो&apos; मत बोलना!
-        </div>
-
-        <div
-          style={{
-            transform: "rotate(-3deg)",
-            backgroundColor: "rgba(220, 38, 38, 0.95)",
-            border: "5px solid #FACC15",
-            borderRadius: 20,
-            padding: "12px 42px",
-            boxShadow: "0 0 42px rgba(255, 59, 48, 0.8), 0 16px 36px rgba(0,0,0,0.92)",
-          }}
-        >
-          <span
-            style={{
-              fontFamily: HUD_UI_FONT,
-              fontWeight: 900,
-              fontSize: 58,
-              letterSpacing: "2px",
-              color: "#FFFFFF",
-            }}
-          >
-            3 SEC SILENT CALL TRAP
-          </span>
-        </div>
-      </div>
-    </div>
+      arrow={{
+        x1: 935,
+        y1: 700,
+        cx: 955,
+        cy: 1110,
+        x2: 518,
+        y2: 1278,
+        color: "#FACC15",
+        strokeWidth: 14,
+      }}
+      displayFont={HINDI_CAPTION_FONT}
+      uiFont={HUD_UI_FONT}
+      topOffsetPx={84}
+      bottomOffsetPx={176}
+    />
   );
 };

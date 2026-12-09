@@ -332,56 +332,26 @@ export const ${pascal}Short: React.FC = () => {
 `
 );
 
-// Matching Thumb Still
+// Matching High-CTR Viral Thumbnail Still
 fs.writeFileSync(
   thumbFile,
   `import React from "react";
-import { AbsoluteFill } from "remotion";
-import { montserratFont } from "../../components/paper/fonts";
+import { ViralThumbnail } from "../../engine";
 
 export const ${pascal}Thumb: React.FC = () => {
   return (
-    <AbsoluteFill
-      style={{
-        background: "radial-gradient(circle at 50% 45%, #450A0A 0%, #090D16 62%, #030508 100%)",
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "center",
-        justifyContent: "flex-start",
-        paddingTop: 150,
-      }}
-    >
-      <div
-        style={{
-          fontFamily: montserratFont,
-          fontWeight: 900,
-          fontSize: 96,
-          color: "#FFFFFF",
-          WebkitTextStroke: "14px #050608",
-          paintOrder: "stroke fill",
-          textAlign: "center",
-          maxWidth: 920,
-          lineHeight: 1.05,
-        }}
-      >
-        ${title}
-      </div>
-      <div
-        style={{
-          marginTop: 22,
-          padding: "12px 34px",
-          backgroundColor: "#FF3B30",
-          borderRadius: 16,
-          border: "4px solid #FFFFFF",
-          fontFamily: montserratFont,
-          fontWeight: 900,
-          fontSize: 52,
-          color: "#FFFFFF",
-        }}
-      >
-        DON&apos;T IGNORE
-      </div>
-    </AbsoluteFill>
+    <ViralThumbnail
+      // clipSrc="${slug}/clips/01_hook.mp4"
+      // clipStartFrom={20}
+      liveBadge="ALERT • 00:01"
+      headline="${title}"
+      stampText="🚫 सच जान लो!"
+      bottomHook="आख़िर तक देखो! 👀"
+      spotlight={{ x: 540, y: 1120, radius: 130, color: "#FACC15", label: "LOOK HERE!" }}
+      arrow={{ x1: 820, y1: 600, cx: 880, cy: 900, x2: 660, y2: 1060, color: "#FACC15" }}
+      accentColor="#FF2D20"
+      highlightColor="#FACC15"
+    />
   );
 };
 `

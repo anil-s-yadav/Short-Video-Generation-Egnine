@@ -124,7 +124,8 @@ function parseCliFlags(args = process.argv.slice(2)) {
     cleanCache: args.includes("--clean-cache"),
     statusOnly: args.includes("--status") || args.includes("--inspect-cache"),
     saveParts: !args.includes("--no-parts"),
-    renderThumb: args.includes("--thumb"),
+    renderThumb: args.includes("--thumb") || args.includes("--thumb-only"),
+    thumbOnly: args.includes("--thumb-only"),
     noBundleCache: args.includes("--no-bundle-cache"),
     noBatchSplit: args.includes("--no-batch"),
     qaOnly: args.includes("--qa-only"),
@@ -743,7 +744,9 @@ async function runChunkedRender({ root, epConfig, isDraft: forcedDraft = false, 
       (f) => path.basename(f) !== "AudioLayer.tsx"
     ),
     ...getAllFiles(path.join(root, "src", "engine")).filter(
-      (f) => !f.includes(`${path.sep}audio${path.sep}`)
+      (f) =>
+        !f.includes(`${path.sep}audio${path.sep}`) &&
+        path.basename(f) !== "ViralThumbnail.tsx"
     ),
     ...getAllFiles(path.join(root, "src", "styles")),
     path.join(root, "remotion.config.ts"),
@@ -898,8 +901,8 @@ async function runChunkedRender({ root, epConfig, isDraft: forcedDraft = false, 
     customGl: flags.customGl,
   });
   const dirtyPartIds = new Set(dirtyParts.map((d) => d.part.id));
-  const runVideoParts = !flags.qaOnly ? dirtyParts : [];
-  const runAudio = !flags.qaOnly && needAudio;
+  const runVideoParts = !flags.qaOnly && !flags.thumbOnly ? dirtyParts : [];
+  const runAudio = !flags.qaOnly && !flags.thumbOnly && needAudio;
   const needChromium =
     runVideoParts.length > 0 || runAudio || flags.renderThumb || flags.qaFrames.length > 0;
 
@@ -1032,9 +1035,10 @@ async function runChunkedRender({ root, epConfig, isDraft: forcedDraft = false, 
           composition: thumbComp,
           serveUrl,
           puppeteerInstance: browser,
-          outputLocation: thumbOut,
+          output: thumbOut,
           frame: 0,
           imageFormat: "png",
+          chromiumOptions: profile.chromiumOptions,
           scale: isDraft ? 0.5 : 1,
           overwrite: true,
         });
@@ -1047,8 +1051,10 @@ async function runChunkedRender({ root, epConfig, isDraft: forcedDraft = false, 
     console.log(`\n[FAST SKIP] 100% parts + audio cached — skipping Webpack & Chrome!`);
   }
 
-  if (flags.qaOnly) {
-    console.log(`\n[DONE] QA frames complete (--qa-only) in ${((Date.now() - tStart) / 1000).toFixed(2)}s!`);
+  if (flags.qaOnly || flags.thumbOnly) {
+    console.log(
+      `\n[DONE] ${flags.thumbOnly ? "Thumbnail" : "QA frames"} complete in ${((Date.now() - tStart) / 1000).toFixed(2)}s!`
+    );
     return;
   }
 

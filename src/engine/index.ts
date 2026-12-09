@@ -8,6 +8,7 @@ export * from "./ForegroundSlide";
 export * from "./LightingRig";
 export * from "./SceneStage";
 export * from "./TopTitle";
+export * from "./ViralThumbnail";
 
 export * from "./widgets/CircularPiP";
 export * from "./widgets/FlipCalendar3D";

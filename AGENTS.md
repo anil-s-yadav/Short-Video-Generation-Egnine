@@ -39,3 +39,11 @@ Every render goes through `scripts/smart-render.js` + `scripts/lib/chunk-cache-e
   - Fast draft + thumbnail + QA stills: `npm run render -- <slug> --draft --thumb --qa=0`
   - Advanced flags: `--no-parts` (skip `out/parts/`), `--clean-cache`, `--no-batch`, `--no-bundle-cache`, `--concurrency=N`, `--gl=angle|egl|swangle`.
 - **When editing timelines (`src/data/*.json` or `episode.config.json`):** Keep `episode.config.json` updated cleanly with exact scene `[start, end]` frame ranges, and put per-scene captions/cues inside `src/data/<slug>_timeline.json` so editing text/cues in one part leaves all other cached parts intact.
+
+## 6. High-CTR Viral Thumbnail Standard (`src/engine/ViralThumbnail.tsx`)
+Every episode thumbnail (`*Thumb.tsx` + `ShortThumbnail.tsx`) MUST use `<ViralThumbnail />` (exported from `src/engine`) and be built for maximum urge-to-click thumb-stop impact (`--thumb` or `--thumb-only`):
+- **Expressive hero frame:** Pick peak shock/emotion frame via `clipStartFrom`, color-boost contrast/saturation, and NEVER cover human eyes (place headline + slanted alert stamp above hairline `topOffsetPx ~96–130`, and lower stakes bar `bottomHook` around `bottomOffsetPx ~180`).
+- **Curiosity gap + focal direction:** Combine a bold highlighted `headline` (`headlineAccent` in `#FACC15`/`#FF2D20`, `16px` dark stroke), slanted `stampText`, dashed `spotlight` reticle, and curved neon `arrow` pointing directly onto the danger/secret prop.
+
+## 7. Response Style After Completion
+- Keep final completion responses concise: show only essential info (resolution/fps/duration/commit) + clickable links to the final video and thumbnail.

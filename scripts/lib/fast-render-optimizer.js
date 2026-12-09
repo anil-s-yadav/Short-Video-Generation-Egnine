@@ -384,7 +384,7 @@ async function renderQaFramesFast({
       composition,
       serveUrl,
       puppeteerInstance: browser,
-      outputLocation: outPng,
+      output: outPng,
       frame: safeFrame,
       imageFormat: "png",
       scale: isDraft ? 0.5 : 1,
