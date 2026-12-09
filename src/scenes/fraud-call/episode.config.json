@@ -1,0 +1,17 @@
+{
+  "slug": "fraud-call",
+  "fps": 30,
+  "compositionId": "FraudCallShort",
+  "thumbId": "FraudCallThumb",
+  "outFile": "fraud_call_short.mp4",
+  "scenes": [
+    { "id": 1, "name": "Scene01_TrapCall", "start": 0, "end": 192 },
+    { "id": 2, "name": "Scene02_HelloNetwork", "start": 193, "end": 322 },
+    { "id": 3, "name": "Scene03_SmartTrap", "start": 323, "end": 397 },
+    { "id": 4, "name": "Scene04_AutomatedBot", "start": 398, "end": 524 },
+    { "id": 5, "name": "Scene05_ActiveLock", "start": 525, "end": 655 },
+    { "id": 6, "name": "Scene06_SpamSwarm", "start": 656, "end": 757 },
+    { "id": 7, "name": "Scene07_CalmSilence", "start": 758, "end": 950 },
+    { "id": 8, "name": "Scene08_OutroQuestion", "start": 951, "end": 1006 }
+  ]
+}

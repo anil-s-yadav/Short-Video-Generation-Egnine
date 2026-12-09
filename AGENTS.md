@@ -25,3 +25,16 @@ Drive pacing with camera motion and crisp HUD primitives instead of boxed UI lay
 ## 4. Folder & Asset Hygiene (`public/`)
 - **One canonical `kebab-case` folder per episode (`public/<slug>/`):** Never create a second `public/<slug>/` folder if assets were dropped into a space or underscore folder (`npm run new:episode` and `npm run clean:public -- --fix` enforce this automatically).
 - **Keep processed derivatives inside `public/<slug>/clips/` and `public/<slug>/cutouts/`** and move unreferenced raw source originals to git-ignored `raw-assets/<slug>/` once finished, keeping GitHub lean and `smart-render.js` staging fast.
+
+## 5. Multi-Part Chunked Caching & Fast Edit-Render Protocol (CRITICAL)
+Every render goes through `scripts/smart-render.js` + `scripts/lib/chunk-cache-engine.js` (`.render-cache/<slug>-<mode>/`, `out/parts/<slug>/`, and final `out/<outFile>`). Never run raw `npx remotion render` for iterative edits:
+- **True Multi-Part Cache Isolation:** Each scene in `src/scenes/<slug>/episode.config.json` (or sub-chunked via `--max-part-sec=<sec>`) is hashed independently on its own `Scene*.tsx`, its own frame range `[start, end]`, its referenced `public/` assets (`clips/`, `cutouts/`), and its overlapping `[startFrame, endFrame]` slice in `src/data/*.json` (while excluding `*Thumb.tsx` and unrelated scenes).
+- **Always inspect or re-render ONLY changed parts:**
+  - Check what is cached vs dirty without rendering: `npm run render -- <slug> --status`
+  - Standard smart incremental render (skips Chromium if 100% cached, re-renders only dirty parts, outputs playable per-part clips in `out/parts/<slug>/` + stitched master `out/<outFile>`): `npm run render -- <slug>`
+  - Target/force specific edited part(s) only: `npm run render -- <slug> --part=5` or `--part=2,6` or `--from-part=4`
+  - Split long scenes into smaller sub-chunks: `npm run render -- <slug> --max-part-sec=3`
+  - Re-mix audio only (skips all video part renders): `npm run render -- <slug> --audio`
+  - Fast draft + thumbnail: `npm run render -- <slug> --draft --thumb`
+  - Skip exporting individual `out/parts/<slug>/` clips if unwanted: `--no-parts`; reset episode cache: `--clean-cache`.
+- **When editing timelines (`src/data/*.json` or `episode.config.json`):** Keep `episode.config.json` updated cleanly with exact scene `[start, end]` frame ranges, and put per-scene captions/cues inside `src/data/<slug>_timeline.json` so editing text/cues in one part leaves all other cached parts intact.

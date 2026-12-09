@@ -221,6 +221,15 @@ async function main() {
     ? JSON.parse(fs.readFileSync(manifestPath, "utf8"))
     : { scenes: {}, audio: "" };
 
+  // Delegate to upgraded Multi-Part Chunked Cache Engine (v2)
+  const { runChunkedRender } = require("./lib/chunk-cache-engine");
+  return await runChunkedRender({
+    root: ROOT,
+    epConfig,
+    isDraft,
+    args: process.argv.slice(2),
+  });
+
   const epScenesDir = path.join(ROOT, "src", "scenes", epConfig.slug);
   const masterName =
     fs.readdirSync(epScenesDir).find((f) => f.endsWith("Short.tsx")) ||

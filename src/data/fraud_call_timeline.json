@@ -1,0 +1,2861 @@
+{
+  "fps": 30,
+  "tightened": true,
+  "atempo": 1.06,
+  "audioFile": "fraud-call/vo_master.wav",
+  "totalDurationSec": 33.5542,
+  "totalFrames": 1007,
+  "cues": {
+    "scene1HelloWarnGlobalFrame": 140,
+    "scene1HelloWarnLocalFrame": 140,
+    "scene5ActiveGlobalFrame": 617,
+    "scene5ActiveLocalFrame": 92,
+    "scene7CountdownGlobalFrame": 850,
+    "scene7CountdownLocalFrame": 92,
+    "scene7CallEndGlobalFrame": 917,
+    "scene7CallEndLocalFrame": 159,
+    "finalWordEndSec": 33.45,
+    "finalWordEndFrame": 1004,
+    "totalDurationSec": 33.5542,
+    "totalFrames": 1007
+  },
+  "scenes": [
+    {
+      "id": 1,
+      "name": "Scene01_TrapCall",
+      "clip": "fraud-call/clips/01_frame0_trap_call.mp4",
+      "startFrame": 0,
+      "endFrame": 192,
+      "durationFrames": 193,
+      "startSec": 0.0,
+      "endSec": 6.433
+    },
+    {
+      "id": 2,
+      "name": "Scene02_HelloNetwork",
+      "clip": "fraud-call/clips/02_hello_network.mp4",
+      "startFrame": 193,
+      "endFrame": 322,
+      "durationFrames": 130,
+      "startSec": 6.433,
+      "endSec": 10.767
+    },
+    {
+      "id": 3,
+      "name": "Scene03_SmartTrap",
+      "clip": "fraud-call/clips/03_smart_trap.mp4",
+      "startFrame": 323,
+      "endFrame": 397,
+      "durationFrames": 75,
+      "startSec": 10.767,
+      "endSec": 13.267
+    },
+    {
+      "id": 4,
+      "name": "Scene04_AutomatedBot",
+      "clip": "fraud-call/clips/04_automated_bot.mp4",
+      "startFrame": 398,
+      "endFrame": 524,
+      "durationFrames": 127,
+      "startSec": 13.267,
+      "endSec": 17.5
+    },
+    {
+      "id": 5,
+      "name": "Scene05_ActiveLock",
+      "clip": "fraud-call/clips/05_active_lock.mp4",
+      "startFrame": 525,
+      "endFrame": 655,
+      "durationFrames": 131,
+      "startSec": 17.5,
+      "endSec": 21.867
+    },
+    {
+      "id": 6,
+      "name": "Scene06_SpamSwarm",
+      "clip": "fraud-call/clips/06_spam_swarm.mp4",
+      "startFrame": 656,
+      "endFrame": 757,
+      "durationFrames": 102,
+      "startSec": 21.867,
+      "endSec": 25.267
+    },
+    {
+      "id": 7,
+      "name": "Scene07_CalmSilence",
+      "clip": "fraud-call/clips/07_calm_silence.mp4",
+      "startFrame": 758,
+      "endFrame": 950,
+      "durationFrames": 193,
+      "startSec": 25.267,
+      "endSec": 31.7
+    },
+    {
+      "id": 8,
+      "name": "Scene08_OutroQuestion",
+      "clip": "fraud-call/clips/08_outro_question.mp4",
+      "startFrame": 951,
+      "endFrame": 1006,
+      "durationFrames": 56,
+      "startSec": 31.7,
+      "endSec": 33.567
+    }
+  ],
+  "words": [
+    {
+      "index": 0,
+      "word": "अनजान",
+      "cleanWord": "अनजान",
+      "sentenceIndex": 0,
+      "startSec": 0.0,
+      "endSec": 0.44,
+      "startFrame": 0,
+      "endFrame": 13,
+      "highlightColor": "#FACC15"
+    },
+    {
+      "index": 1,
+      "word": "नंबर",
+      "cleanWord": "नंबर",
+      "sentenceIndex": 0,
+      "startSec": 0.44,
+      "endSec": 0.76,
+      "startFrame": 13,
+      "endFrame": 23,
+      "highlightColor": "#FACC15"
+    },
+    {
+      "index": 2,
+      "word": "से",
+      "cleanWord": "से",
+      "sentenceIndex": 0,
+      "startSec": 0.76,
+      "endSec": 0.96,
+      "startFrame": 23,
+      "endFrame": 29,
+      "highlightColor": null
+    },
+    {
+      "index": 3,
+      "word": "कॉल",
+      "cleanWord": "कॉल",
+      "sentenceIndex": 0,
+      "startSec": 0.96,
+      "endSec": 1.2,
+      "startFrame": 29,
+      "endFrame": 36,
+      "highlightColor": null
+    },
+    {
+      "index": 4,
+      "word": "उठाते",
+      "cleanWord": "उठाते",
+      "sentenceIndex": 0,
+      "startSec": 1.2,
+      "endSec": 1.62,
+      "startFrame": 36,
+      "endFrame": 49,
+      "highlightColor": null
+    },
+    {
+      "index": 5,
+      "word": "ही",
+      "cleanWord": "ही",
+      "sentenceIndex": 0,
+      "startSec": 1.62,
+      "endSec": 1.86,
+      "startFrame": 49,
+      "endFrame": 56,
+      "highlightColor": null
+    },
+    {
+      "index": 6,
+      "word": "अगर",
+      "cleanWord": "अगर",
+      "sentenceIndex": 0,
+      "startSec": 2.02,
+      "endSec": 2.2,
+      "startFrame": 61,
+      "endFrame": 66,
+      "highlightColor": null
+    },
+    {
+      "index": 7,
+      "word": "सामने",
+      "cleanWord": "सामने",
+      "sentenceIndex": 0,
+      "startSec": 2.2,
+      "endSec": 2.62,
+      "startFrame": 66,
+      "endFrame": 79,
+      "highlightColor": null
+    },
+    {
+      "index": 8,
+      "word": "से",
+      "cleanWord": "से",
+      "sentenceIndex": 0,
+      "startSec": 2.62,
+      "endSec": 2.82,
+      "startFrame": 79,
+      "endFrame": 85,
+      "highlightColor": null
+    },
+    {
+      "index": 9,
+      "word": "तीन",
+      "cleanWord": "तीन",
+      "sentenceIndex": 0,
+      "startSec": 2.82,
+      "endSec": 3.14,
+      "startFrame": 85,
+      "endFrame": 94,
+      "highlightColor": "#FACC15"
+    },
+    {
+      "index": 10,
+      "word": "सेकंड",
+      "cleanWord": "सेकंड",
+      "sentenceIndex": 0,
+      "startSec": 3.14,
+      "endSec": 3.46,
+      "startFrame": 94,
+      "endFrame": 104,
+      "highlightColor": "#FACC15"
+    },
+    {
+      "index": 11,
+      "word": "तक",
+      "cleanWord": "तक",
+      "sentenceIndex": 0,
+      "startSec": 3.46,
+      "endSec": 3.5,
+      "startFrame": 104,
+      "endFrame": 105,
+      "highlightColor": null
+    },
+    {
+      "index": 12,
+      "word": "कोई",
+      "cleanWord": "कोई",
+      "sentenceIndex": 0,
+      "startSec": 3.5,
+      "endSec": 3.78,
+      "startFrame": 105,
+      "endFrame": 113,
+      "highlightColor": null
+    },
+    {
+      "index": 13,
+      "word": "आवाज़",
+      "cleanWord": "आवाज़",
+      "sentenceIndex": 0,
+      "startSec": 3.78,
+      "endSec": 4.14,
+      "startFrame": 113,
+      "endFrame": 124,
+      "highlightColor": null
+    },
+    {
+      "index": 14,
+      "word": "न",
+      "cleanWord": "न",
+      "sentenceIndex": 0,
+      "startSec": 4.14,
+      "endSec": 4.3,
+      "startFrame": 124,
+      "endFrame": 129,
+      "highlightColor": null
+    },
+    {
+      "index": 15,
+      "word": "आए,",
+      "cleanWord": "आए",
+      "sentenceIndex": 0,
+      "startSec": 4.3,
+      "endSec": 4.44,
+      "startFrame": 129,
+      "endFrame": 133,
+      "highlightColor": null
+    },
+    {
+      "index": 16,
+      "word": "तो",
+      "cleanWord": "तो",
+      "sentenceIndex": 0,
+      "startSec": 4.6,
+      "endSec": 4.68,
+      "startFrame": 138,
+      "endFrame": 140,
+      "highlightColor": null
+    },
+    {
+      "index": 17,
+      "word": "भूलकर",
+      "cleanWord": "भूलकर",
+      "sentenceIndex": 0,
+      "startSec": 4.68,
+      "endSec": 5.04,
+      "startFrame": 140,
+      "endFrame": 151,
+      "highlightColor": null
+    },
+    {
+      "index": 18,
+      "word": "भी",
+      "cleanWord": "भी",
+      "sentenceIndex": 0,
+      "startSec": 5.24,
+      "endSec": 5.42,
+      "startFrame": 157,
+      "endFrame": 163,
+      "highlightColor": null
+    },
+    {
+      "index": 19,
+      "word": "'हेलो'",
+      "cleanWord": "हेलो",
+      "sentenceIndex": 0,
+      "startSec": 5.68,
+      "endSec": 5.8,
+      "startFrame": 170,
+      "endFrame": 174,
+      "highlightColor": "#FF3B30"
+    },
+    {
+      "index": 20,
+      "word": "मत",
+      "cleanWord": "मत",
+      "sentenceIndex": 0,
+      "startSec": 5.8,
+      "endSec": 5.94,
+      "startFrame": 174,
+      "endFrame": 178,
+      "highlightColor": "#FF3B30"
+    },
+    {
+      "index": 21,
+      "word": "बोलना!",
+      "cleanWord": "बोलना",
+      "sentenceIndex": 0,
+      "startSec": 5.94,
+      "endSec": 6.44,
+      "startFrame": 178,
+      "endFrame": 193,
+      "highlightColor": "#FF3B30"
+    },
+    {
+      "index": 22,
+      "word": "ज़्यादातर",
+      "cleanWord": "ज़्यादातर",
+      "sentenceIndex": 1,
+      "startSec": 6.44,
+      "endSec": 6.98,
+      "startFrame": 193,
+      "endFrame": 209,
+      "highlightColor": null
+    },
+    {
+      "index": 23,
+      "word": "लोग",
+      "cleanWord": "लोग",
+      "sentenceIndex": 1,
+      "startSec": 6.98,
+      "endSec": 7.28,
+      "startFrame": 209,
+      "endFrame": 218,
+      "highlightColor": null
+    },
+    {
+      "index": 24,
+      "word": "इसे",
+      "cleanWord": "इसे",
+      "sentenceIndex": 1,
+      "startSec": 7.28,
+      "endSec": 7.54,
+      "startFrame": 218,
+      "endFrame": 226,
+      "highlightColor": null
+    },
+    {
+      "index": 25,
+      "word": "नेटवर्क",
+      "cleanWord": "नेटवर्क",
+      "sentenceIndex": 1,
+      "startSec": 7.54,
+      "endSec": 7.96,
+      "startFrame": 226,
+      "endFrame": 239,
+      "highlightColor": null
+    },
+    {
+      "index": 26,
+      "word": "की",
+      "cleanWord": "की",
+      "sentenceIndex": 1,
+      "startSec": 7.96,
+      "endSec": 8.1,
+      "startFrame": 239,
+      "endFrame": 243,
+      "highlightColor": null
+    },
+    {
+      "index": 27,
+      "word": "दिक्कत",
+      "cleanWord": "दिक्कत",
+      "sentenceIndex": 1,
+      "startSec": 8.1,
+      "endSec": 8.4,
+      "startFrame": 243,
+      "endFrame": 252,
+      "highlightColor": null
+    },
+    {
+      "index": 28,
+      "word": "समझकर",
+      "cleanWord": "समझकर",
+      "sentenceIndex": 1,
+      "startSec": 8.4,
+      "endSec": 8.66,
+      "startFrame": 252,
+      "endFrame": 260,
+      "highlightColor": null
+    },
+    {
+      "index": 29,
+      "word": "बार",
+      "cleanWord": "बार",
+      "sentenceIndex": 1,
+      "startSec": 9.14,
+      "endSec": 9.4,
+      "startFrame": 274,
+      "endFrame": 282,
+      "highlightColor": null
+    },
+    {
+      "index": 30,
+      "word": "बार",
+      "cleanWord": "बार",
+      "sentenceIndex": 1,
+      "startSec": 9.4,
+      "endSec": 9.76,
+      "startFrame": 282,
+      "endFrame": 293,
+      "highlightColor": null
+    },
+    {
+      "index": 31,
+      "word": "'हेलो",
+      "cleanWord": "हेलो",
+      "sentenceIndex": 1,
+      "startSec": 9.76,
+      "endSec": 10.0,
+      "startFrame": 293,
+      "endFrame": 300,
+      "highlightColor": null
+    },
+    {
+      "index": 32,
+      "word": "हेलो'",
+      "cleanWord": "हेलो",
+      "sentenceIndex": 1,
+      "startSec": 10.0,
+      "endSec": 10.2,
+      "startFrame": 300,
+      "endFrame": 306,
+      "highlightColor": null
+    },
+    {
+      "index": 33,
+      "word": "बोलते",
+      "cleanWord": "बोलते",
+      "sentenceIndex": 1,
+      "startSec": 10.2,
+      "endSec": 10.54,
+      "startFrame": 306,
+      "endFrame": 316,
+      "highlightColor": null
+    },
+    {
+      "index": 34,
+      "word": "हैं",
+      "cleanWord": "हैं",
+      "sentenceIndex": 1,
+      "startSec": 10.54,
+      "endSec": 10.76,
+      "startFrame": 316,
+      "endFrame": 323,
+      "highlightColor": null
+    },
+    {
+      "index": 35,
+      "word": "और",
+      "cleanWord": "और",
+      "sentenceIndex": 1,
+      "startSec": 10.76,
+      "endSec": 10.88,
+      "startFrame": 323,
+      "endFrame": 326,
+      "highlightColor": null
+    },
+    {
+      "index": 36,
+      "word": "यहीं",
+      "cleanWord": "यहीं",
+      "sentenceIndex": 1,
+      "startSec": 10.88,
+      "endSec": 11.28,
+      "startFrame": 326,
+      "endFrame": 338,
+      "highlightColor": null
+    },
+    {
+      "index": 37,
+      "word": "एक",
+      "cleanWord": "एक",
+      "sentenceIndex": 1,
+      "startSec": 11.28,
+      "endSec": 11.64,
+      "startFrame": 338,
+      "endFrame": 349,
+      "highlightColor": null
+    },
+    {
+      "index": 38,
+      "word": "स्मार्ट",
+      "cleanWord": "स्मार्ट",
+      "sentenceIndex": 1,
+      "startSec": 11.64,
+      "endSec": 12.08,
+      "startFrame": 349,
+      "endFrame": 362,
+      "highlightColor": "#FF3B30"
+    },
+    {
+      "index": 39,
+      "word": "जाल",
+      "cleanWord": "जाल",
+      "sentenceIndex": 1,
+      "startSec": 12.08,
+      "endSec": 12.36,
+      "startFrame": 362,
+      "endFrame": 371,
+      "highlightColor": "#FF3B30"
+    },
+    {
+      "index": 40,
+      "word": "में",
+      "cleanWord": "में",
+      "sentenceIndex": 1,
+      "startSec": 12.36,
+      "endSec": 12.56,
+      "startFrame": 371,
+      "endFrame": 377,
+      "highlightColor": null
+    },
+    {
+      "index": 41,
+      "word": "फँस",
+      "cleanWord": "फँस",
+      "sentenceIndex": 1,
+      "startSec": 12.56,
+      "endSec": 12.78,
+      "startFrame": 377,
+      "endFrame": 383,
+      "highlightColor": null
+    },
+    {
+      "index": 42,
+      "word": "जाते",
+      "cleanWord": "जाते",
+      "sentenceIndex": 1,
+      "startSec": 12.78,
+      "endSec": 13.12,
+      "startFrame": 383,
+      "endFrame": 394,
+      "highlightColor": null
+    },
+    {
+      "index": 43,
+      "word": "हैं।",
+      "cleanWord": "हैं",
+      "sentenceIndex": 1,
+      "startSec": 13.12,
+      "endSec": 13.28,
+      "startFrame": 394,
+      "endFrame": 398,
+      "highlightColor": null
+    },
+    {
+      "index": 44,
+      "word": "असल",
+      "cleanWord": "असल",
+      "sentenceIndex": 2,
+      "startSec": 13.28,
+      "endSec": 13.54,
+      "startFrame": 398,
+      "endFrame": 406,
+      "highlightColor": null
+    },
+    {
+      "index": 45,
+      "word": "में",
+      "cleanWord": "में",
+      "sentenceIndex": 2,
+      "startSec": 13.54,
+      "endSec": 13.76,
+      "startFrame": 406,
+      "endFrame": 413,
+      "highlightColor": null
+    },
+    {
+      "index": 46,
+      "word": "दूसरी",
+      "cleanWord": "दूसरी",
+      "sentenceIndex": 2,
+      "startSec": 13.76,
+      "endSec": 14.14,
+      "startFrame": 413,
+      "endFrame": 424,
+      "highlightColor": null
+    },
+    {
+      "index": 47,
+      "word": "तरफ़",
+      "cleanWord": "तरफ़",
+      "sentenceIndex": 2,
+      "startSec": 14.14,
+      "endSec": 14.4,
+      "startFrame": 424,
+      "endFrame": 432,
+      "highlightColor": null
+    },
+    {
+      "index": 48,
+      "word": "कोई",
+      "cleanWord": "कोई",
+      "sentenceIndex": 2,
+      "startSec": 14.4,
+      "endSec": 14.76,
+      "startFrame": 432,
+      "endFrame": 443,
+      "highlightColor": null
+    },
+    {
+      "index": 49,
+      "word": "इंसान",
+      "cleanWord": "इंसान",
+      "sentenceIndex": 2,
+      "startSec": 14.76,
+      "endSec": 15.1,
+      "startFrame": 443,
+      "endFrame": 453,
+      "highlightColor": null
+    },
+    {
+      "index": 50,
+      "word": "नहीं,",
+      "cleanWord": "नहीं",
+      "sentenceIndex": 2,
+      "startSec": 15.1,
+      "endSec": 15.44,
+      "startFrame": 453,
+      "endFrame": 463,
+      "highlightColor": null
+    },
+    {
+      "index": 51,
+      "word": "बल्कि",
+      "cleanWord": "बल्कि",
+      "sentenceIndex": 2,
+      "startSec": 15.52,
+      "endSec": 15.84,
+      "startFrame": 466,
+      "endFrame": 475,
+      "highlightColor": null
+    },
+    {
+      "index": 52,
+      "word": "एक",
+      "cleanWord": "एक",
+      "sentenceIndex": 2,
+      "startSec": 15.84,
+      "endSec": 16.04,
+      "startFrame": 475,
+      "endFrame": 481,
+      "highlightColor": null
+    },
+    {
+      "index": 53,
+      "word": "ऑटोमेटेड",
+      "cleanWord": "ऑटोमेटेड",
+      "sentenceIndex": 2,
+      "startSec": 16.04,
+      "endSec": 16.7,
+      "startFrame": 481,
+      "endFrame": 501,
+      "highlightColor": "#FF3B30"
+    },
+    {
+      "index": 54,
+      "word": "बॉट",
+      "cleanWord": "बॉट",
+      "sentenceIndex": 2,
+      "startSec": 16.7,
+      "endSec": 17.0,
+      "startFrame": 501,
+      "endFrame": 510,
+      "highlightColor": "#FF3B30"
+    },
+    {
+      "index": 55,
+      "word": "होता",
+      "cleanWord": "होता",
+      "sentenceIndex": 2,
+      "startSec": 17.0,
+      "endSec": 17.28,
+      "startFrame": 510,
+      "endFrame": 518,
+      "highlightColor": null
+    },
+    {
+      "index": 56,
+      "word": "है।",
+      "cleanWord": "है",
+      "sentenceIndex": 2,
+      "startSec": 17.28,
+      "endSec": 17.5,
+      "startFrame": 518,
+      "endFrame": 525,
+      "highlightColor": null
+    },
+    {
+      "index": 57,
+      "word": "जैसे",
+      "cleanWord": "जैसे",
+      "sentenceIndex": 3,
+      "startSec": 17.5,
+      "endSec": 17.88,
+      "startFrame": 525,
+      "endFrame": 536,
+      "highlightColor": null
+    },
+    {
+      "index": 58,
+      "word": "ही",
+      "cleanWord": "ही",
+      "sentenceIndex": 3,
+      "startSec": 18.0,
+      "endSec": 18.04,
+      "startFrame": 540,
+      "endFrame": 541,
+      "highlightColor": null
+    },
+    {
+      "index": 59,
+      "word": "वह",
+      "cleanWord": "वह",
+      "sentenceIndex": 3,
+      "startSec": 18.04,
+      "endSec": 18.14,
+      "startFrame": 541,
+      "endFrame": 544,
+      "highlightColor": null
+    },
+    {
+      "index": 60,
+      "word": "आपकी",
+      "cleanWord": "आपकी",
+      "sentenceIndex": 3,
+      "startSec": 18.14,
+      "endSec": 18.42,
+      "startFrame": 544,
+      "endFrame": 553,
+      "highlightColor": null
+    },
+    {
+      "index": 61,
+      "word": "आवाज़",
+      "cleanWord": "आवाज़",
+      "sentenceIndex": 3,
+      "startSec": 18.42,
+      "endSec": 18.8,
+      "startFrame": 553,
+      "endFrame": 564,
+      "highlightColor": null
+    },
+    {
+      "index": 62,
+      "word": "सुनता",
+      "cleanWord": "सुनता",
+      "sentenceIndex": 3,
+      "startSec": 18.8,
+      "endSec": 19.1,
+      "startFrame": 564,
+      "endFrame": 573,
+      "highlightColor": null
+    },
+    {
+      "index": 63,
+      "word": "है,",
+      "cleanWord": "है",
+      "sentenceIndex": 3,
+      "startSec": 19.1,
+      "endSec": 19.28,
+      "startFrame": 573,
+      "endFrame": 578,
+      "highlightColor": null
+    },
+    {
+      "index": 64,
+      "word": "सिस्टम",
+      "cleanWord": "सिस्टम",
+      "sentenceIndex": 3,
+      "startSec": 19.4,
+      "endSec": 19.74,
+      "startFrame": 582,
+      "endFrame": 592,
+      "highlightColor": null
+    },
+    {
+      "index": 65,
+      "word": "आपके",
+      "cleanWord": "आपके",
+      "sentenceIndex": 3,
+      "startSec": 19.74,
+      "endSec": 20.04,
+      "startFrame": 592,
+      "endFrame": 601,
+      "highlightColor": null
+    },
+    {
+      "index": 66,
+      "word": "नंबर",
+      "cleanWord": "नंबर",
+      "sentenceIndex": 3,
+      "startSec": 20.04,
+      "endSec": 20.36,
+      "startFrame": 601,
+      "endFrame": 611,
+      "highlightColor": null
+    },
+    {
+      "index": 67,
+      "word": "को",
+      "cleanWord": "को",
+      "sentenceIndex": 3,
+      "startSec": 20.36,
+      "endSec": 20.56,
+      "startFrame": 611,
+      "endFrame": 617,
+      "highlightColor": null
+    },
+    {
+      "index": 68,
+      "word": "'एक्टिव'",
+      "cleanWord": "एक्टिव",
+      "sentenceIndex": 3,
+      "startSec": 20.56,
+      "endSec": 21.04,
+      "startFrame": 617,
+      "endFrame": 631,
+      "highlightColor": "#FF3B30"
+    },
+    {
+      "index": 69,
+      "word": "मार्क",
+      "cleanWord": "मार्क",
+      "sentenceIndex": 3,
+      "startSec": 21.04,
+      "endSec": 21.28,
+      "startFrame": 631,
+      "endFrame": 638,
+      "highlightColor": null
+    },
+    {
+      "index": 70,
+      "word": "कर",
+      "cleanWord": "कर",
+      "sentenceIndex": 3,
+      "startSec": 21.28,
+      "endSec": 21.42,
+      "startFrame": 638,
+      "endFrame": 643,
+      "highlightColor": null
+    },
+    {
+      "index": 71,
+      "word": "देता",
+      "cleanWord": "देता",
+      "sentenceIndex": 3,
+      "startSec": 21.42,
+      "endSec": 21.68,
+      "startFrame": 643,
+      "endFrame": 650,
+      "highlightColor": null
+    },
+    {
+      "index": 72,
+      "word": "है",
+      "cleanWord": "है",
+      "sentenceIndex": 3,
+      "startSec": 21.68,
+      "endSec": 21.88,
+      "startFrame": 650,
+      "endFrame": 656,
+      "highlightColor": null
+    },
+    {
+      "index": 73,
+      "word": "और",
+      "cleanWord": "और",
+      "sentenceIndex": 3,
+      "startSec": 21.88,
+      "endSec": 22.0,
+      "startFrame": 656,
+      "endFrame": 660,
+      "highlightColor": null
+    },
+    {
+      "index": 74,
+      "word": "आपका",
+      "cleanWord": "आपका",
+      "sentenceIndex": 3,
+      "startSec": 22.0,
+      "endSec": 22.3,
+      "startFrame": 660,
+      "endFrame": 669,
+      "highlightColor": null
+    },
+    {
+      "index": 75,
+      "word": "नंबर",
+      "cleanWord": "नंबर",
+      "sentenceIndex": 3,
+      "startSec": 22.3,
+      "endSec": 22.68,
+      "startFrame": 669,
+      "endFrame": 680,
+      "highlightColor": null
+    },
+    {
+      "index": 76,
+      "word": "स्पैम",
+      "cleanWord": "स्पैम",
+      "sentenceIndex": 3,
+      "startSec": 22.68,
+      "endSec": 23.24,
+      "startFrame": 680,
+      "endFrame": 697,
+      "highlightColor": "#FF3B30"
+    },
+    {
+      "index": 77,
+      "word": "और",
+      "cleanWord": "और",
+      "sentenceIndex": 3,
+      "startSec": 23.24,
+      "endSec": 23.48,
+      "startFrame": 697,
+      "endFrame": 704,
+      "highlightColor": null
+    },
+    {
+      "index": 78,
+      "word": "स्कैम",
+      "cleanWord": "स्कैम",
+      "sentenceIndex": 3,
+      "startSec": 23.48,
+      "endSec": 23.88,
+      "startFrame": 704,
+      "endFrame": 716,
+      "highlightColor": "#FF3B30"
+    },
+    {
+      "index": 79,
+      "word": "कॉल्स",
+      "cleanWord": "कॉल्स",
+      "sentenceIndex": 3,
+      "startSec": 23.88,
+      "endSec": 24.18,
+      "startFrame": 716,
+      "endFrame": 725,
+      "highlightColor": "#FF3B30"
+    },
+    {
+      "index": 80,
+      "word": "की",
+      "cleanWord": "की",
+      "sentenceIndex": 3,
+      "startSec": 24.18,
+      "endSec": 24.3,
+      "startFrame": 725,
+      "endFrame": 729,
+      "highlightColor": null
+    },
+    {
+      "index": 81,
+      "word": "लिस्ट",
+      "cleanWord": "लिस्ट",
+      "sentenceIndex": 3,
+      "startSec": 24.3,
+      "endSec": 24.52,
+      "startFrame": 729,
+      "endFrame": 736,
+      "highlightColor": null
+    },
+    {
+      "index": 82,
+      "word": "में",
+      "cleanWord": "में",
+      "sentenceIndex": 3,
+      "startSec": 24.52,
+      "endSec": 24.62,
+      "startFrame": 736,
+      "endFrame": 739,
+      "highlightColor": null
+    },
+    {
+      "index": 83,
+      "word": "चला",
+      "cleanWord": "चला",
+      "sentenceIndex": 3,
+      "startSec": 24.62,
+      "endSec": 24.86,
+      "startFrame": 739,
+      "endFrame": 746,
+      "highlightColor": null
+    },
+    {
+      "index": 84,
+      "word": "जाता",
+      "cleanWord": "जाता",
+      "sentenceIndex": 3,
+      "startSec": 24.86,
+      "endSec": 25.12,
+      "startFrame": 746,
+      "endFrame": 754,
+      "highlightColor": null
+    },
+    {
+      "index": 85,
+      "word": "है।",
+      "cleanWord": "है",
+      "sentenceIndex": 3,
+      "startSec": 25.12,
+      "endSec": 25.28,
+      "startFrame": 754,
+      "endFrame": 758,
+      "highlightColor": null
+    },
+    {
+      "index": 86,
+      "word": "इसलिए",
+      "cleanWord": "इसलिए",
+      "sentenceIndex": 4,
+      "startSec": 25.28,
+      "endSec": 25.6,
+      "startFrame": 758,
+      "endFrame": 768,
+      "highlightColor": null
+    },
+    {
+      "index": 87,
+      "word": "अगली",
+      "cleanWord": "अगली",
+      "sentenceIndex": 4,
+      "startSec": 25.6,
+      "endSec": 26.02,
+      "startFrame": 768,
+      "endFrame": 781,
+      "highlightColor": null
+    },
+    {
+      "index": 88,
+      "word": "बार",
+      "cleanWord": "बार",
+      "sentenceIndex": 4,
+      "startSec": 26.02,
+      "endSec": 26.34,
+      "startFrame": 781,
+      "endFrame": 790,
+      "highlightColor": null
+    },
+    {
+      "index": 89,
+      "word": "अनजान",
+      "cleanWord": "अनजान",
+      "sentenceIndex": 4,
+      "startSec": 26.34,
+      "endSec": 26.88,
+      "startFrame": 790,
+      "endFrame": 806,
+      "highlightColor": null
+    },
+    {
+      "index": 90,
+      "word": "कॉल",
+      "cleanWord": "कॉल",
+      "sentenceIndex": 4,
+      "startSec": 26.88,
+      "endSec": 27.12,
+      "startFrame": 806,
+      "endFrame": 814,
+      "highlightColor": null
+    },
+    {
+      "index": 91,
+      "word": "पर",
+      "cleanWord": "पर",
+      "sentenceIndex": 4,
+      "startSec": 27.12,
+      "endSec": 27.28,
+      "startFrame": 814,
+      "endFrame": 818,
+      "highlightColor": null
+    },
+    {
+      "index": 92,
+      "word": "सन्नाटा",
+      "cleanWord": "सन्नाटा",
+      "sentenceIndex": 4,
+      "startSec": 27.28,
+      "endSec": 27.86,
+      "startFrame": 818,
+      "endFrame": 836,
+      "highlightColor": null
+    },
+    {
+      "index": 93,
+      "word": "मिले,",
+      "cleanWord": "मिले",
+      "sentenceIndex": 4,
+      "startSec": 27.86,
+      "endSec": 28.1,
+      "startFrame": 836,
+      "endFrame": 843,
+      "highlightColor": null
+    },
+    {
+      "index": 94,
+      "word": "तो",
+      "cleanWord": "तो",
+      "sentenceIndex": 4,
+      "startSec": 28.18,
+      "endSec": 28.32,
+      "startFrame": 845,
+      "endFrame": 850,
+      "highlightColor": null
+    },
+    {
+      "index": 95,
+      "word": "तीन",
+      "cleanWord": "तीन",
+      "sentenceIndex": 4,
+      "startSec": 28.32,
+      "endSec": 28.62,
+      "startFrame": 850,
+      "endFrame": 859,
+      "highlightColor": "#FACC15"
+    },
+    {
+      "index": 96,
+      "word": "सेकंड",
+      "cleanWord": "सेकंड",
+      "sentenceIndex": 4,
+      "startSec": 28.62,
+      "endSec": 29.04,
+      "startFrame": 859,
+      "endFrame": 871,
+      "highlightColor": "#FACC15"
+    },
+    {
+      "index": 97,
+      "word": "चुप",
+      "cleanWord": "चुप",
+      "sentenceIndex": 4,
+      "startSec": 29.04,
+      "endSec": 29.28,
+      "startFrame": 871,
+      "endFrame": 878,
+      "highlightColor": "#FACC15"
+    },
+    {
+      "index": 98,
+      "word": "रहिए",
+      "cleanWord": "रहिए",
+      "sentenceIndex": 4,
+      "startSec": 29.28,
+      "endSec": 29.5,
+      "startFrame": 878,
+      "endFrame": 885,
+      "highlightColor": "#FACC15"
+    },
+    {
+      "index": 99,
+      "word": "बॉट",
+      "cleanWord": "बॉट",
+      "sentenceIndex": 4,
+      "startSec": 29.64,
+      "endSec": 29.98,
+      "startFrame": 889,
+      "endFrame": 899,
+      "highlightColor": null
+    },
+    {
+      "index": 100,
+      "word": "होगा",
+      "cleanWord": "होगा",
+      "sentenceIndex": 4,
+      "startSec": 29.98,
+      "endSec": 30.28,
+      "startFrame": 899,
+      "endFrame": 908,
+      "highlightColor": null
+    },
+    {
+      "index": 101,
+      "word": "तो",
+      "cleanWord": "तो",
+      "sentenceIndex": 4,
+      "startSec": 30.4,
+      "endSec": 30.56,
+      "startFrame": 912,
+      "endFrame": 917,
+      "highlightColor": null
+    },
+    {
+      "index": 102,
+      "word": "कॉल",
+      "cleanWord": "कॉल",
+      "sentenceIndex": 4,
+      "startSec": 30.56,
+      "endSec": 30.82,
+      "startFrame": 917,
+      "endFrame": 925,
+      "highlightColor": "#22C55E"
+    },
+    {
+      "index": 103,
+      "word": "खुद",
+      "cleanWord": "खुद",
+      "sentenceIndex": 4,
+      "startSec": 30.82,
+      "endSec": 31.1,
+      "startFrame": 925,
+      "endFrame": 933,
+      "highlightColor": "#22C55E"
+    },
+    {
+      "index": 104,
+      "word": "कट",
+      "cleanWord": "कट",
+      "sentenceIndex": 4,
+      "startSec": 31.1,
+      "endSec": 31.32,
+      "startFrame": 933,
+      "endFrame": 940,
+      "highlightColor": "#22C55E"
+    },
+    {
+      "index": 105,
+      "word": "जाएगी।",
+      "cleanWord": "जाएगी",
+      "sentenceIndex": 4,
+      "startSec": 31.32,
+      "endSec": 31.66,
+      "startFrame": 940,
+      "endFrame": 950,
+      "highlightColor": "#22C55E"
+    },
+    {
+      "index": 106,
+      "word": "क्या",
+      "cleanWord": "क्या",
+      "sentenceIndex": 5,
+      "startSec": 31.74,
+      "endSec": 31.9,
+      "startFrame": 952,
+      "endFrame": 957,
+      "highlightColor": null
+    },
+    {
+      "index": 107,
+      "word": "आपके",
+      "cleanWord": "आपके",
+      "sentenceIndex": 5,
+      "startSec": 31.9,
+      "endSec": 32.2,
+      "startFrame": 957,
+      "endFrame": 966,
+      "highlightColor": null
+    },
+    {
+      "index": 108,
+      "word": "पास",
+      "cleanWord": "पास",
+      "sentenceIndex": 5,
+      "startSec": 32.2,
+      "endSec": 32.4,
+      "startFrame": 966,
+      "endFrame": 972,
+      "highlightColor": null
+    },
+    {
+      "index": 109,
+      "word": "भी",
+      "cleanWord": "भी",
+      "sentenceIndex": 5,
+      "startSec": 32.4,
+      "endSec": 32.52,
+      "startFrame": 972,
+      "endFrame": 976,
+      "highlightColor": null
+    },
+    {
+      "index": 110,
+      "word": "ऐसे",
+      "cleanWord": "ऐसे",
+      "sentenceIndex": 5,
+      "startSec": 32.52,
+      "endSec": 32.72,
+      "startFrame": 976,
+      "endFrame": 982,
+      "highlightColor": null
+    },
+    {
+      "index": 111,
+      "word": "कॉल्स",
+      "cleanWord": "कॉल्स",
+      "sentenceIndex": 5,
+      "startSec": 32.72,
+      "endSec": 32.96,
+      "startFrame": 982,
+      "endFrame": 989,
+      "highlightColor": null
+    },
+    {
+      "index": 112,
+      "word": "आते",
+      "cleanWord": "आते",
+      "sentenceIndex": 5,
+      "startSec": 32.96,
+      "endSec": 33.22,
+      "startFrame": 989,
+      "endFrame": 997,
+      "highlightColor": null
+    },
+    {
+      "index": 113,
+      "word": "हैं?",
+      "cleanWord": "हैं",
+      "sentenceIndex": 5,
+      "startSec": 33.22,
+      "endSec": 33.45,
+      "startFrame": 997,
+      "endFrame": 1004,
+      "highlightColor": null
+    }
+  ],
+  "captions": [
+    {
+      "id": 1,
+      "sceneId": 1,
+      "text": "अनजान नंबर से",
+      "startSec": 0.0,
+      "endSec": 0.967,
+      "startFrame": 0,
+      "endFrame": 29,
+      "words": [
+        {
+          "word": "अनजान",
+          "cleanWord": "अनजान",
+          "startSec": 0.0,
+          "endSec": 0.44,
+          "startFrame": 0,
+          "endFrame": 13,
+          "highlightColor": "#FACC15"
+        },
+        {
+          "word": "नंबर",
+          "cleanWord": "नंबर",
+          "startSec": 0.44,
+          "endSec": 0.76,
+          "startFrame": 13,
+          "endFrame": 23,
+          "highlightColor": "#FACC15"
+        },
+        {
+          "word": "से",
+          "cleanWord": "से",
+          "startSec": 0.76,
+          "endSec": 0.96,
+          "startFrame": 23,
+          "endFrame": 29,
+          "highlightColor": null
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "sceneId": 1,
+      "text": "कॉल उठाते ही",
+      "startSec": 0.96,
+      "endSec": 2.0,
+      "startFrame": 29,
+      "endFrame": 60,
+      "words": [
+        {
+          "word": "कॉल",
+          "cleanWord": "कॉल",
+          "startSec": 0.96,
+          "endSec": 1.2,
+          "startFrame": 29,
+          "endFrame": 36,
+          "highlightColor": null
+        },
+        {
+          "word": "उठाते",
+          "cleanWord": "उठाते",
+          "startSec": 1.2,
+          "endSec": 1.62,
+          "startFrame": 36,
+          "endFrame": 49,
+          "highlightColor": null
+        },
+        {
+          "word": "ही",
+          "cleanWord": "ही",
+          "startSec": 1.62,
+          "endSec": 1.86,
+          "startFrame": 49,
+          "endFrame": 56,
+          "highlightColor": null
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "sceneId": 1,
+      "text": "अगर सामने से",
+      "startSec": 2.02,
+      "endSec": 2.833,
+      "startFrame": 61,
+      "endFrame": 85,
+      "words": [
+        {
+          "word": "अगर",
+          "cleanWord": "अगर",
+          "startSec": 2.02,
+          "endSec": 2.2,
+          "startFrame": 61,
+          "endFrame": 66,
+          "highlightColor": null
+        },
+        {
+          "word": "सामने",
+          "cleanWord": "सामने",
+          "startSec": 2.2,
+          "endSec": 2.62,
+          "startFrame": 66,
+          "endFrame": 79,
+          "highlightColor": null
+        },
+        {
+          "word": "से",
+          "cleanWord": "से",
+          "startSec": 2.62,
+          "endSec": 2.82,
+          "startFrame": 79,
+          "endFrame": 85,
+          "highlightColor": null
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "sceneId": 1,
+      "text": "तीन सेकंड तक",
+      "startSec": 2.82,
+      "endSec": 3.5,
+      "startFrame": 85,
+      "endFrame": 105,
+      "words": [
+        {
+          "word": "तीन",
+          "cleanWord": "तीन",
+          "startSec": 2.82,
+          "endSec": 3.14,
+          "startFrame": 85,
+          "endFrame": 94,
+          "highlightColor": "#FACC15"
+        },
+        {
+          "word": "सेकंड",
+          "cleanWord": "सेकंड",
+          "startSec": 3.14,
+          "endSec": 3.46,
+          "startFrame": 94,
+          "endFrame": 104,
+          "highlightColor": "#FACC15"
+        },
+        {
+          "word": "तक",
+          "cleanWord": "तक",
+          "startSec": 3.46,
+          "endSec": 3.5,
+          "startFrame": 104,
+          "endFrame": 105,
+          "highlightColor": null
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "sceneId": 1,
+      "text": "कोई आवाज़ न",
+      "startSec": 3.5,
+      "endSec": 4.3,
+      "startFrame": 105,
+      "endFrame": 129,
+      "words": [
+        {
+          "word": "कोई",
+          "cleanWord": "कोई",
+          "startSec": 3.5,
+          "endSec": 3.78,
+          "startFrame": 105,
+          "endFrame": 113,
+          "highlightColor": null
+        },
+        {
+          "word": "आवाज़",
+          "cleanWord": "आवाज़",
+          "startSec": 3.78,
+          "endSec": 4.14,
+          "startFrame": 113,
+          "endFrame": 124,
+          "highlightColor": null
+        },
+        {
+          "word": "न",
+          "cleanWord": "न",
+          "startSec": 4.14,
+          "endSec": 4.3,
+          "startFrame": 124,
+          "endFrame": 129,
+          "highlightColor": null
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "sceneId": 1,
+      "text": "आए, तो भूलकर",
+      "startSec": 4.3,
+      "endSec": 5.2,
+      "startFrame": 129,
+      "endFrame": 156,
+      "words": [
+        {
+          "word": "आए,",
+          "cleanWord": "आए",
+          "startSec": 4.3,
+          "endSec": 4.44,
+          "startFrame": 129,
+          "endFrame": 133,
+          "highlightColor": null
+        },
+        {
+          "word": "तो",
+          "cleanWord": "तो",
+          "startSec": 4.6,
+          "endSec": 4.68,
+          "startFrame": 138,
+          "endFrame": 140,
+          "highlightColor": null
+        },
+        {
+          "word": "भूलकर",
+          "cleanWord": "भूलकर",
+          "startSec": 4.68,
+          "endSec": 5.04,
+          "startFrame": 140,
+          "endFrame": 151,
+          "highlightColor": null
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "sceneId": 1,
+      "text": "भी 'हेलो'",
+      "startSec": 5.24,
+      "endSec": 5.8,
+      "startFrame": 157,
+      "endFrame": 174,
+      "words": [
+        {
+          "word": "भी",
+          "cleanWord": "भी",
+          "startSec": 5.24,
+          "endSec": 5.42,
+          "startFrame": 157,
+          "endFrame": 163,
+          "highlightColor": null
+        },
+        {
+          "word": "'हेलो'",
+          "cleanWord": "हेलो",
+          "startSec": 5.68,
+          "endSec": 5.8,
+          "startFrame": 170,
+          "endFrame": 174,
+          "highlightColor": "#FF3B30"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "sceneId": 1,
+      "text": "मत बोलना!",
+      "startSec": 5.8,
+      "endSec": 6.5,
+      "startFrame": 174,
+      "endFrame": 195,
+      "words": [
+        {
+          "word": "मत",
+          "cleanWord": "मत",
+          "startSec": 5.8,
+          "endSec": 5.94,
+          "startFrame": 174,
+          "endFrame": 178,
+          "highlightColor": "#FF3B30"
+        },
+        {
+          "word": "बोलना!",
+          "cleanWord": "बोलना",
+          "startSec": 5.94,
+          "endSec": 6.44,
+          "startFrame": 178,
+          "endFrame": 193,
+          "highlightColor": "#FF3B30"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "sceneId": 2,
+      "text": "ज़्यादातर लोग इसे",
+      "startSec": 6.44,
+      "endSec": 7.533,
+      "startFrame": 193,
+      "endFrame": 226,
+      "words": [
+        {
+          "word": "ज़्यादातर",
+          "cleanWord": "ज़्यादातर",
+          "startSec": 6.44,
+          "endSec": 6.98,
+          "startFrame": 193,
+          "endFrame": 209,
+          "highlightColor": null
+        },
+        {
+          "word": "लोग",
+          "cleanWord": "लोग",
+          "startSec": 6.98,
+          "endSec": 7.28,
+          "startFrame": 209,
+          "endFrame": 218,
+          "highlightColor": null
+        },
+        {
+          "word": "इसे",
+          "cleanWord": "इसे",
+          "startSec": 7.28,
+          "endSec": 7.54,
+          "startFrame": 218,
+          "endFrame": 226,
+          "highlightColor": null
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "sceneId": 2,
+      "text": "नेटवर्क की दिक्कत",
+      "startSec": 7.54,
+      "endSec": 8.4,
+      "startFrame": 226,
+      "endFrame": 252,
+      "words": [
+        {
+          "word": "नेटवर्क",
+          "cleanWord": "नेटवर्क",
+          "startSec": 7.54,
+          "endSec": 7.96,
+          "startFrame": 226,
+          "endFrame": 239,
+          "highlightColor": null
+        },
+        {
+          "word": "की",
+          "cleanWord": "की",
+          "startSec": 7.96,
+          "endSec": 8.1,
+          "startFrame": 239,
+          "endFrame": 243,
+          "highlightColor": null
+        },
+        {
+          "word": "दिक्कत",
+          "cleanWord": "दिक्कत",
+          "startSec": 8.1,
+          "endSec": 8.4,
+          "startFrame": 243,
+          "endFrame": 252,
+          "highlightColor": null
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "sceneId": 2,
+      "text": "समझकर बार बार",
+      "startSec": 8.4,
+      "endSec": 9.767,
+      "startFrame": 252,
+      "endFrame": 293,
+      "words": [
+        {
+          "word": "समझकर",
+          "cleanWord": "समझकर",
+          "startSec": 8.4,
+          "endSec": 8.66,
+          "startFrame": 252,
+          "endFrame": 260,
+          "highlightColor": null
+        },
+        {
+          "word": "बार",
+          "cleanWord": "बार",
+          "startSec": 9.14,
+          "endSec": 9.4,
+          "startFrame": 274,
+          "endFrame": 282,
+          "highlightColor": null
+        },
+        {
+          "word": "बार",
+          "cleanWord": "बार",
+          "startSec": 9.4,
+          "endSec": 9.76,
+          "startFrame": 282,
+          "endFrame": 293,
+          "highlightColor": null
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "sceneId": 2,
+      "text": "'हेलो हेलो'",
+      "startSec": 9.76,
+      "endSec": 10.2,
+      "startFrame": 293,
+      "endFrame": 306,
+      "words": [
+        {
+          "word": "'हेलो",
+          "cleanWord": "हेलो",
+          "startSec": 9.76,
+          "endSec": 10.0,
+          "startFrame": 293,
+          "endFrame": 300,
+          "highlightColor": null
+        },
+        {
+          "word": "हेलो'",
+          "cleanWord": "हेलो",
+          "startSec": 10.0,
+          "endSec": 10.2,
+          "startFrame": 300,
+          "endFrame": 306,
+          "highlightColor": null
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "sceneId": 2,
+      "text": "बोलते हैं",
+      "startSec": 10.2,
+      "endSec": 10.833,
+      "startFrame": 306,
+      "endFrame": 325,
+      "words": [
+        {
+          "word": "बोलते",
+          "cleanWord": "बोलते",
+          "startSec": 10.2,
+          "endSec": 10.54,
+          "startFrame": 306,
+          "endFrame": 316,
+          "highlightColor": null
+        },
+        {
+          "word": "हैं",
+          "cleanWord": "हैं",
+          "startSec": 10.54,
+          "endSec": 10.76,
+          "startFrame": 316,
+          "endFrame": 323,
+          "highlightColor": null
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "sceneId": 3,
+      "text": "और यहीं एक",
+      "startSec": 10.76,
+      "endSec": 11.633,
+      "startFrame": 323,
+      "endFrame": 349,
+      "words": [
+        {
+          "word": "और",
+          "cleanWord": "और",
+          "startSec": 10.76,
+          "endSec": 10.88,
+          "startFrame": 323,
+          "endFrame": 326,
+          "highlightColor": null
+        },
+        {
+          "word": "यहीं",
+          "cleanWord": "यहीं",
+          "startSec": 10.88,
+          "endSec": 11.28,
+          "startFrame": 326,
+          "endFrame": 338,
+          "highlightColor": null
+        },
+        {
+          "word": "एक",
+          "cleanWord": "एक",
+          "startSec": 11.28,
+          "endSec": 11.64,
+          "startFrame": 338,
+          "endFrame": 349,
+          "highlightColor": null
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "sceneId": 3,
+      "text": "स्मार्ट जाल में",
+      "startSec": 11.64,
+      "endSec": 12.567,
+      "startFrame": 349,
+      "endFrame": 377,
+      "words": [
+        {
+          "word": "स्मार्ट",
+          "cleanWord": "स्मार्ट",
+          "startSec": 11.64,
+          "endSec": 12.08,
+          "startFrame": 349,
+          "endFrame": 362,
+          "highlightColor": "#FF3B30"
+        },
+        {
+          "word": "जाल",
+          "cleanWord": "जाल",
+          "startSec": 12.08,
+          "endSec": 12.36,
+          "startFrame": 362,
+          "endFrame": 371,
+          "highlightColor": "#FF3B30"
+        },
+        {
+          "word": "में",
+          "cleanWord": "में",
+          "startSec": 12.36,
+          "endSec": 12.56,
+          "startFrame": 371,
+          "endFrame": 377,
+          "highlightColor": null
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "sceneId": 3,
+      "text": "फँस जाते हैं।",
+      "startSec": 12.56,
+      "endSec": 13.333,
+      "startFrame": 377,
+      "endFrame": 400,
+      "words": [
+        {
+          "word": "फँस",
+          "cleanWord": "फँस",
+          "startSec": 12.56,
+          "endSec": 12.78,
+          "startFrame": 377,
+          "endFrame": 383,
+          "highlightColor": null
+        },
+        {
+          "word": "जाते",
+          "cleanWord": "जाते",
+          "startSec": 12.78,
+          "endSec": 13.12,
+          "startFrame": 383,
+          "endFrame": 394,
+          "highlightColor": null
+        },
+        {
+          "word": "हैं।",
+          "cleanWord": "हैं",
+          "startSec": 13.12,
+          "endSec": 13.28,
+          "startFrame": 394,
+          "endFrame": 398,
+          "highlightColor": null
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "sceneId": 4,
+      "text": "असल में दूसरी",
+      "startSec": 13.28,
+      "endSec": 14.133,
+      "startFrame": 398,
+      "endFrame": 424,
+      "words": [
+        {
+          "word": "असल",
+          "cleanWord": "असल",
+          "startSec": 13.28,
+          "endSec": 13.54,
+          "startFrame": 398,
+          "endFrame": 406,
+          "highlightColor": null
+        },
+        {
+          "word": "में",
+          "cleanWord": "में",
+          "startSec": 13.54,
+          "endSec": 13.76,
+          "startFrame": 406,
+          "endFrame": 413,
+          "highlightColor": null
+        },
+        {
+          "word": "दूसरी",
+          "cleanWord": "दूसरी",
+          "startSec": 13.76,
+          "endSec": 14.14,
+          "startFrame": 413,
+          "endFrame": 424,
+          "highlightColor": null
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "sceneId": 4,
+      "text": "तरफ़ कोई इंसान",
+      "startSec": 14.14,
+      "endSec": 15.1,
+      "startFrame": 424,
+      "endFrame": 453,
+      "words": [
+        {
+          "word": "तरफ़",
+          "cleanWord": "तरफ़",
+          "startSec": 14.14,
+          "endSec": 14.4,
+          "startFrame": 424,
+          "endFrame": 432,
+          "highlightColor": null
+        },
+        {
+          "word": "कोई",
+          "cleanWord": "कोई",
+          "startSec": 14.4,
+          "endSec": 14.76,
+          "startFrame": 432,
+          "endFrame": 443,
+          "highlightColor": null
+        },
+        {
+          "word": "इंसान",
+          "cleanWord": "इंसान",
+          "startSec": 14.76,
+          "endSec": 15.1,
+          "startFrame": 443,
+          "endFrame": 453,
+          "highlightColor": null
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "sceneId": 4,
+      "text": "नहीं, बल्कि एक",
+      "startSec": 15.1,
+      "endSec": 16.033,
+      "startFrame": 453,
+      "endFrame": 481,
+      "words": [
+        {
+          "word": "नहीं,",
+          "cleanWord": "नहीं",
+          "startSec": 15.1,
+          "endSec": 15.44,
+          "startFrame": 453,
+          "endFrame": 463,
+          "highlightColor": null
+        },
+        {
+          "word": "बल्कि",
+          "cleanWord": "बल्कि",
+          "startSec": 15.52,
+          "endSec": 15.84,
+          "startFrame": 466,
+          "endFrame": 475,
+          "highlightColor": null
+        },
+        {
+          "word": "एक",
+          "cleanWord": "एक",
+          "startSec": 15.84,
+          "endSec": 16.04,
+          "startFrame": 475,
+          "endFrame": 481,
+          "highlightColor": null
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "sceneId": 4,
+      "text": "ऑटोमेटेड बॉट",
+      "startSec": 16.04,
+      "endSec": 17.0,
+      "startFrame": 481,
+      "endFrame": 510,
+      "words": [
+        {
+          "word": "ऑटोमेटेड",
+          "cleanWord": "ऑटोमेटेड",
+          "startSec": 16.04,
+          "endSec": 16.7,
+          "startFrame": 481,
+          "endFrame": 501,
+          "highlightColor": "#FF3B30"
+        },
+        {
+          "word": "बॉट",
+          "cleanWord": "बॉट",
+          "startSec": 16.7,
+          "endSec": 17.0,
+          "startFrame": 501,
+          "endFrame": 510,
+          "highlightColor": "#FF3B30"
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "sceneId": 4,
+      "text": "होता है।",
+      "startSec": 17.0,
+      "endSec": 17.567,
+      "startFrame": 510,
+      "endFrame": 527,
+      "words": [
+        {
+          "word": "होता",
+          "cleanWord": "होता",
+          "startSec": 17.0,
+          "endSec": 17.28,
+          "startFrame": 510,
+          "endFrame": 518,
+          "highlightColor": null
+        },
+        {
+          "word": "है।",
+          "cleanWord": "है",
+          "startSec": 17.28,
+          "endSec": 17.5,
+          "startFrame": 518,
+          "endFrame": 525,
+          "highlightColor": null
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "sceneId": 5,
+      "text": "जैसे ही वह",
+      "startSec": 17.5,
+      "endSec": 18.133,
+      "startFrame": 525,
+      "endFrame": 544,
+      "words": [
+        {
+          "word": "जैसे",
+          "cleanWord": "जैसे",
+          "startSec": 17.5,
+          "endSec": 17.88,
+          "startFrame": 525,
+          "endFrame": 536,
+          "highlightColor": null
+        },
+        {
+          "word": "ही",
+          "cleanWord": "ही",
+          "startSec": 18.0,
+          "endSec": 18.04,
+          "startFrame": 540,
+          "endFrame": 541,
+          "highlightColor": null
+        },
+        {
+          "word": "वह",
+          "cleanWord": "वह",
+          "startSec": 18.04,
+          "endSec": 18.14,
+          "startFrame": 541,
+          "endFrame": 544,
+          "highlightColor": null
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "sceneId": 5,
+      "text": "आपकी आवाज़ सुनता",
+      "startSec": 18.14,
+      "endSec": 19.1,
+      "startFrame": 544,
+      "endFrame": 573,
+      "words": [
+        {
+          "word": "आपकी",
+          "cleanWord": "आपकी",
+          "startSec": 18.14,
+          "endSec": 18.42,
+          "startFrame": 544,
+          "endFrame": 553,
+          "highlightColor": null
+        },
+        {
+          "word": "आवाज़",
+          "cleanWord": "आवाज़",
+          "startSec": 18.42,
+          "endSec": 18.8,
+          "startFrame": 553,
+          "endFrame": 564,
+          "highlightColor": null
+        },
+        {
+          "word": "सुनता",
+          "cleanWord": "सुनता",
+          "startSec": 18.8,
+          "endSec": 19.1,
+          "startFrame": 564,
+          "endFrame": 573,
+          "highlightColor": null
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "sceneId": 5,
+      "text": "है, सिस्टम आपके",
+      "startSec": 19.1,
+      "endSec": 20.033,
+      "startFrame": 573,
+      "endFrame": 601,
+      "words": [
+        {
+          "word": "है,",
+          "cleanWord": "है",
+          "startSec": 19.1,
+          "endSec": 19.28,
+          "startFrame": 573,
+          "endFrame": 578,
+          "highlightColor": null
+        },
+        {
+          "word": "सिस्टम",
+          "cleanWord": "सिस्टम",
+          "startSec": 19.4,
+          "endSec": 19.74,
+          "startFrame": 582,
+          "endFrame": 592,
+          "highlightColor": null
+        },
+        {
+          "word": "आपके",
+          "cleanWord": "आपके",
+          "startSec": 19.74,
+          "endSec": 20.04,
+          "startFrame": 592,
+          "endFrame": 601,
+          "highlightColor": null
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "sceneId": 5,
+      "text": "नंबर को 'एक्टिव'",
+      "startSec": 20.04,
+      "endSec": 21.033,
+      "startFrame": 601,
+      "endFrame": 631,
+      "words": [
+        {
+          "word": "नंबर",
+          "cleanWord": "नंबर",
+          "startSec": 20.04,
+          "endSec": 20.36,
+          "startFrame": 601,
+          "endFrame": 611,
+          "highlightColor": null
+        },
+        {
+          "word": "को",
+          "cleanWord": "को",
+          "startSec": 20.36,
+          "endSec": 20.56,
+          "startFrame": 611,
+          "endFrame": 617,
+          "highlightColor": null
+        },
+        {
+          "word": "'एक्टिव'",
+          "cleanWord": "एक्टिव",
+          "startSec": 20.56,
+          "endSec": 21.04,
+          "startFrame": 617,
+          "endFrame": 631,
+          "highlightColor": "#FF3B30"
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "sceneId": 5,
+      "text": "मार्क कर",
+      "startSec": 21.04,
+      "endSec": 21.433,
+      "startFrame": 631,
+      "endFrame": 643,
+      "words": [
+        {
+          "word": "मार्क",
+          "cleanWord": "मार्क",
+          "startSec": 21.04,
+          "endSec": 21.28,
+          "startFrame": 631,
+          "endFrame": 638,
+          "highlightColor": null
+        },
+        {
+          "word": "कर",
+          "cleanWord": "कर",
+          "startSec": 21.28,
+          "endSec": 21.42,
+          "startFrame": 638,
+          "endFrame": 643,
+          "highlightColor": null
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "sceneId": 5,
+      "text": "देता है",
+      "startSec": 21.42,
+      "endSec": 21.933,
+      "startFrame": 643,
+      "endFrame": 658,
+      "words": [
+        {
+          "word": "देता",
+          "cleanWord": "देता",
+          "startSec": 21.42,
+          "endSec": 21.68,
+          "startFrame": 643,
+          "endFrame": 650,
+          "highlightColor": null
+        },
+        {
+          "word": "है",
+          "cleanWord": "है",
+          "startSec": 21.68,
+          "endSec": 21.88,
+          "startFrame": 650,
+          "endFrame": 656,
+          "highlightColor": null
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "sceneId": 6,
+      "text": "और आपका नंबर",
+      "startSec": 21.88,
+      "endSec": 22.667,
+      "startFrame": 656,
+      "endFrame": 680,
+      "words": [
+        {
+          "word": "और",
+          "cleanWord": "और",
+          "startSec": 21.88,
+          "endSec": 22.0,
+          "startFrame": 656,
+          "endFrame": 660,
+          "highlightColor": null
+        },
+        {
+          "word": "आपका",
+          "cleanWord": "आपका",
+          "startSec": 22.0,
+          "endSec": 22.3,
+          "startFrame": 660,
+          "endFrame": 669,
+          "highlightColor": null
+        },
+        {
+          "word": "नंबर",
+          "cleanWord": "नंबर",
+          "startSec": 22.3,
+          "endSec": 22.68,
+          "startFrame": 669,
+          "endFrame": 680,
+          "highlightColor": null
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "sceneId": 6,
+      "text": "स्पैम और स्कैम",
+      "startSec": 22.68,
+      "endSec": 23.867,
+      "startFrame": 680,
+      "endFrame": 716,
+      "words": [
+        {
+          "word": "स्पैम",
+          "cleanWord": "स्पैम",
+          "startSec": 22.68,
+          "endSec": 23.24,
+          "startFrame": 680,
+          "endFrame": 697,
+          "highlightColor": "#FF3B30"
+        },
+        {
+          "word": "और",
+          "cleanWord": "और",
+          "startSec": 23.24,
+          "endSec": 23.48,
+          "startFrame": 697,
+          "endFrame": 704,
+          "highlightColor": null
+        },
+        {
+          "word": "स्कैम",
+          "cleanWord": "स्कैम",
+          "startSec": 23.48,
+          "endSec": 23.88,
+          "startFrame": 704,
+          "endFrame": 716,
+          "highlightColor": "#FF3B30"
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "sceneId": 6,
+      "text": "कॉल्स की लिस्ट",
+      "startSec": 23.88,
+      "endSec": 24.533,
+      "startFrame": 716,
+      "endFrame": 736,
+      "words": [
+        {
+          "word": "कॉल्स",
+          "cleanWord": "कॉल्स",
+          "startSec": 23.88,
+          "endSec": 24.18,
+          "startFrame": 716,
+          "endFrame": 725,
+          "highlightColor": "#FF3B30"
+        },
+        {
+          "word": "की",
+          "cleanWord": "की",
+          "startSec": 24.18,
+          "endSec": 24.3,
+          "startFrame": 725,
+          "endFrame": 729,
+          "highlightColor": null
+        },
+        {
+          "word": "लिस्ट",
+          "cleanWord": "लिस्ट",
+          "startSec": 24.3,
+          "endSec": 24.52,
+          "startFrame": 729,
+          "endFrame": 736,
+          "highlightColor": null
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "sceneId": 6,
+      "text": "में चला",
+      "startSec": 24.52,
+      "endSec": 24.867,
+      "startFrame": 736,
+      "endFrame": 746,
+      "words": [
+        {
+          "word": "में",
+          "cleanWord": "में",
+          "startSec": 24.52,
+          "endSec": 24.62,
+          "startFrame": 736,
+          "endFrame": 739,
+          "highlightColor": null
+        },
+        {
+          "word": "चला",
+          "cleanWord": "चला",
+          "startSec": 24.62,
+          "endSec": 24.86,
+          "startFrame": 739,
+          "endFrame": 746,
+          "highlightColor": null
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "sceneId": 6,
+      "text": "जाता है।",
+      "startSec": 24.86,
+      "endSec": 25.333,
+      "startFrame": 746,
+      "endFrame": 760,
+      "words": [
+        {
+          "word": "जाता",
+          "cleanWord": "जाता",
+          "startSec": 24.86,
+          "endSec": 25.12,
+          "startFrame": 746,
+          "endFrame": 754,
+          "highlightColor": null
+        },
+        {
+          "word": "है।",
+          "cleanWord": "है",
+          "startSec": 25.12,
+          "endSec": 25.28,
+          "startFrame": 754,
+          "endFrame": 758,
+          "highlightColor": null
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "sceneId": 7,
+      "text": "इसलिए अगली बार",
+      "startSec": 25.28,
+      "endSec": 26.333,
+      "startFrame": 758,
+      "endFrame": 790,
+      "words": [
+        {
+          "word": "इसलिए",
+          "cleanWord": "इसलिए",
+          "startSec": 25.28,
+          "endSec": 25.6,
+          "startFrame": 758,
+          "endFrame": 768,
+          "highlightColor": null
+        },
+        {
+          "word": "अगली",
+          "cleanWord": "अगली",
+          "startSec": 25.6,
+          "endSec": 26.02,
+          "startFrame": 768,
+          "endFrame": 781,
+          "highlightColor": null
+        },
+        {
+          "word": "बार",
+          "cleanWord": "बार",
+          "startSec": 26.02,
+          "endSec": 26.34,
+          "startFrame": 781,
+          "endFrame": 790,
+          "highlightColor": null
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "sceneId": 7,
+      "text": "अनजान कॉल पर",
+      "startSec": 26.34,
+      "endSec": 27.267,
+      "startFrame": 790,
+      "endFrame": 818,
+      "words": [
+        {
+          "word": "अनजान",
+          "cleanWord": "अनजान",
+          "startSec": 26.34,
+          "endSec": 26.88,
+          "startFrame": 790,
+          "endFrame": 806,
+          "highlightColor": null
+        },
+        {
+          "word": "कॉल",
+          "cleanWord": "कॉल",
+          "startSec": 26.88,
+          "endSec": 27.12,
+          "startFrame": 806,
+          "endFrame": 814,
+          "highlightColor": null
+        },
+        {
+          "word": "पर",
+          "cleanWord": "पर",
+          "startSec": 27.12,
+          "endSec": 27.28,
+          "startFrame": 814,
+          "endFrame": 818,
+          "highlightColor": null
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "sceneId": 7,
+      "text": "सन्नाटा मिले,",
+      "startSec": 27.28,
+      "endSec": 28.133,
+      "startFrame": 818,
+      "endFrame": 844,
+      "words": [
+        {
+          "word": "सन्नाटा",
+          "cleanWord": "सन्नाटा",
+          "startSec": 27.28,
+          "endSec": 27.86,
+          "startFrame": 818,
+          "endFrame": 836,
+          "highlightColor": null
+        },
+        {
+          "word": "मिले,",
+          "cleanWord": "मिले",
+          "startSec": 27.86,
+          "endSec": 28.1,
+          "startFrame": 836,
+          "endFrame": 843,
+          "highlightColor": null
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "sceneId": 7,
+      "text": "तो तीन",
+      "startSec": 28.18,
+      "endSec": 28.633,
+      "startFrame": 845,
+      "endFrame": 859,
+      "words": [
+        {
+          "word": "तो",
+          "cleanWord": "तो",
+          "startSec": 28.18,
+          "endSec": 28.32,
+          "startFrame": 845,
+          "endFrame": 850,
+          "highlightColor": null
+        },
+        {
+          "word": "तीन",
+          "cleanWord": "तीन",
+          "startSec": 28.32,
+          "endSec": 28.62,
+          "startFrame": 850,
+          "endFrame": 859,
+          "highlightColor": "#FACC15"
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "sceneId": 7,
+      "text": "सेकंड चुप रहिए",
+      "startSec": 28.62,
+      "endSec": 29.6,
+      "startFrame": 859,
+      "endFrame": 888,
+      "words": [
+        {
+          "word": "सेकंड",
+          "cleanWord": "सेकंड",
+          "startSec": 28.62,
+          "endSec": 29.04,
+          "startFrame": 859,
+          "endFrame": 871,
+          "highlightColor": "#FACC15"
+        },
+        {
+          "word": "चुप",
+          "cleanWord": "चुप",
+          "startSec": 29.04,
+          "endSec": 29.28,
+          "startFrame": 871,
+          "endFrame": 878,
+          "highlightColor": "#FACC15"
+        },
+        {
+          "word": "रहिए",
+          "cleanWord": "रहिए",
+          "startSec": 29.28,
+          "endSec": 29.5,
+          "startFrame": 878,
+          "endFrame": 885,
+          "highlightColor": "#FACC15"
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "sceneId": 7,
+      "text": "बॉट होगा तो",
+      "startSec": 29.64,
+      "endSec": 30.567,
+      "startFrame": 889,
+      "endFrame": 917,
+      "words": [
+        {
+          "word": "बॉट",
+          "cleanWord": "बॉट",
+          "startSec": 29.64,
+          "endSec": 29.98,
+          "startFrame": 889,
+          "endFrame": 899,
+          "highlightColor": null
+        },
+        {
+          "word": "होगा",
+          "cleanWord": "होगा",
+          "startSec": 29.98,
+          "endSec": 30.28,
+          "startFrame": 899,
+          "endFrame": 908,
+          "highlightColor": null
+        },
+        {
+          "word": "तो",
+          "cleanWord": "तो",
+          "startSec": 30.4,
+          "endSec": 30.56,
+          "startFrame": 912,
+          "endFrame": 917,
+          "highlightColor": null
+        }
+      ]
+    },
+    {
+      "id": 39,
+      "sceneId": 7,
+      "text": "कॉल खुद",
+      "startSec": 30.56,
+      "endSec": 31.1,
+      "startFrame": 917,
+      "endFrame": 933,
+      "words": [
+        {
+          "word": "कॉल",
+          "cleanWord": "कॉल",
+          "startSec": 30.56,
+          "endSec": 30.82,
+          "startFrame": 917,
+          "endFrame": 925,
+          "highlightColor": "#22C55E"
+        },
+        {
+          "word": "खुद",
+          "cleanWord": "खुद",
+          "startSec": 30.82,
+          "endSec": 31.1,
+          "startFrame": 925,
+          "endFrame": 933,
+          "highlightColor": "#22C55E"
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "sceneId": 7,
+      "text": "कट जाएगी।",
+      "startSec": 31.1,
+      "endSec": 31.733,
+      "startFrame": 933,
+      "endFrame": 952,
+      "words": [
+        {
+          "word": "कट",
+          "cleanWord": "कट",
+          "startSec": 31.1,
+          "endSec": 31.32,
+          "startFrame": 933,
+          "endFrame": 940,
+          "highlightColor": "#22C55E"
+        },
+        {
+          "word": "जाएगी।",
+          "cleanWord": "जाएगी",
+          "startSec": 31.32,
+          "endSec": 31.66,
+          "startFrame": 940,
+          "endFrame": 950,
+          "highlightColor": "#22C55E"
+        }
+      ]
+    },
+    {
+      "id": 41,
+      "sceneId": 8,
+      "text": "क्या आपके पास",
+      "startSec": 31.74,
+      "endSec": 32.4,
+      "startFrame": 952,
+      "endFrame": 972,
+      "words": [
+        {
+          "word": "क्या",
+          "cleanWord": "क्या",
+          "startSec": 31.74,
+          "endSec": 31.9,
+          "startFrame": 952,
+          "endFrame": 957,
+          "highlightColor": null
+        },
+        {
+          "word": "आपके",
+          "cleanWord": "आपके",
+          "startSec": 31.9,
+          "endSec": 32.2,
+          "startFrame": 957,
+          "endFrame": 966,
+          "highlightColor": null
+        },
+        {
+          "word": "पास",
+          "cleanWord": "पास",
+          "startSec": 32.2,
+          "endSec": 32.4,
+          "startFrame": 966,
+          "endFrame": 972,
+          "highlightColor": null
+        }
+      ]
+    },
+    {
+      "id": 42,
+      "sceneId": 8,
+      "text": "भी ऐसे कॉल्स",
+      "startSec": 32.4,
+      "endSec": 32.967,
+      "startFrame": 972,
+      "endFrame": 989,
+      "words": [
+        {
+          "word": "भी",
+          "cleanWord": "भी",
+          "startSec": 32.4,
+          "endSec": 32.52,
+          "startFrame": 972,
+          "endFrame": 976,
+          "highlightColor": null
+        },
+        {
+          "word": "ऐसे",
+          "cleanWord": "ऐसे",
+          "startSec": 32.52,
+          "endSec": 32.72,
+          "startFrame": 976,
+          "endFrame": 982,
+          "highlightColor": null
+        },
+        {
+          "word": "कॉल्स",
+          "cleanWord": "कॉल्स",
+          "startSec": 32.72,
+          "endSec": 32.96,
+          "startFrame": 982,
+          "endFrame": 989,
+          "highlightColor": null
+        }
+      ]
+    },
+    {
+      "id": 43,
+      "sceneId": 8,
+      "text": "आते हैं?",
+      "startSec": 32.96,
+      "endSec": 33.533,
+      "startFrame": 989,
+      "endFrame": 1006,
+      "words": [
+        {
+          "word": "आते",
+          "cleanWord": "आते",
+          "startSec": 32.96,
+          "endSec": 33.22,
+          "startFrame": 989,
+          "endFrame": 997,
+          "highlightColor": null
+        },
+        {
+          "word": "हैं?",
+          "cleanWord": "हैं",
+          "startSec": 33.22,
+          "endSec": 33.45,
+          "startFrame": 997,
+          "endFrame": 1004,
+          "highlightColor": null
+        }
+      ]
+    }
+  ]
+}

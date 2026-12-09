@@ -48,6 +48,12 @@ import {
   CHICKEN_THALI_FPS,
   CHICKEN_THALI_TOTAL_FRAMES,
 } from "./scenes/180rs-chicken-thali/timeline";
+import { FraudCallShort } from "./scenes/fraud-call/FraudCallShort";
+import { FraudCallThumb } from "./scenes/fraud-call/FraudCallThumb";
+import {
+  FRAUD_CALL_FPS,
+  FRAUD_CALL_TOTAL_FRAMES,
+} from "./scenes/fraud-call/timeline";
 // __AUTO_EPISODE_IMPORTS__
 
 export const RemotionRoot: React.FC = () => {
@@ -60,6 +66,21 @@ export const RemotionRoot: React.FC = () => {
   return (
     <>
       {/* __AUTO_EPISODES__ */}
+      {/* --- Fraud Call Silent Bot Trap Short (1080x1920, 30fps) --- */}
+      <Composition
+        id="FraudCallShort"
+        component={FraudCallShort}
+        durationInFrames={FRAUD_CALL_TOTAL_FRAMES}
+        fps={FRAUD_CALL_FPS}
+        width={1080}
+        height={1920}
+      />
+      <Still
+        id="FraudCallThumb"
+        component={FraudCallThumb}
+        width={1080}
+        height={1920}
+      />
       {/* --- 180RS Chicken Thali 3 Kitchen Secrets (1080x1920, 60fps, 33.53s) --- */}
       <Composition
         id="ChickenThaliShort"
