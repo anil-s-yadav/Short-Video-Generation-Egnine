@@ -27,14 +27,15 @@ Drive pacing with camera motion and crisp HUD primitives instead of boxed UI lay
 - **Keep processed derivatives inside `public/<slug>/clips/` and `public/<slug>/cutouts/`** and move unreferenced raw source originals to git-ignored `raw-assets/<slug>/` once finished, keeping GitHub lean and `smart-render.js` staging fast.
 
 ## 5. Multi-Part Chunked Caching & Fast Edit-Render Protocol (CRITICAL)
-Every render goes through `scripts/smart-render.js` + `scripts/lib/chunk-cache-engine.js` (`.render-cache/<slug>-<mode>/`, `out/parts/<slug>/`, and final `out/<outFile>`). Never run raw `npx remotion render` for iterative edits:
-- **True Multi-Part Cache Isolation:** Each scene in `src/scenes/<slug>/episode.config.json` (or sub-chunked via `--max-part-sec=<sec>`) is hashed independently on its own `Scene*.tsx`, its own frame range `[start, end]`, its referenced `public/` assets (`clips/`, `cutouts/`), and its overlapping `[startFrame, endFrame]` slice in `src/data/*.json` (while excluding `*Thumb.tsx` and unrelated scenes).
-- **Always inspect or re-render ONLY changed parts:**
+Every render goes through `scripts/smart-render.js` + `scripts/lib/chunk-cache-engine.js` + `scripts/lib/fast-render-optimizer.js` (`.render-cache/<slug>-<mode>/`, `.remotion-tmp/bundle-cache/app/`, `out/parts/<slug>/`, and final `out/<outFile>`). Never run raw `npx remotion render` or `npx remotion still` (which re-copy 730MB+ `public/`):
+- **True Multi-Part Cache Isolation & Batch Pipeline:** Each scene in `src/scenes/<slug>/episode.config.json` (or sub-chunked via `--max-part-sec=<sec>`) is hashed independently on its own `Scene*.tsx`, its own frame range `[start, end]`, its referenced `public/` assets, and its overlapping `[startFrame, endFrame]` slice in `src/data/*.json` (excluding `*Thumb.tsx` and unrelated scenes). Adjacent dirty parts batch-render in ONE Chromium pass with exact IDR keyframes (`-bf 0 -sc_threshold 0 -force_key_frames`), piggyback full `audio.aac` via `separateAudioTo`, verify split frame counts via `ffprobe`, reuse the persistent Webpack bundle when `src/` is unchanged, and tune ANGLE GL + CPU-matched `concurrency` automatically.
+- **Always inspect, QA, or re-render ONLY changed parts:**
   - Check what is cached vs dirty without rendering: `npm run render -- <slug> --status`
-  - Standard smart incremental render (skips Chromium if 100% cached, re-renders only dirty parts, outputs playable per-part clips in `out/parts/<slug>/` + stitched master `out/<outFile>`): `npm run render -- <slug>`
+  - Fast QA stills without copying full `public/`: `npm run render -- <slug> --qa=0,615,662,978 --qa-only`
+  - Standard smart incremental render (skips Webpack/Chromium if cached, re-renders only dirty parts, outputs playable per-part clips in `out/parts/<slug>/` + stitched master `out/<outFile>`): `npm run render -- <slug>`
   - Target/force specific edited part(s) only: `npm run render -- <slug> --part=5` or `--part=2,6` or `--from-part=4`
   - Split long scenes into smaller sub-chunks: `npm run render -- <slug> --max-part-sec=3`
   - Re-mix audio only (skips all video part renders): `npm run render -- <slug> --audio`
-  - Fast draft + thumbnail: `npm run render -- <slug> --draft --thumb`
-  - Skip exporting individual `out/parts/<slug>/` clips if unwanted: `--no-parts`; reset episode cache: `--clean-cache`.
+  - Fast draft + thumbnail + QA stills: `npm run render -- <slug> --draft --thumb --qa=0`
+  - Advanced flags: `--no-parts` (skip `out/parts/`), `--clean-cache`, `--no-batch`, `--no-bundle-cache`, `--concurrency=N`, `--gl=angle|egl|swangle`.
 - **When editing timelines (`src/data/*.json` or `episode.config.json`):** Keep `episode.config.json` updated cleanly with exact scene `[start, end]` frame ranges, and put per-scene captions/cues inside `src/data/<slug>_timeline.json` so editing text/cues in one part leaves all other cached parts intact.

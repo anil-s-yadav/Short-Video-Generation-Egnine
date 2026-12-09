@@ -1,15 +1,20 @@
 const crypto = require("crypto");
 const { execFileSync } = require("child_process");
 const fs = require("fs");
-const os = require("os");
 const path = require("path");
-const { bundle } = require("@remotion/bundler");
 const {
   openBrowser,
   renderMedia,
   renderStill,
   selectComposition,
 } = require("@remotion/renderer");
+const {
+  computeHardwareRenderProfile,
+  groupContiguousBatches,
+  renderDirtyBatch,
+  renderQaFramesFast,
+  resolveOptimizedBundle,
+} = require("./fast-render-optimizer");
 
 const CACHE_SCHEMA_VERSION = 2;
 
@@ -72,10 +77,12 @@ function hashMediaFileStats(files) {
  */
 function parseCliFlags(args = process.argv.slice(2)) {
   const partTargets = new Set();
+  const qaFrames = [];
   let fromPart = null;
   let maxPartFrames = null;
   let maxPartSec = null;
   let customConcurrency = null;
+  let customGl = null;
   let preset = null;
 
   for (const arg of args) {
@@ -84,6 +91,12 @@ function parseCliFlags(args = process.argv.slice(2)) {
       for (const token of raw.split(",")) {
         const n = Number(token.trim());
         if (Number.isInteger(n) && n > 0) partTargets.add(n);
+      }
+    } else if (arg.startsWith("--qa=")) {
+      const raw = arg.split("=")[1] || "";
+      for (const token of raw.split(",")) {
+        const f = Number(token.trim());
+        if (Number.isInteger(f) && f >= 0) qaFrames.push(f);
       }
     } else if (arg.startsWith("--from-part=") || arg.startsWith("--from-scene=")) {
       const n = Number(arg.split("=")[1]);
@@ -97,6 +110,8 @@ function parseCliFlags(args = process.argv.slice(2)) {
     } else if (arg.startsWith("--concurrency=")) {
       const c = Number(arg.split("=")[1]);
       if (Number.isFinite(c) && c > 0) customConcurrency = Math.max(1, Math.round(c));
+    } else if (arg.startsWith("--gl=")) {
+      customGl = arg.split("=")[1] || null;
     } else if (arg.startsWith("--preset=")) {
       preset = arg.split("=")[1] || null;
     }
@@ -111,11 +126,15 @@ function parseCliFlags(args = process.argv.slice(2)) {
     saveParts: !args.includes("--no-parts"),
     renderThumb: args.includes("--thumb"),
     noBundleCache: args.includes("--no-bundle-cache"),
+    noBatchSplit: args.includes("--no-batch"),
+    qaOnly: args.includes("--qa-only"),
+    qaFrames,
     partTargets,
     fromPart,
     maxPartFrames,
     maxPartSec,
     customConcurrency,
+    customGl,
     preset,
   };
 }
@@ -872,16 +891,22 @@ async function runChunkedRender({ root, epConfig, isDraft: forcedDraft = false, 
     return;
   }
 
-  const cpuCount = os.cpus().length;
-  const concurrency =
-    flags.customConcurrency || Math.max(2, Math.min(6, Math.floor(cpuCount * 0.65)));
-  const chromiumOptions = { enableMultiProcessOnLinux: true };
+  const ffmpegBin = findMediaBinary("ffmpeg", root);
+  const ffprobeBin = findMediaBinary("ffprobe", root);
+  const profile = computeHardwareRenderProfile({
+    customConcurrency: flags.customConcurrency,
+    customGl: flags.customGl,
+  });
   const dirtyPartIds = new Set(dirtyParts.map((d) => d.part.id));
+  const runVideoParts = !flags.qaOnly ? dirtyParts : [];
+  const runAudio = !flags.qaOnly && needAudio;
+  const needChromium =
+    runVideoParts.length > 0 || runAudio || flags.renderThumb || flags.qaFrames.length > 0;
 
-  // Only bundle & launch Chromium if video parts, audio, or --thumb actually need Chromium
-  if (dirtyParts.length > 0 || needAudio || flags.renderThumb) {
+  // Only stage, resolve persistent bundle, & launch Chromium if work needs Chromium
+  if (needChromium) {
     console.log(
-      `\n[STAGE] Staging episode assets & bundling (${dirtyParts.length} dirty parts, audio=${needAudio}, concurrency=${concurrency})...`
+      `\n[STAGE] Preparing optimized pipeline (${runVideoParts.length} dirty parts, audio=${runAudio}, concurrency=${profile.concurrency}, gl=${profile.glLabel}, ovt=${profile.offthreadVideoThreads})...`
     );
     const stageDir = buildEpisodePublicStage({
       rootDir: root,
@@ -892,13 +917,17 @@ async function runChunkedRender({ root, epConfig, isDraft: forcedDraft = false, 
       dataJsonFiles,
     });
 
-    const serveUrl = await bundle({
-      entryPoint: path.join(root, "src", "index.ts"),
-      publicDir: stageDir,
-      enableCaching: !flags.noBundleCache,
+    const serveUrl = await resolveOptimizedBundle({
+      rootDir: root,
+      stageDir,
+      noBundleCache: flags.noBundleCache,
     });
 
-    const browser = await openBrowser("chrome", { chromiumOptions });
+    const browser = await openBrowser("chrome", {
+      chromiumOptions: profile.chromiumOptions,
+      chromeMode: profile.chromeMode,
+    });
+    let audioRenderedInBatch = false;
     try {
       const composition = await selectComposition({
         serveUrl,
@@ -906,46 +935,59 @@ async function runChunkedRender({ root, epConfig, isDraft: forcedDraft = false, 
         puppeteerInstance: browser,
       });
 
-      for (let i = 0; i < dirtyParts.length; i++) {
-        const item = dirtyParts[i];
-        const { part, compositeHash, breakdown, segPath } = item;
-        const pStart = Date.now();
-        console.log(
-          `[RENDER ${i + 1}/${dirtyParts.length}] ${part.id} (Scene ${part.sceneId}: ${part.sceneName}, f${part.start}..${part.end})...`
-        );
+      const renderOpts = {
+        codec: "h264",
+        imageFormat: "jpeg",
+        jpegQuality,
+        pixelFormat: "yuv420p",
+        x264Preset,
+        crf,
+        scale: isDraft ? 0.5 : 1,
+        concurrency: profile.concurrency,
+        chromiumOptions: profile.chromiumOptions,
+        chromeMode: profile.chromeMode,
+        offthreadVideoThreads: profile.offthreadVideoThreads,
+        offthreadVideoCacheSizeInBytes: profile.offthreadVideoCacheSizeInBytes,
+        mediaCacheSizeInBytes: profile.mediaCacheSizeInBytes,
+      };
 
-        await renderMedia({
+      const batches = groupContiguousBatches(runVideoParts);
+      for (const batch of batches) {
+        const res = await renderDirtyBatch({
+          batch,
+          totalFrames: epConfig.totalFrames || composition.durationInFrames,
+          fps,
+          needAudio: runAudio && !audioRenderedInBatch,
+          audioPath,
+          ffmpegBin,
+          ffprobeBin,
           composition,
           serveUrl,
-          puppeteerInstance: browser,
-          outputLocation: segPath,
-          frameRange: [part.start, part.end],
-          muted: true,
-          codec: "h264",
-          imageFormat: "jpeg",
-          jpegQuality,
-          pixelFormat: "yuv420p",
-          x264Preset,
-          crf,
-          scale: isDraft ? 0.5 : 1,
-          concurrency,
-          chromiumOptions,
-          overwrite: true,
+          browser,
+          renderOpts,
+          cacheDir: CACHE_DIR,
+          disableBatchSplit: flags.noBatchSplit,
+          onPartDone: (item) => {
+            manifest.parts[item.part.id] = {
+              hash: item.compositeHash,
+              breakdown: item.breakdown,
+              sceneId: item.part.sceneId,
+              name: item.part.sceneName,
+              start: item.part.start,
+              end: item.part.end,
+            };
+            saveManifest(manifestPath, manifest);
+          },
         });
-
-        manifest.parts[part.id] = {
-          hash: compositeHash,
-          breakdown,
-          sceneId: part.sceneId,
-          name: part.sceneName,
-          start: part.start,
-          end: part.end,
-        };
-        saveManifest(manifestPath, manifest);
-        console.log(`  [OK] ${part.id} rendered in ${((Date.now() - pStart) / 1000).toFixed(1)}s`);
+        if (res.audioRenderedInBatch) {
+          audioRenderedInBatch = true;
+          manifest.audio = { hash: audioSig };
+          saveManifest(manifestPath, manifest);
+          console.log(`  [AUDIO] Piggybacked clean audio.aac during full batch (0s extra pass)!`);
+        }
       }
 
-      if (needAudio) {
+      if (runAudio && !audioRenderedInBatch) {
         const aStart = Date.now();
         console.log(`\n[AUDIO] Rendering clean AAC track for ${epConfig.compositionId}...`);
         await renderMedia({
@@ -954,13 +996,26 @@ async function runChunkedRender({ root, epConfig, isDraft: forcedDraft = false, 
           puppeteerInstance: browser,
           outputLocation: audioPath,
           codec: "aac",
-          concurrency,
-          chromiumOptions,
+          concurrency: profile.concurrency,
+          chromiumOptions: profile.chromiumOptions,
+          chromeMode: profile.chromeMode,
           overwrite: true,
         });
         manifest.audio = { hash: audioSig };
         saveManifest(manifestPath, manifest);
         console.log(`  [OK] audio.aac rendered in ${((Date.now() - aStart) / 1000).toFixed(1)}s`);
+      }
+
+      if (flags.qaFrames.length > 0) {
+        await renderQaFramesFast({
+          rootDir: root,
+          epConfig,
+          composition,
+          serveUrl,
+          browser,
+          qaFrames: flags.qaFrames,
+          isDraft,
+        });
       }
 
       if (flags.renderThumb && epConfig.thumbId) {
@@ -992,7 +1047,11 @@ async function runChunkedRender({ root, epConfig, isDraft: forcedDraft = false, 
     console.log(`\n[FAST SKIP] 100% parts + audio cached — skipping Webpack & Chrome!`);
   }
 
-  const ffmpegBin = findMediaBinary("ffmpeg", root);
+  if (flags.qaOnly) {
+    console.log(`\n[DONE] QA frames complete (--qa-only) in ${((Date.now() - tStart) / 1000).toFixed(2)}s!`);
+    return;
+  }
+
   const outDir = path.join(root, "out");
   fs.mkdirSync(outDir, { recursive: true });
 
