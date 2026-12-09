@@ -8,10 +8,10 @@
   "cues": {
     "scene1HelloWarnGlobalFrame": 140,
     "scene1HelloWarnLocalFrame": 140,
-    "scene5ActiveGlobalFrame": 617,
-    "scene5ActiveLocalFrame": 92,
-    "scene7CountdownGlobalFrame": 850,
-    "scene7CountdownLocalFrame": 92,
+    "scene5ActiveGlobalFrame": 603,
+    "scene5ActiveLocalFrame": 78,
+    "scene7CountdownGlobalFrame": 845,
+    "scene7CountdownLocalFrame": 87,
     "scene7CallEndGlobalFrame": 917,
     "scene7CallEndLocalFrame": 159,
     "finalWordEndSec": 33.45,
@@ -25,19 +25,19 @@
       "name": "Scene01_TrapCall",
       "clip": "fraud-call/clips/01_frame0_trap_call.mp4",
       "startFrame": 0,
-      "endFrame": 192,
-      "durationFrames": 193,
+      "endFrame": 195,
+      "durationFrames": 196,
       "startSec": 0.0,
-      "endSec": 6.433
+      "endSec": 6.533
     },
     {
       "id": 2,
       "name": "Scene02_HelloNetwork",
       "clip": "fraud-call/clips/02_hello_network.mp4",
-      "startFrame": 193,
+      "startFrame": 196,
       "endFrame": 322,
-      "durationFrames": 130,
-      "startSec": 6.433,
+      "durationFrames": 127,
+      "startSec": 6.533,
       "endSec": 10.767
     },
     {
@@ -349,9 +349,9 @@
       "word": "ज़्यादातर",
       "cleanWord": "ज़्यादातर",
       "sentenceIndex": 1,
-      "startSec": 6.44,
+      "startSec": 6.533,
       "endSec": 6.98,
-      "startFrame": 193,
+      "startFrame": 196,
       "endFrame": 209,
       "highlightColor": null
     },
@@ -1273,9 +1273,9 @@
       "word": "क्या",
       "cleanWord": "क्या",
       "sentenceIndex": 5,
-      "startSec": 31.74,
+      "startSec": 31.7,
       "endSec": 31.9,
-      "startFrame": 952,
+      "startFrame": 951,
       "endFrame": 957,
       "highlightColor": null
     },
@@ -1329,9 +1329,9 @@
       "cleanWord": "कॉल्स",
       "sentenceIndex": 5,
       "startSec": 32.72,
-      "endSec": 32.96,
+      "endSec": 33.033,
       "startFrame": 982,
-      "endFrame": 989,
+      "endFrame": 991,
       "highlightColor": null
     },
     {
@@ -1339,9 +1339,9 @@
       "word": "आते",
       "cleanWord": "आते",
       "sentenceIndex": 5,
-      "startSec": 32.96,
+      "startSec": 33.067,
       "endSec": 33.22,
-      "startFrame": 989,
+      "startFrame": 992,
       "endFrame": 997,
       "highlightColor": null
     },
@@ -1363,9 +1363,9 @@
       "sceneId": 1,
       "text": "अनजान नंबर से",
       "startSec": 0.0,
-      "endSec": 0.967,
+      "endSec": 0.933,
       "startFrame": 0,
-      "endFrame": 29,
+      "endFrame": 28,
       "words": [
         {
           "word": "अनजान",
@@ -1439,9 +1439,9 @@
       "sceneId": 1,
       "text": "अगर सामने से",
       "startSec": 2.02,
-      "endSec": 2.833,
+      "endSec": 2.8,
       "startFrame": 61,
-      "endFrame": 85,
+      "endFrame": 84,
       "words": [
         {
           "word": "अगर",
@@ -1477,9 +1477,9 @@
       "sceneId": 1,
       "text": "तीन सेकंड तक",
       "startSec": 2.82,
-      "endSec": 3.5,
+      "endSec": 3.467,
       "startFrame": 85,
-      "endFrame": 105,
+      "endFrame": 104,
       "words": [
         {
           "word": "तीन",
@@ -1515,9 +1515,9 @@
       "sceneId": 1,
       "text": "कोई आवाज़ न",
       "startSec": 3.5,
-      "endSec": 4.3,
+      "endSec": 4.267,
       "startFrame": 105,
-      "endFrame": 129,
+      "endFrame": 128,
       "words": [
         {
           "word": "कोई",
@@ -1591,9 +1591,9 @@
       "sceneId": 1,
       "text": "भी 'हेलो'",
       "startSec": 5.24,
-      "endSec": 5.8,
+      "endSec": 5.767,
       "startFrame": 157,
-      "endFrame": 174,
+      "endFrame": 173,
       "words": [
         {
           "word": "भी",
@@ -1648,17 +1648,17 @@
       "id": 9,
       "sceneId": 2,
       "text": "ज़्यादातर लोग इसे",
-      "startSec": 6.44,
-      "endSec": 7.533,
-      "startFrame": 193,
-      "endFrame": 226,
+      "startSec": 6.533,
+      "endSec": 7.5,
+      "startFrame": 196,
+      "endFrame": 225,
       "words": [
         {
           "word": "ज़्यादातर",
           "cleanWord": "ज़्यादातर",
-          "startSec": 6.44,
+          "startSec": 6.533,
           "endSec": 6.98,
-          "startFrame": 193,
+          "startFrame": 196,
           "endFrame": 209,
           "highlightColor": null
         },
@@ -1687,9 +1687,9 @@
       "sceneId": 2,
       "text": "नेटवर्क की दिक्कत",
       "startSec": 7.54,
-      "endSec": 8.4,
+      "endSec": 8.367,
       "startFrame": 226,
-      "endFrame": 252,
+      "endFrame": 251,
       "words": [
         {
           "word": "नेटवर्क",
@@ -1725,9 +1725,9 @@
       "sceneId": 2,
       "text": "समझकर बार बार",
       "startSec": 8.4,
-      "endSec": 9.767,
+      "endSec": 9.733,
       "startFrame": 252,
-      "endFrame": 293,
+      "endFrame": 292,
       "words": [
         {
           "word": "समझकर",
@@ -1763,9 +1763,9 @@
       "sceneId": 2,
       "text": "'हेलो हेलो'",
       "startSec": 9.76,
-      "endSec": 10.2,
+      "endSec": 10.167,
       "startFrame": 293,
-      "endFrame": 306,
+      "endFrame": 305,
       "words": [
         {
           "word": "'हेलो",
@@ -1792,9 +1792,9 @@
       "sceneId": 2,
       "text": "बोलते हैं",
       "startSec": 10.2,
-      "endSec": 10.833,
+      "endSec": 10.733,
       "startFrame": 306,
-      "endFrame": 325,
+      "endFrame": 322,
       "words": [
         {
           "word": "बोलते",
@@ -1821,9 +1821,9 @@
       "sceneId": 3,
       "text": "और यहीं एक",
       "startSec": 10.76,
-      "endSec": 11.633,
+      "endSec": 11.6,
       "startFrame": 323,
-      "endFrame": 349,
+      "endFrame": 348,
       "words": [
         {
           "word": "और",
@@ -1859,9 +1859,9 @@
       "sceneId": 3,
       "text": "स्मार्ट जाल में",
       "startSec": 11.64,
-      "endSec": 12.567,
+      "endSec": 12.533,
       "startFrame": 349,
-      "endFrame": 377,
+      "endFrame": 376,
       "words": [
         {
           "word": "स्मार्ट",
@@ -1897,9 +1897,9 @@
       "sceneId": 3,
       "text": "फँस जाते हैं।",
       "startSec": 12.56,
-      "endSec": 13.333,
+      "endSec": 13.233,
       "startFrame": 377,
-      "endFrame": 400,
+      "endFrame": 397,
       "words": [
         {
           "word": "फँस",
@@ -1935,9 +1935,9 @@
       "sceneId": 4,
       "text": "असल में दूसरी",
       "startSec": 13.28,
-      "endSec": 14.133,
+      "endSec": 14.1,
       "startFrame": 398,
-      "endFrame": 424,
+      "endFrame": 423,
       "words": [
         {
           "word": "असल",
@@ -1973,9 +1973,9 @@
       "sceneId": 4,
       "text": "तरफ़ कोई इंसान",
       "startSec": 14.14,
-      "endSec": 15.1,
+      "endSec": 15.067,
       "startFrame": 424,
-      "endFrame": 453,
+      "endFrame": 452,
       "words": [
         {
           "word": "तरफ़",
@@ -2011,9 +2011,9 @@
       "sceneId": 4,
       "text": "नहीं, बल्कि एक",
       "startSec": 15.1,
-      "endSec": 16.033,
+      "endSec": 16.0,
       "startFrame": 453,
-      "endFrame": 481,
+      "endFrame": 480,
       "words": [
         {
           "word": "नहीं,",
@@ -2049,9 +2049,9 @@
       "sceneId": 4,
       "text": "ऑटोमेटेड बॉट",
       "startSec": 16.04,
-      "endSec": 17.0,
+      "endSec": 16.967,
       "startFrame": 481,
-      "endFrame": 510,
+      "endFrame": 509,
       "words": [
         {
           "word": "ऑटोमेटेड",
@@ -2078,9 +2078,9 @@
       "sceneId": 4,
       "text": "होता है।",
       "startSec": 17.0,
-      "endSec": 17.567,
+      "endSec": 17.467,
       "startFrame": 510,
-      "endFrame": 527,
+      "endFrame": 524,
       "words": [
         {
           "word": "होता",
@@ -2107,9 +2107,9 @@
       "sceneId": 5,
       "text": "जैसे ही वह",
       "startSec": 17.5,
-      "endSec": 18.133,
+      "endSec": 18.1,
       "startFrame": 525,
-      "endFrame": 544,
+      "endFrame": 543,
       "words": [
         {
           "word": "जैसे",
@@ -2145,9 +2145,9 @@
       "sceneId": 5,
       "text": "आपकी आवाज़ सुनता",
       "startSec": 18.14,
-      "endSec": 19.1,
+      "endSec": 19.067,
       "startFrame": 544,
-      "endFrame": 573,
+      "endFrame": 572,
       "words": [
         {
           "word": "आपकी",
@@ -2183,9 +2183,9 @@
       "sceneId": 5,
       "text": "है, सिस्टम आपके",
       "startSec": 19.1,
-      "endSec": 20.033,
+      "endSec": 20.0,
       "startFrame": 573,
-      "endFrame": 601,
+      "endFrame": 600,
       "words": [
         {
           "word": "है,",
@@ -2221,9 +2221,9 @@
       "sceneId": 5,
       "text": "नंबर को 'एक्टिव'",
       "startSec": 20.04,
-      "endSec": 21.033,
+      "endSec": 21.0,
       "startFrame": 601,
-      "endFrame": 631,
+      "endFrame": 630,
       "words": [
         {
           "word": "नंबर",
@@ -2259,9 +2259,9 @@
       "sceneId": 5,
       "text": "मार्क कर",
       "startSec": 21.04,
-      "endSec": 21.433,
+      "endSec": 21.4,
       "startFrame": 631,
-      "endFrame": 643,
+      "endFrame": 642,
       "words": [
         {
           "word": "मार्क",
@@ -2288,9 +2288,9 @@
       "sceneId": 5,
       "text": "देता है",
       "startSec": 21.42,
-      "endSec": 21.933,
+      "endSec": 21.833,
       "startFrame": 643,
-      "endFrame": 658,
+      "endFrame": 655,
       "words": [
         {
           "word": "देता",
@@ -2317,9 +2317,9 @@
       "sceneId": 6,
       "text": "और आपका नंबर",
       "startSec": 21.88,
-      "endSec": 22.667,
+      "endSec": 22.633,
       "startFrame": 656,
-      "endFrame": 680,
+      "endFrame": 679,
       "words": [
         {
           "word": "और",
@@ -2355,9 +2355,9 @@
       "sceneId": 6,
       "text": "स्पैम और स्कैम",
       "startSec": 22.68,
-      "endSec": 23.867,
+      "endSec": 23.833,
       "startFrame": 680,
-      "endFrame": 716,
+      "endFrame": 715,
       "words": [
         {
           "word": "स्पैम",
@@ -2393,9 +2393,9 @@
       "sceneId": 6,
       "text": "कॉल्स की लिस्ट",
       "startSec": 23.88,
-      "endSec": 24.533,
+      "endSec": 24.5,
       "startFrame": 716,
-      "endFrame": 736,
+      "endFrame": 735,
       "words": [
         {
           "word": "कॉल्स",
@@ -2431,9 +2431,9 @@
       "sceneId": 6,
       "text": "में चला",
       "startSec": 24.52,
-      "endSec": 24.867,
+      "endSec": 24.833,
       "startFrame": 736,
-      "endFrame": 746,
+      "endFrame": 745,
       "words": [
         {
           "word": "में",
@@ -2460,9 +2460,9 @@
       "sceneId": 6,
       "text": "जाता है।",
       "startSec": 24.86,
-      "endSec": 25.333,
+      "endSec": 25.233,
       "startFrame": 746,
-      "endFrame": 760,
+      "endFrame": 757,
       "words": [
         {
           "word": "जाता",
@@ -2489,9 +2489,9 @@
       "sceneId": 7,
       "text": "इसलिए अगली बार",
       "startSec": 25.28,
-      "endSec": 26.333,
+      "endSec": 26.3,
       "startFrame": 758,
-      "endFrame": 790,
+      "endFrame": 789,
       "words": [
         {
           "word": "इसलिए",
@@ -2527,9 +2527,9 @@
       "sceneId": 7,
       "text": "अनजान कॉल पर",
       "startSec": 26.34,
-      "endSec": 27.267,
+      "endSec": 27.233,
       "startFrame": 790,
-      "endFrame": 818,
+      "endFrame": 817,
       "words": [
         {
           "word": "अनजान",
@@ -2594,9 +2594,9 @@
       "sceneId": 7,
       "text": "तो तीन",
       "startSec": 28.18,
-      "endSec": 28.633,
+      "endSec": 28.6,
       "startFrame": 845,
-      "endFrame": 859,
+      "endFrame": 858,
       "words": [
         {
           "word": "तो",
@@ -2661,9 +2661,9 @@
       "sceneId": 7,
       "text": "बॉट होगा तो",
       "startSec": 29.64,
-      "endSec": 30.567,
+      "endSec": 30.533,
       "startFrame": 889,
-      "endFrame": 917,
+      "endFrame": 916,
       "words": [
         {
           "word": "बॉट",
@@ -2699,9 +2699,9 @@
       "sceneId": 7,
       "text": "कॉल खुद",
       "startSec": 30.56,
-      "endSec": 31.1,
+      "endSec": 31.067,
       "startFrame": 917,
-      "endFrame": 933,
+      "endFrame": 932,
       "words": [
         {
           "word": "कॉल",
@@ -2728,9 +2728,9 @@
       "sceneId": 7,
       "text": "कट जाएगी।",
       "startSec": 31.1,
-      "endSec": 31.733,
+      "endSec": 31.667,
       "startFrame": 933,
-      "endFrame": 952,
+      "endFrame": 950,
       "words": [
         {
           "word": "कट",
@@ -2756,17 +2756,17 @@
       "id": 41,
       "sceneId": 8,
       "text": "क्या आपके पास",
-      "startSec": 31.74,
-      "endSec": 32.4,
-      "startFrame": 952,
-      "endFrame": 972,
+      "startSec": 31.7,
+      "endSec": 32.367,
+      "startFrame": 951,
+      "endFrame": 971,
       "words": [
         {
           "word": "क्या",
           "cleanWord": "क्या",
-          "startSec": 31.74,
+          "startSec": 31.7,
           "endSec": 31.9,
-          "startFrame": 952,
+          "startFrame": 951,
           "endFrame": 957,
           "highlightColor": null
         },
@@ -2795,9 +2795,9 @@
       "sceneId": 8,
       "text": "भी ऐसे कॉल्स",
       "startSec": 32.4,
-      "endSec": 32.967,
+      "endSec": 33.033,
       "startFrame": 972,
-      "endFrame": 989,
+      "endFrame": 991,
       "words": [
         {
           "word": "भी",
@@ -2821,9 +2821,9 @@
           "word": "कॉल्स",
           "cleanWord": "कॉल्स",
           "startSec": 32.72,
-          "endSec": 32.96,
+          "endSec": 33.033,
           "startFrame": 982,
-          "endFrame": 989,
+          "endFrame": 991,
           "highlightColor": null
         }
       ]
@@ -2832,17 +2832,17 @@
       "id": 43,
       "sceneId": 8,
       "text": "आते हैं?",
-      "startSec": 32.96,
+      "startSec": 33.067,
       "endSec": 33.533,
-      "startFrame": 989,
+      "startFrame": 992,
       "endFrame": 1006,
       "words": [
         {
           "word": "आते",
           "cleanWord": "आते",
-          "startSec": 32.96,
+          "startSec": 33.067,
           "endSec": 33.22,
-          "startFrame": 989,
+          "startFrame": 992,
           "endFrame": 997,
           "highlightColor": null
         },

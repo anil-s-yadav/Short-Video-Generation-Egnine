@@ -60,12 +60,12 @@ export const Scene01_TrapCall: React.FC = () => {
 
       <AbsoluteFill>
         <PunchZoom
-          transformOrigin="center 42%"
+          transformOrigin="center 35%"
           keyframes={[
-            { frame: 0, scale: 1.07 },
-            { frame: Math.max(1, WARN_FRAME - 2), scale: 1.08 },
-            { frame: Math.min(SCENE.durationFrames - 1, WARN_FRAME + 6), scale: 1.13 },
-            { frame: SCENE.durationFrames - 1, scale: 1.145 },
+            { frame: 0, scale: 1.05 },
+            { frame: Math.max(1, WARN_FRAME - 2), scale: 1.055 },
+            { frame: Math.min(SCENE.durationFrames - 1, WARN_FRAME + 6), scale: 1.09 },
+            { frame: SCENE.durationFrames - 1, scale: 1.09 },
           ]}
         >
           <OffthreadVideo
@@ -75,6 +75,7 @@ export const Scene01_TrapCall: React.FC = () => {
               width: "100%",
               height: "100%",
               objectFit: "cover",
+              objectPosition: "center 32%",
             }}
           />
         </PunchZoom>

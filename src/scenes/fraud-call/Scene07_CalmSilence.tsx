@@ -14,9 +14,9 @@ import { HUD_UI_FONT } from "./fonts";
 import { FRAUD_CALL_CUES, FRAUD_CALL_SCENES } from "./timeline";
 
 const SCENE = FRAUD_CALL_SCENES[6];
-const COUNT_START = FRAUD_CALL_CUES.scene7CountdownLocalFrame; // "तीन सेकंड चुप रहिए"
-const CALL_END = FRAUD_CALL_CUES.scene7CallEndLocalFrame; // "कॉल खुद कट जाएगी"
-const TICK_STEP = Math.max(10, Math.floor((CALL_END - COUNT_START) / 3));
+const COUNT_START = FRAUD_CALL_CUES.scene7CountdownLocalFrame; // right on "तो तीन" (local 87)
+const CALL_END = FRAUD_CALL_CUES.scene7CallEndLocalFrame; // right on "कॉल खुद कट जाएगी" (local 159)
+const TICK_STEP = 19; // ~0.63s per step smoothly across "तीन सेकंड चुप रहिए"
 const TICK_1 = COUNT_START;
 const TICK_2 = COUNT_START + TICK_STEP;
 const TICK_3 = COUNT_START + TICK_STEP * 2;
@@ -84,10 +84,10 @@ export const Scene07_CalmSilence: React.FC = () => {
 
       <AbsoluteFill>
         <PunchZoom
-          transformOrigin="center 42%"
+          transformOrigin="center 30%"
           keyframes={[
-            { frame: 0, scale: 1.07 },
-            { frame: SCENE.durationFrames - 1, scale: 1.11 },
+            { frame: 0, scale: 1.05 },
+            { frame: SCENE.durationFrames - 1, scale: 1.05 },
           ]}
         >
           <OffthreadVideo
@@ -98,6 +98,7 @@ export const Scene07_CalmSilence: React.FC = () => {
               width: "100%",
               height: "100%",
               objectFit: "cover",
+              objectPosition: "center 28%",
             }}
           />
         </PunchZoom>

@@ -772,7 +772,22 @@ async function runChunkedRender({ root, epConfig, isDraft: forcedDraft = false, 
     const sceneRefs = extractPublicAssetRefs(
       [sceneFile],
       root,
-      part.clip ? [part.clip] : []
+      (() => {
+        const extra = [];
+        if (part.clip) extra.push(part.clip);
+        for (const jf of dataJsonFiles) {
+          try {
+            const parsed = JSON.parse(fs.readFileSync(jf, "utf8"));
+            const sc = Array.isArray(parsed.scenes)
+              ? parsed.scenes.find((s) => s.id === part.sceneId)
+              : null;
+            if (sc && sc.clip) extra.push(sc.clip);
+          } catch {
+            // ignore non-json
+          }
+        }
+        return extra;
+      })()
     );
     const assetSig = hashMediaFileStats([
       ...globalVisualRefs.visualAssets,

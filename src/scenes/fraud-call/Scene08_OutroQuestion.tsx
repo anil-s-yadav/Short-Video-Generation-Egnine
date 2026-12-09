@@ -24,21 +24,21 @@ export const Scene08_OutroQuestion: React.FC = () => {
 
       <AbsoluteFill>
         <PunchZoom
-          transformOrigin="center 42%"
+          transformOrigin="center 30%"
           keyframes={[
-            { frame: 0, scale: 1.07 },
-            { frame: SCENE.durationFrames - 1, scale: 1.11 },
+            { frame: 0, scale: 1.05 },
+            { frame: SCENE.durationFrames - 1, scale: 1.05 },
           ]}
         >
           <OffthreadVideo
             src={staticFile(SCENE.clip)}
-            startFrom={84}
-            playbackRate={1.08}
+            playbackRate={1.0}
             muted
             style={{
               width: "100%",
               height: "100%",
               objectFit: "cover",
+              objectPosition: "center 28%",
             }}
           />
         </PunchZoom>

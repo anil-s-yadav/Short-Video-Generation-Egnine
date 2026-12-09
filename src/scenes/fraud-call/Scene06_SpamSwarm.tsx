@@ -3,7 +3,6 @@ import {
   AbsoluteFill,
   Easing,
   OffthreadVideo,
-  Sequence,
   interpolate,
   spring,
   staticFile,
@@ -16,11 +15,10 @@ import { HUD_UI_FONT } from "./fonts";
 import { FRAUD_CALL_SCENES } from "./timeline";
 
 const SCENE = FRAUD_CALL_SCENES[5];
-const SWARM_CUT_FRAME = 24; // right as "स्पैम और स्कैम कॉल्स" kicks in (~0.80s)
 
 /**
  * Scene 06 — Spam Swarm ("और आपका नंबर स्पैम और स्कैम कॉल्स की लिस्ट में चला जाता है")
- * - Quick shock cutaway (06_man_shock.mp4) -> instant swarm burst (06_spam_swarm.mp4)
+ * - Single continuous clip `06_spam_swarm.mp4` for the entire spam/scam beat
  * - Fast odometer counter badge rapidly counting 1 -> 50+ inside pulsing red pill `⚠️ 50+ SPAM CALLS`
  * - Synced with spam_pings.wav (vol 0.20)
  */
@@ -34,14 +32,14 @@ export const Scene06_SpamSwarm: React.FC = () => {
     config: { damping: 13, stiffness: 280, mass: 0.6 },
   });
 
-  // Rapid odometer count 1 -> 50 across frames 4..54, displaying 50+ on lock
-  const progress = interpolate(frame, [4, 54], [0, 1], {
+  // Rapid odometer count 1 -> 50 across frames 4..52, locking at 50+
+  const progress = interpolate(frame, [4, 52], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
     easing: Easing.out(Easing.quad),
   });
   const countNum = Math.min(50, Math.max(1, Math.round(1 + 49 * progress)));
-  const countLabel = frame >= 52 ? "50+" : String(countNum);
+  const countLabel = frame >= 50 ? "50+" : String(countNum);
   const pulse = 1 + 0.032 * Math.sin(frame * 0.45);
   const scale = interpolate(pop, [0, 1], [0.84, 1]) * pulse;
 
@@ -50,54 +48,32 @@ export const Scene06_SpamSwarm: React.FC = () => {
       mode="room"
       driftMode="push-in"
       driftScaleEnd={1.0}
-      shakeAtFrame={[{ frame: SWARM_CUT_FRAME, intensity: 4, durationFrames: 3 }]}
+      shakeAtFrame={[{ frame: 20, intensity: 4, durationFrames: 3 }]}
       transitionIn={{ type: "none" }}
       transitionOut={{ type: "none" }}
     >
       <FraudSfx file="whoosh.wav" from={0} durationInFrames={10} volume={0.15} />
-      <FraudSfx file="spam_pings.wav" from={SWARM_CUT_FRAME - 4} durationInFrames={42} volume={0.2} />
+      <FraudSfx file="spam_pings.wav" from={16} durationInFrames={44} volume={0.2} />
 
-      <ImpactFlash atFrame={SWARM_CUT_FRAME} durationFrames={4} color="#FF3B30" peakOpacity={0.32} />
+      <ImpactFlash atFrame={20} durationFrames={4} color="#FF3B30" peakOpacity={0.28} />
 
-      {/* Shot A: Quick shocked reaction on "और आपका नंबर" */}
-      {frame < SWARM_CUT_FRAME && (
-        <AbsoluteFill>
-          <PunchZoom
-            transformOrigin="center 42%"
-            keyframes={[
-              { frame: 0, scale: 1.07 },
-              { frame: SWARM_CUT_FRAME, scale: 1.11 },
-            ]}
-          >
-            <OffthreadVideo
-              src={staticFile("fraud-call/clips/06_man_shock.mp4")}
-              playbackRate={1.1}
-              muted
-              style={{ width: "100%", height: "100%", objectFit: "cover" }}
-            />
-          </PunchZoom>
-        </AbsoluteFill>
-      )}
-
-      {/* Shot B: Spam call hologram swarm eruption on "स्पैम और स्कैम कॉल्स" */}
-      <Sequence from={SWARM_CUT_FRAME} durationInFrames={SCENE.durationFrames - SWARM_CUT_FRAME} layout="none">
-        <AbsoluteFill>
-          <PunchZoom
-            transformOrigin="center 42%"
-            keyframes={[
-              { frame: 0, scale: 1.07 },
-              { frame: SCENE.durationFrames - SWARM_CUT_FRAME - 1, scale: 1.14 },
-            ]}
-          >
-            <OffthreadVideo
-              src={staticFile(SCENE.clip)}
-              playbackRate={1.15}
-              muted
-              style={{ width: "100%", height: "100%", objectFit: "cover" }}
-            />
-          </PunchZoom>
-        </AbsoluteFill>
-      </Sequence>
+      {/* Single continuous spam call hologram swarm clip */}
+      <AbsoluteFill>
+        <PunchZoom
+          transformOrigin="center 42%"
+          keyframes={[
+            { frame: 0, scale: 1.07 },
+            { frame: SCENE.durationFrames - 1, scale: 1.14 },
+          ]}
+        >
+          <OffthreadVideo
+            src={staticFile(SCENE.clip)}
+            playbackRate={1.25}
+            muted
+            style={{ width: "100%", height: "100%", objectFit: "cover" }}
+          />
+        </PunchZoom>
+      </AbsoluteFill>
 
       <FocalSpotlight innerRadiusPct={40} edgeOpacity={0.58} tintColor="20, 6, 8" />
 

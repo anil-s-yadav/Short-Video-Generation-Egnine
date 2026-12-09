@@ -50,8 +50,8 @@ export const FraudCaptions: React.FC<FraudCaptionsProps> = ({ captions }) => {
     fps,
     config: { damping: 14, stiffness: 280, mass: 0.55 },
   });
-  const chunkScale = instant ? 1 : interpolate(pop, [0, 1], [0.88, 1]);
-  const chunkOpacity = instant ? 1 : interpolate(rel, [0, 2], [0, 1], { extrapolateRight: "clamp" });
+  const chunkScale = instant ? 1 : interpolate(pop, [0, 1], [0.93, 1]);
+  const chunkOpacity = instant ? 1 : interpolate(rel, [0, 1], [0.85, 1], { extrapolateRight: "clamp" });
 
   return (
     <div

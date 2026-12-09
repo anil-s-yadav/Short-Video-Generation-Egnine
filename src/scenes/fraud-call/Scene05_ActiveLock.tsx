@@ -14,7 +14,7 @@ import { FRAUD_CALL_CUES, FRAUD_CALL_SCENES } from "./timeline";
 
 const SCENE = FRAUD_CALL_SCENES[4];
 const ACTIVE_FRAME = FRAUD_CALL_CUES.scene5ActiveLocalFrame;
-const SLAM_IMPACT = ACTIVE_FRAME + 3; // aligns stamp thud with radar_stamp.wav (0.13s after ping)
+const SLAM_IMPACT = ACTIVE_FRAME + 2; // locks stamp impact squarely with "एक्टिव"
 
 /**
  * Scene 05 — Active Lock ("जैसे ही वह आपकी आवाज़ सुनता है, सिस्टम आपके नंबर को 'एक्टिव' मार्क कर देता है")
@@ -27,7 +27,7 @@ export const Scene05_ActiveLock: React.FC = () => {
   const rel = Math.max(0, frame - ACTIVE_FRAME);
 
   const stampScale = showStamp
-    ? interpolate(rel, [0, 5], [2.15, 1.0], {
+    ? interpolate(rel, [0, 3], [2.05, 1.0], {
         extrapolateLeft: "clamp",
         extrapolateRight: "clamp",
         easing: Easing.out(Easing.cubic),

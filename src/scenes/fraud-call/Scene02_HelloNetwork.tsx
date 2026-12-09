@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill, OffthreadVideo, interpolate, staticFile, useCurrentFrame } from "remotion";
+import { AbsoluteFill, OffthreadVideo, staticFile, useCurrentFrame } from "remotion";
 import { FocalSpotlight, PunchZoom, SceneStage } from "../../engine";
 import { FraudSfx } from "./FraudSfx";
 import { HUD_UI_FONT } from "./fonts";
@@ -15,7 +15,6 @@ const SCENE = FRAUD_CALL_SCENES[1];
 export const Scene02_HelloNetwork: React.FC = () => {
   const frame = useCurrentFrame();
   const blinkOn = Math.floor(frame / 8) % 2 === 0;
-  const enterOp = interpolate(frame, [0, 5], [0, 1], { extrapolateRight: "clamp" });
 
   return (
     <SceneStage
@@ -29,10 +28,10 @@ export const Scene02_HelloNetwork: React.FC = () => {
 
       <AbsoluteFill>
         <PunchZoom
-          transformOrigin="center 42%"
+          transformOrigin="center 32%"
           keyframes={[
-            { frame: 0, scale: 1.07 },
-            { frame: SCENE.durationFrames - 1, scale: 1.11 },
+            { frame: 0, scale: 1.05 },
+            { frame: SCENE.durationFrames - 1, scale: 1.07 },
           ]}
         >
           <OffthreadVideo
@@ -43,13 +42,14 @@ export const Scene02_HelloNetwork: React.FC = () => {
               width: "100%",
               height: "100%",
               objectFit: "cover",
+              objectPosition: "center 30%",
             }}
           />
         </PunchZoom>
         <FocalSpotlight innerRadiusPct={42} edgeOpacity={0.54} tintColor="10, 14, 24" />
       </AbsoluteFill>
 
-      {/* Compact top-left blinking 1-bar signal pill inside safe zone */}
+      {/* Compact top-left blinking 1-bar signal pill at full opacity from frame 0 */}
       <div
         style={{
           position: "absolute",
@@ -57,7 +57,6 @@ export const Scene02_HelloNetwork: React.FC = () => {
           left: 56,
           zIndex: 62,
           pointerEvents: "none",
-          opacity: enterOp,
         }}
       >
         <div
