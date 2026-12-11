@@ -15,14 +15,17 @@ const {
   renderQaFramesFast,
   resolveOptimizedBundle,
 } = require("./fast-render-optimizer");
+const { findSystemFfmpegBinaries } = require("./media-tools");
 
 const CACHE_SCHEMA_VERSION = 2;
 
 /**
- * Locate ffmpeg or ffprobe across Remotion compositor packages on any OS,
- * falling back to PATH if no bundled binary is found.
+ * Locate full system ffmpeg/ffprobe first, falling back to Remotion's compositor binary.
  */
 function findMediaBinary(toolName, rootDir) {
+  const sysBins = findSystemFfmpegBinaries(rootDir);
+  if (toolName === "ffmpeg" && sysBins.ffmpegBin) return sysBins.ffmpegBin;
+  if (toolName === "ffprobe" && sysBins.ffprobeBin) return sysBins.ffprobeBin;
   const ext = process.platform === "win32" ? ".exe" : "";
   const remotionDir = path.join(rootDir, "node_modules", "@remotion");
   if (fs.existsSync(remotionDir)) {
@@ -128,6 +131,7 @@ function parseCliFlags(args = process.argv.slice(2)) {
     thumbOnly: args.includes("--thumb-only"),
     noBundleCache: args.includes("--no-bundle-cache"),
     noBatchSplit: args.includes("--no-batch"),
+    swRender: args.includes("--sw"),
     qaOnly: args.includes("--qa-only"),
     qaFrames,
     partTargets,
@@ -455,10 +459,12 @@ function computeAudioSignature({
           totalDurationSec: parsed.totalDurationSec,
           totalFrames: parsed.totalFrames,
           cues: parsed.cues,
+          bgmSwitches: parsed.bgmSwitches || null,
           scenes: (parsed.scenes || []).map((s) => ({
             id: s.id,
             startFrame: s.startFrame,
             durationFrames: s.durationFrames,
+            sfx: s.sfx || null,
           })),
         })
       );
@@ -694,9 +700,15 @@ async function runChunkedRender({ root, epConfig, isDraft: forcedDraft = false, 
   const isDraft = forcedDraft || flags.isDraft;
   const modeTag = isDraft ? "draft" : "final";
   const fps = epConfig.fps || 30;
-  const crf = isDraft ? 24 : 18;
-  const jpegQuality = isDraft ? 78 : 92;
-  const x264Preset = flags.preset || (isDraft ? "ultrafast" : "veryfast");
+  const profile = computeHardwareRenderProfile({
+    rootDir: root,
+    customConcurrency: flags.customConcurrency,
+    customGl: flags.customGl,
+    swRender: flags.swRender,
+  });
+  const crf = isDraft ? 24 : 19;
+  const jpegQuality = isDraft ? 78 : 90;
+  const x264Preset = flags.preset || (isDraft ? profile.x264PresetDraft : profile.x264PresetFinal);
 
   const CACHE_DIR = path.join(root, ".render-cache", `${epConfig.slug}-${modeTag}`);
   const manifestPath = path.join(CACHE_DIR, "manifest.json");
@@ -784,6 +796,7 @@ async function runChunkedRender({ root, epConfig, isDraft: forcedDraft = false, 
         crf,
         jpegQuality,
         x264Preset,
+        hardwareAcceleration: profile.hardwareAcceleration,
         sceneId: part.sceneId,
         name: part.sceneName,
         start: part.start,
@@ -899,10 +912,6 @@ async function runChunkedRender({ root, epConfig, isDraft: forcedDraft = false, 
 
   const ffmpegBin = findMediaBinary("ffmpeg", root);
   const ffprobeBin = findMediaBinary("ffprobe", root);
-  const profile = computeHardwareRenderProfile({
-    customConcurrency: flags.customConcurrency,
-    customGl: flags.customGl,
-  });
   const dirtyPartIds = new Set(dirtyParts.map((d) => d.part.id));
   const runVideoParts = !flags.qaOnly && !flags.thumbOnly ? dirtyParts : [];
   const runAudio = !flags.qaOnly && !flags.thumbOnly && needAudio;
@@ -912,7 +921,7 @@ async function runChunkedRender({ root, epConfig, isDraft: forcedDraft = false, 
   // Only stage, resolve persistent bundle, & launch Chromium if work needs Chromium
   if (needChromium) {
     console.log(
-      `\n[STAGE] Preparing optimized pipeline (${runVideoParts.length} dirty parts, audio=${runAudio}, concurrency=${profile.concurrency}, gl=${profile.glLabel}, ovt=${profile.offthreadVideoThreads})...`
+      `\n[STAGE] Preparing multi-PC pipeline [tier=${profile.tier}, enc=${profile.preferredEncoder}, hw=${profile.hardwareAcceleration}, preset=${x264Preset}] (${runVideoParts.length} dirty parts, audio=${runAudio}, concurrency=${profile.concurrency}, gl=${profile.glLabel}, ovt=${profile.offthreadVideoThreads})...`
     );
     const stageDir = buildEpisodePublicStage({
       rootDir: root,
@@ -952,6 +961,7 @@ async function runChunkedRender({ root, epConfig, isDraft: forcedDraft = false, 
         concurrency: profile.concurrency,
         chromiumOptions: profile.chromiumOptions,
         chromeMode: profile.chromeMode,
+        hardwareAcceleration: profile.hardwareAcceleration,
         offthreadVideoThreads: profile.offthreadVideoThreads,
         offthreadVideoCacheSizeInBytes: profile.offthreadVideoCacheSizeInBytes,
         mediaCacheSizeInBytes: profile.mediaCacheSizeInBytes,

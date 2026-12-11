@@ -3,6 +3,7 @@ export * from "./audio/bgmMap";
 export * from "./audio/sfxMap";
 export * from "./audio/trimPauses";
 export * from "./CameraRig";
+export * from "./DarkPsychologyShort";
 export * from "./EditFX";
 export * from "./ForegroundSlide";
 export * from "./LightingRig";

@@ -5,36 +5,37 @@ const os = require("os");
 const path = require("path");
 const { bundle } = require("@remotion/bundler");
 const { renderMedia, renderStill } = require("@remotion/renderer");
+const { detectHardwareCapabilities } = require("./media-tools");
 
 /**
- * Derive CPU, GPU, RAM, and Chromium settings tuned from real hardware benchmarks:
- * - Avoids oversubscribing 4-core/8-thread CPUs (e.g. concurrency=3 beats 5/8)
- * - Uses hardware ANGLE on Windows (2x+ faster than swangle software rasterizer)
- * - Scales OffthreadVideo & media caches safely to host RAM
+ * Derive CPU, GPU, RAM, and Chromium settings tuned dynamically for this host PC:
+ * - Scales safely from low-core/8GB laptops up to multi-core/GPU workstations
+ * - Uses hardware ANGLE on Windows + `if-possible` GPU compositing unless --sw is set
+ * - Exposes detected hardware FFmpeg encoder tier (`h264_nvenc`/`h264_qsv`/`h264_amf`/`libx264`)
  */
-function computeHardwareRenderProfile({ customConcurrency = null, customGl = null } = {}) {
-  const logicalCpus = Math.max(2, os.cpus().length);
-  const ramMb = Math.floor(os.totalmem() / (1024 * 1024));
+function computeHardwareRenderProfile({ rootDir = path.resolve(__dirname, "..", ".."), customConcurrency = null, customGl = null, swRender = false } = {}) {
+  const hw = detectHardwareCapabilities(rootDir);
 
-  const concurrency =
-    customConcurrency || Math.max(2, Math.min(6, Math.round(logicalCpus * 0.4)));
-  const offthreadVideoThreads = Math.max(2, Math.min(4, Math.floor(logicalCpus / 4) || 2));
+  const concurrency = customConcurrency || hw.renderConcurrency;
+  const offthreadVideoThreads = hw.offthreadVideoThreads;
 
-  // Scale caches to ~6% / 3% of RAM, capped cleanly at 1024MB / 512MB
-  const offthreadCacheMb = Math.max(256, Math.min(1024, Math.floor(ramMb * 0.05)));
-  const mediaCacheMb = Math.max(128, Math.min(512, Math.floor(ramMb * 0.025)));
-
-  const gl = customGl || (process.platform === "win32" ? "angle" : undefined);
+  const gl = customGl || (swRender ? "swangle" : process.platform === "win32" ? "angle" : undefined);
   const chromiumOptions = { enableMultiProcessOnLinux: true };
   if (gl) chromiumOptions.gl = gl;
 
   return {
+    tier: hw.tier,
     concurrency,
     chromeMode: "headless-shell",
     chromiumOptions,
     offthreadVideoThreads,
-    offthreadVideoCacheSizeInBytes: offthreadCacheMb * 1024 * 1024,
-    mediaCacheSizeInBytes: mediaCacheMb * 1024 * 1024,
+    offthreadVideoCacheSizeInBytes: hw.offthreadCacheMb * 1024 * 1024,
+    mediaCacheSizeInBytes: hw.mediaCacheMb * 1024 * 1024,
+    hardwareAcceleration: swRender ? "disable" : hw.remotionHardwareAcceleration,
+    x264PresetFinal: hw.x264PresetFinal,
+    x264PresetDraft: hw.x264PresetDraft,
+    preferredEncoder: hw.preferredEncoder,
+    isFullFfmpegBuild: hw.isFullFfmpegBuild,
     glLabel: gl || "default",
   };
 }

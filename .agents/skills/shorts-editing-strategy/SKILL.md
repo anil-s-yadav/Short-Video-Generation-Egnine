@@ -1,9 +1,9 @@
 ---
 name: shorts-editing-strategy
-description: Enforces low-clutter, UltraMinds-style editing-first YouTube Shorts design (60fps, 2-3s fast grounded cuts, mobile safe-zone HUD callouts <=3 words, zero top caption bar clutter, ContactShadow floor integration, seamless audio+visual loop). Read before authoring or editing any episode in src/scenes/<slug>/.
+description: Enforces low-clutter, UltraMinds-style editing-first YouTube Shorts design (30fps fast default for 24fps AI clips or 60fps on request, 2-3s fast grounded cuts, mobile safe-zone HUD callouts <=3 words, zero top caption bar clutter, ContactShadow floor integration, seamless audio+visual loop). Read before authoring or editing any episode in src/scenes/<slug>/.
 ---
 
-# High-Retention Editing-First YouTube Shorts Strategy (`60fps`)
+# High-Retention Editing-First YouTube Shorts Strategy (`30fps` Default / `60fps` Optional)
 
 Apply these mandatory rules whenever building or editing any Remotion episode inside `src/scenes/<slug>/`:
 

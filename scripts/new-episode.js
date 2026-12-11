@@ -24,7 +24,7 @@ const rawSlug = args.find((a) => !a.startsWith("--"));
 
 if (!rawSlug) {
   console.error(
-    'Usage: npm run new:episode <slug> [--title="HEADLINE"] [--fps=60] [--bgm=suspenseMystery]'
+    'Usage: npm run new:episode <slug> [--title="HEADLINE"] [--fps=30] [--bgm=suspenseMystery]'
   );
   process.exit(1);
 }
@@ -47,11 +47,11 @@ const getArg = (prefix, fallback) => {
   return f ? f.slice(prefix.length) : fallback;
 };
 
-const VALID_BGMS = ["suspenseMystery", "investigativePulse", "noirMystery", "rainThriller"];
+const VALID_BGMS = ["suspenseMystery", "investigativePulse", "noirMystery", "rainThriller", "darkControlBeat"];
 const bgmArg = getArg("--bgm=", "suspenseMystery");
 const bgmKey = VALID_BGMS.includes(bgmArg) ? bgmArg : "suspenseMystery";
 const title = getArg("--title=", slug.replace(/-/g, " ").toUpperCase());
-const fps = Number(getArg("--fps=", "60"));
+const fps = Number(getArg("--fps=", "30"));
 
 // 30s starter rhythm @ 60fps (adjust via timeline.ts after ffmpeg silencedetect)
 const s1Frames = Math.round(9 * fps);
@@ -392,6 +392,6 @@ if (rootContent.includes(importAnchor) && rootContent.includes(compAnchor)) {
   console.log(`Registered ${pascal}Short & ${pascal}Thumb in src/Root.tsx`);
 }
 
-console.log(`\nScaffolded 60fps episode "${slug}" [bgmKey=${bgmKey}, ${totalFrames} frames]`);
+console.log(`\nScaffolded ${fps}fps episode "${slug}" [bgmKey=${bgmKey}, ${totalFrames} frames]`);
 console.log(`- Fast draft render:  npm run render -- ${slug} --draft`);
 console.log(`- Full smart render:  npm run render -- ${slug}`);

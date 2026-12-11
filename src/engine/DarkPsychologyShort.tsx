@@ -1,0 +1,650 @@
+import React from "react";
+import {
+  AbsoluteFill,
+  Audio,
+  Easing,
+  OffthreadVideo,
+  Sequence,
+  interpolate,
+  spring,
+  staticFile,
+  useCurrentFrame,
+  useVideoConfig,
+} from "remotion";
+import { loadFont as loadNotoSansDevanagari } from "@remotion/google-fonts/NotoSansDevanagari";
+import { loadFont as loadMontserrat } from "@remotion/google-fonts/Montserrat";
+import { GlitchSplit, ImpactFlash } from "./EditFX";
+import { SceneStage } from "./SceneStage";
+import { BgmKey, getBgmSrc } from "./audio/bgmMap";
+
+const { fontFamily: devanagariFont } = loadNotoSansDevanagari("normal", {
+  weights: ["700", "800", "900"],
+  subsets: ["devanagari", "latin"],
+  ignoreTooManyRequestsWarning: true,
+});
+
+const { fontFamily: uiDisplayFont } = loadMontserrat("normal", {
+  weights: ["700", "800", "900"],
+  subsets: ["latin"],
+  ignoreTooManyRequestsWarning: true,
+});
+
+export const PSYCH_HINDI_FONT = `${devanagariFont}, ${uiDisplayFont}, sans-serif`;
+export const PSYCH_UI_FONT = `${uiDisplayFont}, ${devanagariFont}, sans-serif`;
+
+export interface DarkCaptionWord {
+  word: string;
+  cleanWord?: string;
+  startSec?: number;
+  endSec?: number;
+  startFrame: number;
+  endFrame: number;
+  highlightColor?: string | null;
+}
+
+export interface DarkCaptionChunk {
+  id: number;
+  sceneId: number;
+  text: string;
+  startFrame: number;
+  endFrame: number;
+  words: DarkCaptionWord[];
+}
+
+export interface DarkSfxCue {
+  file: string;
+  from?: number;
+  durationInFrames?: number;
+  volume?: number;
+}
+
+export interface DarkPunchCutSpec {
+  atFrame: number;
+  scale?: number;
+  originX?: string;
+  originY?: string;
+  shakeFrames?: number;
+  shakePx?: number;
+  flashColor?: string;
+}
+
+export type DarkOverlayItem =
+  | {
+      type: "pill";
+      atFrame: number;
+      title: string;
+      subtitle?: string;
+      borderColor?: string;
+      titleColor?: string;
+      subtitleColor?: string;
+    }
+  | {
+      type: "split-labels";
+      atFrame: number;
+      secondOffsetFrames?: number;
+      leftText: string;
+      rightText: string;
+      leftColor?: string;
+      rightColor?: string;
+    }
+  | {
+      type: "stamp";
+      atFrame: number;
+      text: string;
+      color?: string;
+      rotateDeg?: number;
+    }
+  | {
+      type: "share-arrow";
+      atFrame: number;
+      label?: string;
+    }
+  | {
+      type: "chat-bubbles";
+      atFrame: number;
+      bubbles: { text: string; delayFrames: number; seen?: boolean }[];
+    }
+  | {
+      type: "strike-icons";
+      atFrame: number;
+      icons: { icon: string; label: string; delayFrames: number }[];
+    };
+
+export interface DarkSceneSpec {
+  id: number;
+  name: string;
+  clip: string;
+  startFrame: number;
+  endFrame: number;
+  durationFrames: number;
+  sfx?: DarkSfxCue[];
+  punchCut?: DarkPunchCutSpec;
+  glitchAtFrames?: number[];
+  overlays?: DarkOverlayItem[];
+}
+
+export interface DarkBgmSwitchSpec {
+  fromFrame: number;
+  durationFrames: number;
+  bgmKey: BgmKey;
+  volume?: number;
+}
+
+export interface DarkTimelineSpec {
+  slug?: string;
+  fps: number;
+  audioFile: string;
+  totalFrames: number;
+  vignetteOpacity?: number;
+  bgmSwitches?: DarkBgmSwitchSpec[];
+  scenes: DarkSceneSpec[];
+  captions: DarkCaptionChunk[];
+}
+
+const SceneAudioCues: React.FC<{ sfx?: DarkSfxCue[]; sceneDuration: number }> = ({ sfx, sceneDuration }) => {
+  if (!sfx || sfx.length === 0) return null;
+  return (
+    <>
+      {sfx.map((cue, idx) => {
+        const from = Math.max(0, Math.round(cue.from ?? 0));
+        const maxDur = Math.max(1, sceneDuration - from);
+        const dur = cue.durationInFrames ? Math.min(maxDur, cue.durationInFrames) : maxDur;
+        const src = cue.file.includes("/") ? cue.file : `sfx/${cue.file}`;
+        return (
+          <Sequence key={`${src}-${from}-${idx}`} from={from} durationInFrames={dur} layout="none">
+            <Audio src={staticFile(src)} volume={cue.volume ?? 0.20} />
+          </Sequence>
+        );
+      })}
+    </>
+  );
+};
+
+const OverlayLayer: React.FC<{ overlays?: DarkOverlayItem[] }> = ({ overlays }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  if (!overlays || overlays.length === 0) return null;
+
+  return (
+    <>
+      {overlays.map((ov, idx) => {
+        if (frame < ov.atFrame) return null;
+        const rel = frame - ov.atFrame;
+
+        if (ov.type === "pill") {
+          const pop = spring({ frame: rel, fps, config: { damping: 13, stiffness: 320, mass: 0.5 } });
+          const sc = interpolate(pop, [0, 1], [0.82, 1.0]);
+          const border = ov.borderColor ?? "#FFD700";
+          return (
+            <div
+              key={idx}
+              style={{
+                position: "absolute",
+                top: "18.5%",
+                left: 140,
+                right: 140,
+                display: "flex",
+                justifyContent: "center",
+                pointerEvents: "none",
+                zIndex: 70,
+                transform: `scale(${sc.toFixed(4)})`,
+              }}
+            >
+              <div
+                style={{
+                  display: "inline-flex",
+                  flexDirection: "column",
+                  alignItems: "center",
+                  gap: 4,
+                  padding: "12px 26px",
+                  borderRadius: 18,
+                  backgroundColor: "rgba(10, 12, 18, 0.92)",
+                  border: `2.5px solid ${border}`,
+                  boxShadow: `0 10px 28px rgba(0, 0, 0, 0.82), 0 0 22px ${border}55`,
+                }}
+              >
+                <span
+                  style={{
+                    fontFamily: PSYCH_UI_FONT,
+                    fontWeight: 900,
+                    fontSize: 30,
+                    letterSpacing: "0.08em",
+                    color: ov.titleColor ?? "#FFFFFF",
+                    textAlign: "center",
+                  }}
+                >
+                  {ov.title}
+                </span>
+                {ov.subtitle && (
+                  <span
+                    style={{
+                      fontFamily: PSYCH_UI_FONT,
+                      fontWeight: 900,
+                      fontSize: 22,
+                      letterSpacing: "0.14em",
+                      color: ov.subtitleColor ?? border,
+                    }}
+                  >
+                    {ov.subtitle}
+                  </span>
+                )}
+              </div>
+            </div>
+          );
+        }
+
+        if (ov.type === "split-labels") {
+          const leftColor = ov.leftColor ?? "#FF2A2A";
+          const rightColor = ov.rightColor ?? "#FFD700";
+          const offset = ov.secondOffsetFrames ?? 6;
+          const showRight = rel >= offset;
+          const popL = spring({ frame: rel, fps, config: { damping: 12, stiffness: 320, mass: 0.5 } });
+          const popR = showRight
+            ? spring({ frame: rel - offset, fps, config: { damping: 12, stiffness: 320, mass: 0.5 } })
+            : 0;
+          return (
+            <div
+              key={idx}
+              style={{
+                position: "absolute",
+                top: "18.5%",
+                left: 140,
+                right: 140,
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+                gap: 16,
+                zIndex: 70,
+                pointerEvents: "none",
+              }}
+            >
+              <div
+                style={{
+                  padding: "12px 22px",
+                  borderRadius: 16,
+                  backgroundColor: "rgba(14, 10, 14, 0.92)",
+                  border: `2.5px solid ${leftColor}`,
+                  boxShadow: `0 10px 26px rgba(0, 0, 0, 0.85), 0 0 20px ${leftColor}55`,
+                  transform: `scale(${interpolate(popL, [0, 1], [0.78, 1.0]).toFixed(4)})`,
+                }}
+              >
+                <span style={{ fontFamily: PSYCH_HINDI_FONT, fontWeight: 900, fontSize: 36, color: leftColor, whiteSpace: "nowrap" }}>
+                  {ov.leftText}
+                </span>
+              </div>
+              {showRight && (
+                <div
+                  style={{
+                    padding: "12px 22px",
+                    borderRadius: 16,
+                    backgroundColor: "rgba(14, 12, 8, 0.92)",
+                    border: `2.5px solid ${rightColor}`,
+                    boxShadow: `0 10px 26px rgba(0, 0, 0, 0.85), 0 0 20px ${rightColor}55`,
+                    transform: `scale(${interpolate(popR, [0, 1], [0.78, 1.0]).toFixed(4)})`,
+                  }}
+                >
+                  <span style={{ fontFamily: PSYCH_HINDI_FONT, fontWeight: 900, fontSize: 36, color: rightColor, whiteSpace: "nowrap" }}>
+                    {ov.rightText}
+                  </span>
+                </div>
+              )}
+            </div>
+          );
+        }
+
+        if (ov.type === "stamp") {
+          const color = ov.color ?? "#FF2A2A";
+          const slam = spring({ frame: rel, fps, config: { damping: 11, stiffness: 360, mass: 0.45 } });
+          const sc = interpolate(slam, [0, 1], [1.65, 1.0]);
+          return (
+            <div
+              key={idx}
+              style={{
+                position: "absolute",
+                top: "18.8%",
+                left: 140,
+                right: 140,
+                display: "flex",
+                justifyContent: "center",
+                pointerEvents: "none",
+                zIndex: 74,
+                transform: `rotate(${ov.rotateDeg ?? -7}deg) scale(${sc.toFixed(4)})`,
+              }}
+            >
+              <div
+                style={{
+                  display: "inline-flex",
+                  padding: "14px 36px",
+                  borderRadius: 16,
+                  backgroundColor: "rgba(18, 6, 8, 0.92)",
+                  border: `4.5px solid ${color}`,
+                  boxShadow: `0 12px 34px rgba(0, 0, 0, 0.88), 0 0 32px ${color}66`,
+                }}
+              >
+                <span style={{ fontFamily: PSYCH_UI_FONT, fontWeight: 900, fontSize: 52, letterSpacing: "0.08em", color }}>
+                  {ov.text}
+                </span>
+              </div>
+            </div>
+          );
+        }
+
+        if (ov.type === "share-arrow") {
+          const pop = spring({ frame: rel, fps, config: { damping: 14, stiffness: 280, mass: 0.6 } });
+          const pulse = 1 + 0.08 * Math.sin((rel / fps) * 14);
+          const nudge = 7 * Math.sin((rel / fps) * 14);
+          return (
+            <div
+              key={idx}
+              style={{
+                position: "absolute",
+                right: 44,
+                top: "52%",
+                transform: `translate(${nudge.toFixed(2)}px, -50%) scale(${(pop * pulse).toFixed(4)})`,
+                opacity: pop,
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "center",
+                gap: 8,
+                pointerEvents: "none",
+                zIndex: 72,
+              }}
+            >
+              <div
+                style={{
+                  width: 90,
+                  height: 90,
+                  borderRadius: 999,
+                  backgroundColor: "rgba(10, 12, 18, 0.84)",
+                  border: "2.5px solid rgba(255, 255, 255, 0.92)",
+                  boxShadow: "0 10px 26px rgba(0, 0, 0, 0.85), 0 0 22px rgba(255, 255, 255, 0.30)",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                }}
+              >
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M15 5L21 11L15 17V13C9.5 13 5.5 14.8 3 19C4.1 13.4 7.7 9 15 9V5Z"
+                    fill="#FFFFFF"
+                    stroke="#FFFFFF"
+                    strokeWidth="1.2"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </div>
+              <div style={{ padding: "4px 12px", borderRadius: 999, backgroundColor: "rgba(10,12,18,0.88)", border: "1.5px solid rgba(255,255,255,0.6)" }}>
+                <span style={{ fontFamily: PSYCH_UI_FONT, fontWeight: 900, fontSize: 20, letterSpacing: "0.08em", color: "#FFFFFF" }}>
+                  {ov.label ?? "SHARE"}
+                </span>
+              </div>
+            </div>
+          );
+        }
+
+        if (ov.type === "chat-bubbles") {
+          return (
+            <div
+              key={idx}
+              style={{
+                position: "absolute",
+                top: "19%",
+                left: 140,
+                right: 140,
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "flex-start",
+                gap: 10,
+                pointerEvents: "none",
+                zIndex: 70,
+              }}
+            >
+              {ov.bubbles.map((b, bi) => {
+                if (rel < b.delayFrames) return null;
+                const bp = spring({ frame: rel - b.delayFrames, fps, config: { damping: 14, stiffness: 320, mass: 0.45 } });
+                return (
+                  <div
+                    key={bi}
+                    style={{
+                      display: "inline-flex",
+                      alignItems: "center",
+                      gap: 10,
+                      padding: "10px 18px",
+                      borderRadius: 16,
+                      backgroundColor: "rgba(18, 22, 32, 0.92)",
+                      border: b.seen ? "2px solid #FF2A2A" : "1.5px solid rgba(255,255,255,0.22)",
+                      transform: `scale(${interpolate(bp, [0, 1], [0.85, 1.0]).toFixed(4)})`,
+                    }}
+                  >
+                    <span style={{ fontFamily: PSYCH_UI_FONT, fontWeight: 800, fontSize: 28, color: "#FFFFFF" }}>{b.text}</span>
+                    {b.seen && <span style={{ fontFamily: PSYCH_UI_FONT, fontWeight: 900, fontSize: 22, color: "#FF2A2A" }}>Seen</span>}
+                  </div>
+                );
+              })}
+            </div>
+          );
+        }
+
+        if (ov.type === "strike-icons") {
+          return (
+            <div
+              key={idx}
+              style={{
+                position: "absolute",
+                top: "19%",
+                left: 140,
+                right: 140,
+                display: "flex",
+                justifyContent: "center",
+                gap: 20,
+                pointerEvents: "none",
+                zIndex: 70,
+              }}
+            >
+              {ov.icons.map((ic, ii) => {
+                if (rel < ic.delayFrames) return null;
+                return (
+                  <div
+                    key={ii}
+                    style={{
+                      position: "relative",
+                      padding: "12px 18px",
+                      borderRadius: 16,
+                      backgroundColor: "rgba(12, 14, 20, 0.90)",
+                      border: "2px solid #FFD700",
+                      display: "flex",
+                      alignItems: "center",
+                      gap: 8,
+                    }}
+                  >
+                    <span style={{ fontSize: 30 }}>{ic.icon}</span>
+                    <span style={{ fontFamily: PSYCH_UI_FONT, fontWeight: 800, fontSize: 24, color: "#FFFFFF", textDecoration: "line-through", textDecorationColor: "#FFD700", textDecorationThickness: "4px" }}>
+                      {ic.label}
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
+          );
+        }
+
+        return null;
+      })}
+    </>
+  );
+};
+
+export const DarkPsychologyScene: React.FC<{ scene: DarkSceneSpec; overlayOnly?: boolean }> = ({
+  scene,
+  overlayOnly = false,
+}) => {
+  const frame = useCurrentFrame();
+  const punch = scene.punchCut;
+  const punchActive = punch ? frame >= punch.atFrame : false;
+  const videoScale = punchActive ? punch?.scale ?? 1.10 : 1.0;
+
+  let shakeX = 0;
+  let shakeY = 0;
+  if (punch?.shakeFrames && punch.shakeFrames > 0 && frame >= punch.atFrame && frame < punch.atFrame + punch.shakeFrames) {
+    const px = punch.shakePx ?? 10;
+    const step = frame - punch.atFrame;
+    const seq = [
+      [px, -Math.round(px * 0.75)],
+      [-px, px],
+      [Math.round(px * 0.75), -Math.round(px * 0.8)],
+    ];
+    const pair = seq[step % seq.length];
+    shakeX = pair[0];
+    shakeY = pair[1];
+  }
+
+  let videoEl: React.ReactNode = overlayOnly || !scene.clip ? null : (
+    <AbsoluteFill
+      style={{
+        transform: `translate(${shakeX}px, ${shakeY}px) scale(${videoScale})`,
+        transformOrigin: `${punch?.originX ?? "center"} ${punch?.originY ?? "38%"}`,
+      }}
+    >
+      <OffthreadVideo
+        src={staticFile(scene.clip)}
+        muted
+        style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center center" }}
+      />
+    </AbsoluteFill>
+  );
+
+  if (videoEl && scene.glitchAtFrames && scene.glitchAtFrames.length > 0) {
+    for (const gf of scene.glitchAtFrames) {
+      videoEl = (
+        <GlitchSplit atFrame={gf} durationFrames={4} offsetPx={7}>
+          {videoEl}
+        </GlitchSplit>
+      );
+    }
+  }
+
+  return (
+    <SceneStage mode="room" driftMode="push-in" driftScaleEnd={1.0} transitionIn={{ type: "none" }} transitionOut={{ type: "none" }}>
+      {!overlayOnly && <SceneAudioCues sfx={scene.sfx} sceneDuration={scene.durationFrames} />}
+      {videoEl}
+      {punch?.flashColor && (
+        <ImpactFlash atFrame={punch.atFrame} durationFrames={2} color={punch.flashColor} peakOpacity={0.22} />
+      )}
+      <OverlayLayer overlays={scene.overlays} />
+    </SceneStage>
+  );
+};
+
+export const KineticHindiCaptions: React.FC<{ captions: DarkCaptionChunk[] }> = ({ captions }) => {
+  const frame = useCurrentFrame();
+  const active = [...captions].reverse().find((c) => frame >= c.startFrame && frame <= c.endFrame);
+  if (!active) return null;
+
+  const rel = frame - active.startFrame;
+  const popScale =
+    frame === 0
+      ? 1
+      : interpolate(rel, [0, 2], [0.92, 1.0], {
+          extrapolateLeft: "clamp",
+          extrapolateRight: "clamp",
+          easing: Easing.out(Easing.cubic),
+        });
+
+  return (
+    <div
+      style={{
+        position: "absolute",
+        top: "66%",
+        left: 140,
+        right: 140,
+        transform: `translateY(-50%) scale(${popScale.toFixed(4)})`,
+        display: "flex",
+        flexWrap: "wrap",
+        justifyContent: "center",
+        alignItems: "center",
+        gap: "6px 18px",
+        paddingTop: 18,
+        paddingBottom: 18,
+        overflow: "visible",
+        pointerEvents: "none",
+        zIndex: 80,
+      }}
+    >
+      {active.words.map((w, idx) => {
+        const isCurrent = frame >= w.startFrame && frame <= w.endFrame;
+        const color = w.highlightColor ? w.highlightColor : isCurrent ? "#FFFFFF" : "rgba(255, 255, 255, 0.92)";
+        return (
+          <span
+            key={`${active.id}-${idx}`}
+            style={{
+              display: "inline-block",
+              fontFamily: PSYCH_HINDI_FONT,
+              fontWeight: 900,
+              fontSize: 64,
+              lineHeight: 1.35,
+              color,
+              transform: `scale(${isCurrent ? 1.08 : 1.0})`,
+              WebkitTextStroke: "8px #05070B",
+              paintOrder: "stroke fill",
+              textShadow: w.highlightColor
+                ? `0 6px 18px rgba(0,0,0,0.95), 0 0 20px ${w.highlightColor}66`
+                : "0 6px 18px rgba(0,0,0,0.95)",
+              paddingTop: 4,
+              paddingBottom: 4,
+            }}
+          >
+            {w.word}
+          </span>
+        );
+      })}
+    </div>
+  );
+};
+
+/**
+ * Universal JSON-driven High-Retention Shorts Composition.
+ * Reuses one hardened Remotion pipeline across episodes while preserving hard cuts,
+ * multi-part isolated scene caching, kinetic Hindi captions, 2D HUD overlays, and 0ms loops.
+ */
+export const DarkPsychologyShort: React.FC<{
+  timeline: DarkTimelineSpec;
+  overlayOnly?: boolean;
+}> = ({ timeline, overlayOnly = false }) => {
+  const vig = timeline.vignetteOpacity ?? 0.24;
+
+  return (
+    <AbsoluteFill style={{ backgroundColor: overlayOnly ? "transparent" : "#040508", overflow: "hidden" }}>
+      {!overlayOnly && (
+        <>
+          <Audio src={staticFile(timeline.audioFile)} volume={1.0} />
+          {(timeline.bgmSwitches ?? []).map((bgm, idx) => (
+            <Sequence key={`bgm-${idx}`} from={bgm.fromFrame} durationInFrames={bgm.durationFrames} layout="none">
+              <Audio src={getBgmSrc(bgm.bgmKey)} loop volume={bgm.volume ?? 0.26} />
+            </Sequence>
+          ))}
+        </>
+      )}
+
+      {timeline.scenes.map((scene) => (
+        <Sequence
+          key={scene.id}
+          from={scene.startFrame}
+          durationInFrames={scene.durationFrames}
+          premountFor={8}
+        >
+          <DarkPsychologyScene scene={scene} overlayOnly={overlayOnly} />
+        </Sequence>
+      ))}
+
+      <AbsoluteFill
+        style={{
+          background: `radial-gradient(circle at 50% 44%, rgba(0, 0, 0, 0) 48%, rgba(4, 5, 8, ${vig.toFixed(2)}) 76%, rgba(4, 5, 8, ${(vig * 2).toFixed(2)}) 100%)`,
+          pointerEvents: "none",
+          zIndex: 60,
+        }}
+      />
+
+      <KineticHindiCaptions captions={timeline.captions} />
+    </AbsoluteFill>
+  );
+};

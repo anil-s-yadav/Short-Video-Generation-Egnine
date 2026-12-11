@@ -1,6 +1,13 @@
 # YouTube Shorts Video Generation Rules (Cross-PC Strategy)
 
-These rules govern every Short generated in this repository (**Full HD `1080×1920` minimum — never ship sub-1080p drafts**, **`60fps` locked**). Follow them strictly on every episode (`src/scenes/<slug>/`).
+These rules govern every Short generated in this repository (**Full HD `1080×1920` minimum — never ship sub-1080p drafts**, **`30fps` locked default** for 24fps AI clips; use `--fps=60` only when explicitly requested). Follow them strictly on every episode (`src/scenes/<slug>/`).
+
+## 0. Cross-PC Fast-Turnaround Workflow (< 20 min Total)
+- **Include `script.txt` with every new drop:** Drop your exact final Hindi Devanagari script (`script.txt`, 1 sentence per scene/beat; optional `[red:word]` / `[gold:word]` tags) alongside `voiceover.mp3` and clips inside `public/<slug>/`. This avoids broken Whisper guesses and aligns captions in seconds.
+- **Reusable JSON Template + Parallel Hardware Scripts (`npm run build:short <slug>`):**
+  - Prefer `src/engine/DarkPsychologyShort.tsx` (`<DarkPsychologyShort timeline={...} />`) driven by `src/data/<slug>_timeline.json` over writing 10+ boilerplate per-scene `.tsx` files unless a beat needs custom one-off graphics.
+  - Pre-process clips cleanly in parallel using `scripts/prepare_clips.py <slug> --fps=30` (auto-detects `h264_nvenc` / `h264_qsv` / `h264_amf` / `h264_videotoolbox` / `libx264` across CPUs) and prep/align voiceover via `scripts/prepare_audio.py <slug> --fps=30`.
+  - Hardware capability check on any PC: `npm run hw` (`scripts/lib/media-tools.js` calibrates concurrency, RAM caches, GPU acceleration, and full system FFmpeg once per machine). Use `--sw` if a headless/VM machine lacks GPU ANGLE support.
 
 ## 1. Visual Minimalism, Mobile Safe Zone & Anti-Clutter (CRITICAL)
 - **ONE focus per beat:** Show **1 clear hero prop, diagram, or video clip** at a time. Never stack 3+ cards, comparison panels, or multi-bullet `PinnedCard` lists simultaneously.
