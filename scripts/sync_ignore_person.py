@@ -267,15 +267,23 @@ def prepare_tight_zero_loop_wav(src_audio: Path, out_wav: Path) -> Path:
         check=True,
     )
 
-    # Re-verify leading/trailing zero-gap after loudnorm (loudnorm has 0 padding delay, trim any micro tail >15ms below -44dB)
+    # Re-verify leading/trailing zero-gap after loudnorm: sharp end right at active final word vowel release (>=0.075 envelope)
     sr2, norm_samples = load_pcm_wav(out_wav)
     norm2 = norm_samples / 32768.0
     env2 = np.convolve(np.abs(norm2), np.ones(win) / win, mode="same")
-    act2 = np.where(env2 > 0.008)[0]
-    if len(act2):
-        s_trim = max(0, int(act2[0]) - int(0.004 * sr2))
-        e_trim = min(len(norm_samples), int(act2[-1]) + int(0.020 * sr2))
-        save_pcm_wav(out_wav, sr2, norm_samples[s_trim:e_trim])
+    act_start = np.where(env2 > 0.008)[0]
+    act_tail = np.where(env2 > 0.075)[0]
+    if len(act_start) and len(act_tail):
+        s_trim = max(0, int(act_start[0]) - int(0.004 * sr2))
+        e_raw = min(len(norm_samples), int(act_tail[-1]) + int(0.015 * sr2))
+        # Align sharp end cleanly to exact 60fps frame boundary so video + audio lock 1:1 with zero silent tail
+        frames_exact = max(1, round(((e_raw - s_trim) / sr2) * FPS))
+        e_trim = min(len(norm_samples), s_trim + int(round((frames_exact / FPS) * sr2)))
+        sliced = norm_samples[s_trim:e_trim].copy()
+        micro_fade = min(int(0.003 * sr2), len(sliced) // 8)
+        if micro_fade > 2:
+            sliced[-micro_fade:] *= np.linspace(1.0, 0.0, micro_fade, dtype=np.float32)
+        save_pcm_wav(out_wav, sr2, sliced)
 
     shutil.rmtree(TMP_DIR, ignore_errors=True)
     return out_wav
@@ -612,6 +620,7 @@ def build_scenes_and_cues(words: list[dict], total_dur: float, total_frames: int
         "scene3Bubble3LocalFrame": max(0, w_msg_safai["startFrame"] - scenes[2]["startFrame"]),
         "scene4PunchGlobalFrame": w_remote["startFrame"],
         "scene4PunchLocalFrame": max(0, w_remote["startFrame"] - scenes[3]["startFrame"]),
+        "scene5BeatShiftGlobalFrame": scenes[4]["startFrame"],
         "scene5BlockSlamGlobalFrame": w_bilkul_nahi_5["startFrame"],
         "scene5BlockSlamLocalFrame": max(0, w_bilkul_nahi_5["startFrame"] - scenes[4]["startFrame"]),
         "scene6BeatShiftGlobalFrame": w_bas_ek_kaam["startFrame"],

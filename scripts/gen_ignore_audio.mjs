@@ -127,17 +127,29 @@ function buildTensionPulse() {
 }
 
 /**
- * 32-second seamless 90-BPM deep, steady dark control beat (loops invisibly).
- * - Deep 45Hz / 90Hz sub-bass kick on beats 1 and 3
- * - Restrained crisp dark metallic rim click on beat 2 and 4
- * - Low brooding minor pad (D1 / A1 / F2) kept clean under -14 LUFS narration
+ * 32-second seamless 90-BPM dark psychological tension beat (loops invisibly).
+ * Designed with full phone/speaker presence (180-1600Hz dark minor plucks + low sub-kick)
+ * so the music switch on "तो करें क्या?" hits unmistakably under -14 LUFS narration.
  */
 function buildDarkControlBeat() {
   const bpm = 90;
-  const beatSec = 60 / bpm; // 0.6667s exact -> 48 beats = 32.0000s exact loop!
-  const dur = beatSec * 48; // 32.0s exact
+  const beatSec = 60 / bpm; // 0.6667s -> 48 beats = 32.0000s exact loop
+  const dur = beatSec * 48;
   let hpRim = 0;
   let prevRim = 0;
+
+  // D minor brooding arpeggio (D3, A3, F3, E3 / Bb3, A3, G3, C#3) cycling cleanly every 16 eighth notes (3 cycles = 32s? Make 4 beats x 4 bars = 16 beats = 10.6667s -> 3 cycles = 32.0000s exact!)
+  const stepDur = beatSec * 0.5; // 0.3333s eighth note (96 steps in 32s; 32 steps per 10.6667s cycle * 3 = 32s exact)
+  const arpNotes = [
+    146.83, 220.0, 174.61, 164.81, // D3, A3, F3, E3
+    146.83, 233.08, 220.0, 174.61, // D3, Bb3, A3, F3
+    130.81, 196.0, 174.61, 155.56, // C3, G3, F3, Eb3/D#3 (dark phrygian pull)
+    138.59, 220.0, 164.81, 146.83, // C#3, A3, E3, D3 (harmonic minor tension!)
+    146.83, 220.0, 174.61, 220.0,
+    146.83, 233.08, 174.61, 155.56,
+    130.81, 196.0, 233.08, 196.0,
+    138.59, 174.61, 164.81, 138.59,
+  ];
 
   return synthSamples(
     dur,
@@ -149,40 +161,48 @@ function buildDarkControlBeat() {
       const barPos = beatIdx % 4;
       const bt = bFrac * beatSec;
 
-      // Deep steady sub-kick on beats 0 and 2 (and subtle pickup on beat 3.5 every 2 bars)
+      // 1. Punchy dark sub-kick on beats 0 & 2 with crisp 110->48Hz sweep + attack click for small speakers
       let kick = 0;
       if (barPos === 0 || barPos === 2) {
-        const kf = 92 * Math.exp(-bt * 19) + 43;
-        kick = Math.sin(2 * Math.PI * kf * bt) * Math.exp(-bt * 7.8) * 0.65;
+        const kf = 115 * Math.exp(-bt * 24) + 46;
+        const click = Math.sin(2 * Math.PI * 620 * bt) * Math.exp(-bt * 55) * 0.22;
+        kick = Math.sin(2 * Math.PI * kf * bt) * Math.exp(-bt * 7.2) * 0.58 + click;
       }
 
-      // Restrained dark muted rim tick on beats 1 and 3 (steady clockwork power)
+      // 2. Dark clockwork rim / snare snap on beats 1 & 3
       let rim = 0;
       if (barPos === 1 || barPos === 3) {
         const n = rng();
-        hpRim = 0.75 * (hpRim + n - prevRim);
+        hpRim = 0.72 * (hpRim + n - prevRim);
         prevRim = n;
         rim =
-          (Math.sin(2 * Math.PI * 520 * bt) * 0.22 + hpRim * 0.25) *
-          Math.exp(-bt * 42);
+          (Math.sin(2 * Math.PI * 560 * bt) * 0.24 +
+            Math.sin(2 * Math.PI * 1120 * bt) * 0.12 +
+            hpRim * 0.34) *
+          Math.exp(-bt * 34);
       }
 
-      // Continuous subtle 8th-note low pulse tick
-      const eighthT = (t % (beatSec * 0.5));
-      const ghostTick =
-        Math.sin(2 * Math.PI * 140 * eighthT) * Math.exp(-eighthT * 36) * 0.1;
+      // 3. Dark minor piano/bell pluck arpeggio in 140-900 Hz band
+      const stepIdx = Math.floor(t / stepDur);
+      const st = t - stepIdx * stepDur;
+      const noteFreq = arpNotes[stepIdx % arpNotes.length];
+      const pluckEnv = Math.min(1, st / 0.005) * Math.exp(-st * 7.5);
+      const pluck =
+        (Math.sin(2 * Math.PI * noteFreq * st) * 0.42 +
+          Math.sin(2 * Math.PI * noteFreq * 2.0 * st) * 0.24 +
+          Math.sin(2 * Math.PI * noteFreq * 3.0 * st) * 0.10) *
+        pluckEnv *
+        0.52;
 
-      // Brooding dark minor drone pad (D1=36.71Hz, A1=55.0Hz, D2=73.42Hz, F2=87.31Hz)
-      // All integer multiples of cycle over 32.0s via smooth harmonic breathing
-      const breath = 0.72 + 0.28 * Math.sin((2 * Math.PI * 4 * t) / d);
+      // 4. Low brooding minor chord pad (D2, A2, F3) breathing over 32s exact integer cycle
+      const breath = 0.78 + 0.22 * Math.sin((2 * Math.PI * 4 * t) / d);
       const pad =
-        (Math.sin(2 * Math.PI * 55.0 * t) * 0.24 +
-          Math.sin(2 * Math.PI * 73.42 * t) * 0.16 +
-          Math.sin(2 * Math.PI * 110.0 * t) * 0.11 +
-          Math.sin(2 * Math.PI * 174.61 * t) * 0.05) *
+        (Math.sin(2 * Math.PI * 73.42 * t) * 0.22 +
+          Math.sin(2 * Math.PI * 110.0 * t) * 0.18 +
+          Math.sin(2 * Math.PI * 174.61 * t) * 0.08) *
         breath;
 
-      return kick + rim + ghostTick + pad;
+      return kick + rim + pluck + pad;
     },
     { loopSafe: true }
   );
@@ -194,10 +214,10 @@ writeWav(path.join(SFX_DIR, "tension_pulse.wav"), buildTensionPulse(), 0.85);
 
 const beatWav = path.join(ROOT, ".remotion-tmp", "dark-control-beat.wav");
 const beatMp3 = path.join(BGM_DIR, "dark-control-beat.mp3");
-writeWav(beatWav, buildDarkControlBeat(), 0.72);
+writeWav(beatWav, buildDarkControlBeat(), 0.78);
 execFileSync(
   FFMPEG,
-  ["-y", "-loglevel", "error", "-i", beatWav, "-af", "loudnorm=I=-16:TP=-1.5:LRA=7", "-codec:a", "libmp3lame", "-b:a", "192k", beatMp3],
+  ["-y", "-loglevel", "error", "-i", beatWav, "-af", "loudnorm=I=-14.5:TP=-1.5:LRA=7", "-codec:a", "libmp3lame", "-b:a", "192k", beatMp3],
   { stdio: "pipe" }
 );
 fs.rmSync(beatWav, { force: true });

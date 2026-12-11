@@ -224,6 +224,9 @@ function readVideoFilteredHelper(filePath) {
   if (/Short\.tsx$/i.test(path.basename(filePath))) {
     content = content
       .replace(/<AudioEngine\b[\s\S]*?\/>/g, "/* AUDIO_ENGINE_IGNORED_FOR_VIDEO */")
+      .replace(/<IgnoreAudioTrack\b[\s\S]*?\/>/g, "/* AUDIO_TRACK_IGNORED_FOR_VIDEO */")
+      .replace(/import\s*\{[^}]*\}\s*from\s*["']\.\/audio[^"']*["'];?/g, "/* AUDIO_IMPORT_IGNORED */")
+      .replace(/<Sequence[^>]*layout=["']none["'][^>]*>[\s\S]*?<\/Sequence>/g, "/* AUDIO_SEQ_IGNORED */")
       .replace(/<Audio\b[^>\n]*?\/>/g, "/* AUDIO_IGNORED_FOR_VIDEO */");
   }
   return content;
@@ -1090,6 +1093,11 @@ async function runChunkedRender({ root, epConfig, isDraft: forcedDraft = false, 
     .join("\n");
   fs.writeFileSync(concatTxtPath, concatBody + "\n");
 
+  const exactDurSec = (
+    (epConfig.totalFrames || parts[parts.length - 1].end + 1) /
+    fps
+  ).toFixed(6);
+
   const needFinalMux =
     dirtyParts.length > 0 || needAudio || !fs.existsSync(finalOutPath);
   if (needFinalMux) {
@@ -1114,6 +1122,9 @@ async function runChunkedRender({ root, epConfig, isDraft: forcedDraft = false, 
         "copy",
         "-c:a",
         "copy",
+        "-t",
+        exactDurSec,
+        "-shortest",
         "-movflags",
         "+faststart",
         finalOutPath,

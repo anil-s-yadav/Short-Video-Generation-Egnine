@@ -1,6 +1,6 @@
 import React from "react";
-import { Audio, Sequence, staticFile } from "remotion";
-import { getBgmSrc } from "../../engine";
+import { Sequence } from "remotion";
+import { IgnoreAudioTrack } from "./audioTrack";
 import { IgnoreCaptions } from "./IgnoreCaptions";
 import { Scene01_HookIgnoreTest } from "./Scene01_HookIgnoreTest";
 import { Scene02_CorridorPressure } from "./Scene02_CorridorPressure";
@@ -12,11 +12,8 @@ import { Scene07_WalkingAwayCalm } from "./Scene07_WalkingAwayCalm";
 import { Scene08_RoleReversal } from "./Scene08_RoleReversal";
 import { Scene09_ChessGameFlip } from "./Scene09_ChessGameFlip";
 import {
-  IGNORE_PERSON_AUDIO_SRC,
   IGNORE_PERSON_CAPTIONS,
-  IGNORE_PERSON_CUES,
   IGNORE_PERSON_SCENES,
-  IGNORE_PERSON_TOTAL_FRAMES,
 } from "./timeline";
 
 const SCENE_COMPONENTS: React.FC[] = [
@@ -31,11 +28,9 @@ const SCENE_COMPONENTS: React.FC[] = [
   Scene09_ChessGameFlip,
 ];
 
-const BEAT_SHIFT_FRAME = IGNORE_PERSON_CUES.scene6BeatShiftGlobalFrame;
-
 /**
  * IgnorePersonShort — 9:16 1080x1920 @ 60fps
- * High-retention dark-psychology Short with hard cuts, 0ms loop lock, BGM shift at Clip 06,
+ * High-retention dark-psychology Short with hard cuts, 0ms loop lock, BGM shift at "तो करें क्या?",
  * 24% full-timeline dark vignette, 2.5s instant 110% punch-ins, 3 2D overlays, & kinetic Devanagari captions.
  */
 export const IgnorePersonShort: React.FC = () => {
@@ -49,22 +44,8 @@ export const IgnorePersonShort: React.FC = () => {
         overflow: "hidden",
       }}
     >
-      {/* Hero Voiceover normalized to -14 LUFS, 0ms lead/tail */}
-      <Audio src={staticFile(IGNORE_PERSON_AUDIO_SRC)} volume={1.0} />
-
-      {/* Phase 1 Dark Suspense BGM (Scenes 01-05), ducked softly beneath narration */}
-      <Sequence from={0} durationInFrames={BEAT_SHIFT_FRAME} layout="none">
-        <Audio src={getBgmSrc("suspenseMystery")} loop volume={0.10} />
-      </Sequence>
-
-      {/* Phase 2 Deeper Steady Beat Drop right on "बस एक काम करो" (Scene 06 -> End, zero fade-out for crisp loop) */}
-      <Sequence
-        from={BEAT_SHIFT_FRAME}
-        durationInFrames={IGNORE_PERSON_TOTAL_FRAMES - BEAT_SHIFT_FRAME}
-        layout="none"
-      >
-        <Audio src={getBgmSrc("darkControlBeat")} loop volume={0.125} />
-      </Sequence>
+      {/* Isolated Audio Track (VO + BGM switch at "तो करें क्या?") */}
+      <IgnoreAudioTrack />
 
       {/* 9 Hard-Cut Scenes with premountFor={12} for 60fps readiness */}
       {IGNORE_PERSON_SCENES.map((scene, idx) => {

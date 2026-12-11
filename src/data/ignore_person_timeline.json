@@ -1,8 +1,8 @@
 {
   "fps": 60,
   "audioFile": "ignore-person-video/vo_master.wav",
-  "totalDurationSec": 47.0691,
-  "totalFrames": 2824,
+  "totalDurationSec": 46.9833,
+  "totalFrames": 2819,
   "cues": {
     "scene1PunchGlobalFrame": 288,
     "scene1PunchLocalFrame": 288,
@@ -11,6 +11,7 @@
     "scene3Bubble3LocalFrame": 117,
     "scene4PunchGlobalFrame": 1193,
     "scene4PunchLocalFrame": 205,
+    "scene5BeatShiftGlobalFrame": 1315,
     "scene5BlockSlamGlobalFrame": 1451,
     "scene5BlockSlamLocalFrame": 136,
     "scene6BeatShiftGlobalFrame": 1632,
@@ -21,8 +22,8 @@
     "scene8PunchGlobalFrame": 2537,
     "scene8PunchLocalFrame": 290,
     "scene8TensionWordFrame": 123,
-    "totalDurationSec": 47.0691,
-    "totalFrames": 2824
+    "totalDurationSec": 46.9833,
+    "totalFrames": 2819
   },
   "scenes": [
     {
@@ -110,10 +111,10 @@
       "name": "Scene09_ChessGameFlip",
       "clip": "ignore-person-video/clips/09_chess_game_flip.mp4",
       "startFrame": 2596,
-      "endFrame": 2823,
-      "durationFrames": 228,
+      "endFrame": 2818,
+      "durationFrames": 223,
       "startSec": 43.2667,
-      "endSec": 47.0667
+      "endSec": 46.9833
     }
   ],
   "words": [
@@ -1696,9 +1697,9 @@
       "sentenceIndex": 8,
       "breakAfter": false,
       "startSec": 46.56,
-      "endSec": 47.0691,
+      "endSec": 46.9833,
       "startFrame": 2794,
-      "endFrame": 2824,
+      "endFrame": 2819,
       "highlightColor": null
     }
   ],
@@ -3419,9 +3420,9 @@
       "sceneId": 9,
       "text": "मत भूलना कि",
       "startSec": 45.9667,
-      "endSec": 47.05,
+      "endSec": 46.9667,
       "startFrame": 2758,
-      "endFrame": 2823,
+      "endFrame": 2818,
       "words": [
         {
           "word": "मत",
@@ -3445,9 +3446,9 @@
           "word": "कि",
           "cleanWord": "कि",
           "startSec": 46.56,
-          "endSec": 47.0691,
+          "endSec": 46.9833,
           "startFrame": 2794,
-          "endFrame": 2824,
+          "endFrame": 2819,
           "highlightColor": null
         }
       ]

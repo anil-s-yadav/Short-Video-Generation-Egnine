@@ -61,6 +61,7 @@ export const Scene05_AngerBlockTrap: React.FC = () => {
       transitionOut={{ type: "none" }}
     >
       <IgnoreSfx file="whoosh.wav" from={0} durationInFrames={14} volume={0.16} />
+      <IgnoreSfx file="tension_pulse.wav" from={0} durationInFrames={28} volume={0.22} />
       <IgnoreSfx file="pop.mp3" from={BLOCK_CARD_IN} durationInFrames={16} volume={0.20} />
       <IgnoreSfx file="door-slam.mp3" from={SLAM_FRAME} durationInFrames={36} volume={0.26} />
 

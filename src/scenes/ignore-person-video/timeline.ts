@@ -40,6 +40,7 @@ export interface IgnoreCues {
   scene3Bubble3LocalFrame: number;
   scene4PunchGlobalFrame: number;
   scene4PunchLocalFrame: number;
+  scene5BeatShiftGlobalFrame: number;
   scene5BlockSlamGlobalFrame: number;
   scene5BlockSlamLocalFrame: number;
   scene6BeatShiftGlobalFrame: number;
