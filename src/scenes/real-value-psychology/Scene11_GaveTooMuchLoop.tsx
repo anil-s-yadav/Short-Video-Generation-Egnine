@@ -15,9 +15,10 @@ const LOOP_FRAME = RV_CUES.scene11LoopHookLocalFrame; // right on "मत भू
 export const Scene11_GaveTooMuchLoop: React.FC = () => {
   const frame = useCurrentFrame();
   const isLoopHook = frame >= LOOP_FRAME;
-  const videoScale = isLoopHook ? 1.08 : 1.0;
+  // Tight punch on glowing open hands pouring golden dust onto wet asphalt (eliminates belly mini-person artifact cleanly)
+  const videoScale = isLoopHook ? 2.24 : 2.14;
 
-  // Bounded strictly within scene remaining frames so zero SFX tail leaks past frame 3198
+  // Bounded strictly within scene remaining frames so zero SFX tail leaks past EOF
   const remaining = Math.max(1, SCENE.durationFrames - LOOP_FRAME);
 
   return (
@@ -25,11 +26,11 @@ export const Scene11_GaveTooMuchLoop: React.FC = () => {
       <RvSfx file="whoosh.wav" from={0} durationInFrames={16} volume={0.14} />
       <RvSfx file="sub_boom.wav" from={LOOP_FRAME} durationInFrames={remaining} volume={0.22} />
 
-      <AbsoluteFill style={{ transform: `scale(${videoScale})`, transformOrigin: "center 4%" }}>
+      <AbsoluteFill style={{ transform: `scale(${videoScale})`, transformOrigin: "center 99.5%" }}>
         <OffthreadVideo
           src={staticFile(SCENE.clip)}
           muted
-          style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center top" }}
+          style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center bottom" }}
         />
       </AbsoluteFill>
     </SceneStage>

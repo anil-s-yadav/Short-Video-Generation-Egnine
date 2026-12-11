@@ -18,7 +18,8 @@ export const Scene09_BigFavorFailTrap: React.FC = () => {
   const { fps } = useVideoConfig();
 
   const isFailed = frame >= FAIL_FRAME;
-  const videoScale = isFailed ? 1.10 : 1.0;
+  // Tight upper-body crop (1.68 -> 1.76 at transformOrigin y=1%) hides lower-body stance jump & pelvic rings completely
+  const videoScale = isFailed ? 1.76 : 1.68;
 
   // Crisp deterministic 3-frame camera shake (±12px) on "फेल हो जाएगी"
   const shakeRel = frame - FAIL_FRAME;
@@ -49,7 +50,7 @@ export const Scene09_BigFavorFailTrap: React.FC = () => {
       <AbsoluteFill
         style={{
           transform: `translate(${shakeX}px, ${shakeY}px) scale(${videoScale})`,
-          transformOrigin: "center 36%",
+          transformOrigin: "center 1%",
         }}
       >
         <OffthreadVideo

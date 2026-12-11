@@ -1,8 +1,8 @@
 {
   "fps": 60,
   "audioFile": "real-value-psychology/vo_master.wav",
-  "totalDurationSec": 53.3167,
-  "totalFrames": 3199,
+  "totalDurationSec": 53.13,
+  "totalFrames": 3188,
   "cues": {
     "scene1PunchLocalFrame": 327,
     "scene2PunchLocalFrame": 173,
@@ -20,8 +20,8 @@
     "scene9FailGlobalFrame": 2607,
     "scene10PunchLocalFrame": 125,
     "scene11LoopHookLocalFrame": 159,
-    "totalDurationSec": 53.3167,
-    "totalFrames": 3199
+    "totalDurationSec": 53.13,
+    "totalFrames": 3188
   },
   "scenes": [
     {
@@ -129,10 +129,10 @@
       "name": "Scene11_GaveTooMuchLoop",
       "clip": "real-value-psychology/clips/11_gave_too_much_loop.mp4",
       "startFrame": 2979,
-      "endFrame": 3198,
-      "durationFrames": 220,
+      "endFrame": 3187,
+      "durationFrames": 209,
       "startSec": 49.65,
-      "endSec": 53.3167
+      "endSec": 53.13
     }
   ],
   "words": [
@@ -3668,10 +3668,10 @@
         {
           "word": "कि",
           "cleanWord": "कि",
-          "startSec": 34.5362,
-          "endSec": 34.7762,
-          "startFrame": 2072,
-          "endFrame": 2087,
+          "startSec": 52.94,
+          "endSec": 53.13,
+          "startFrame": 3176,
+          "endFrame": 3188,
           "highlightColor": null
         },
         {
@@ -4474,9 +4474,9 @@
       "sceneId": 11,
       "text": "भूलना कि",
       "startSec": 52.5,
-      "endSec": 53.3,
+      "endSec": 53.13,
       "startFrame": 3150,
-      "endFrame": 3198,
+      "endFrame": 3187,
       "words": [
         {
           "word": "भूलना",
@@ -4490,10 +4490,10 @@
         {
           "word": "कि",
           "cleanWord": "कि",
-          "startSec": 52.997,
-          "endSec": 53.3167,
-          "startFrame": 3180,
-          "endFrame": 3199,
+          "startSec": 52.94,
+          "endSec": 53.13,
+          "startFrame": 3176,
+          "endFrame": 3188,
           "highlightColor": null
         }
       ]

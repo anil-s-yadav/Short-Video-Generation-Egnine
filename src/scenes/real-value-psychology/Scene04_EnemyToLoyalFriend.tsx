@@ -6,19 +6,22 @@ import { HUD_UI_FONT } from "./fonts";
 import { RV_CUES, RV_SCENES } from "./timeline";
 
 const SCENE = RV_SCENES[3];
+const LOYAL_PUNCH_FRAME = 94; // right on "सबसे वफ़ादार दोस्त" (~16.4s)
 const BADGE_FRAME = RV_CUES.scene4BadgeLocalFrame; // right on "'बेंजामिन फ्रैंकलिन इफ़ेक्ट'"
 
 /**
  * Scene 04 — Enemy Turns Loyal Friend (04_enemy_to_loyal_friend.mp4, 1.10x)
+ * - 108% mid-scene punch-in on "सबसे वफ़ादार दोस्त" to keep the 6s handshake dynamic
  * - 2D Overlay #1: Pop clean white/gold title badge at top-center (`BENJAMIN FRANKLIN EFFECT`)
- *   with crisp typewriter + sub-bass SFX (`typewriter_sub.wav`) + instant 110% punch-in cut
+ *   with crisp typewriter + sub-bass SFX (`typewriter_sub.wav`) + final push to 115%
  */
 export const Scene04_EnemyToLoyalFriend: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
+  const isLoyalPunch = frame >= LOYAL_PUNCH_FRAME;
   const showBadge = frame >= BADGE_FRAME;
-  const videoScale = showBadge ? 1.10 : 1.0;
+  const videoScale = showBadge ? 1.15 : isLoyalPunch ? 1.08 : 1.0;
 
   const rel = Math.max(0, frame - BADGE_FRAME);
   const pop = showBadge ? spring({ frame: rel, fps, config: { damping: 12, stiffness: 320, mass: 0.55 } }) : 0;
@@ -28,6 +31,7 @@ export const Scene04_EnemyToLoyalFriend: React.FC = () => {
   return (
     <SceneStage mode="room" driftMode="push-in" driftScaleEnd={1.0} transitionIn={{ type: "none" }} transitionOut={{ type: "none" }}>
       <RvSfx file="whoosh.wav" from={0} durationInFrames={16} volume={0.16} />
+      <RvSfx file="soft-whoosh.mp3" from={LOYAL_PUNCH_FRAME} durationInFrames={16} volume={0.14} />
       <RvSfx file="typewriter_sub.wav" from={BADGE_FRAME} durationInFrames={36} volume={0.26} />
 
       <AbsoluteFill style={{ transform: `scale(${videoScale})`, transformOrigin: "center 38%" }}>

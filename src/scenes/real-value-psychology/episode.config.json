@@ -5,16 +5,72 @@
   "thumbId": "RealValuePsychologyThumb",
   "outFile": "real_value_psychology_short.mp4",
   "scenes": [
-    { "id": 1, "name": "Scene01_HookReversePull", "start": 0, "end": 371 },
-    { "id": 2, "name": "Scene02_FranklinRivalHate", "start": 372, "end": 606 },
-    { "id": 3, "name": "Scene03_FranklinRareBook", "start": 607, "end": 890 },
-    { "id": 4, "name": "Scene04_EnemyToLoyalFriend", "start": 891, "end": 1277 },
-    { "id": 5, "name": "Scene05_CognitiveDissonanceClash", "start": 1278, "end": 1639 },
-    { "id": 6, "name": "Scene06_MindAskingWhy", "start": 1640, "end": 1927 },
-    { "id": 7, "name": "Scene07_BrainRewiresSpecial", "start": 1928, "end": 2213 },
-    { "id": 8, "name": "Scene08_IgnoredHelperFriend", "start": 2214, "end": 2550 },
-    { "id": 9, "name": "Scene09_BigFavorFailTrap", "start": 2551, "end": 2769 },
-    { "id": 10, "name": "Scene10_SmallAdviceKey", "start": 2770, "end": 2978 },
-    { "id": 11, "name": "Scene11_GaveTooMuchLoop", "start": 2979, "end": 3198 }
-  ]
+    {
+      "id": 1,
+      "name": "Scene01_HookReversePull",
+      "start": 0,
+      "end": 371
+    },
+    {
+      "id": 2,
+      "name": "Scene02_FranklinRivalHate",
+      "start": 372,
+      "end": 606
+    },
+    {
+      "id": 3,
+      "name": "Scene03_FranklinRareBook",
+      "start": 607,
+      "end": 890
+    },
+    {
+      "id": 4,
+      "name": "Scene04_EnemyToLoyalFriend",
+      "start": 891,
+      "end": 1277
+    },
+    {
+      "id": 5,
+      "name": "Scene05_CognitiveDissonanceClash",
+      "start": 1278,
+      "end": 1639
+    },
+    {
+      "id": 6,
+      "name": "Scene06_MindAskingWhy",
+      "start": 1640,
+      "end": 1927
+    },
+    {
+      "id": 7,
+      "name": "Scene07_BrainRewiresSpecial",
+      "start": 1928,
+      "end": 2213
+    },
+    {
+      "id": 8,
+      "name": "Scene08_IgnoredHelperFriend",
+      "start": 2214,
+      "end": 2550
+    },
+    {
+      "id": 9,
+      "name": "Scene09_BigFavorFailTrap",
+      "start": 2551,
+      "end": 2769
+    },
+    {
+      "id": 10,
+      "name": "Scene10_SmallAdviceKey",
+      "start": 2770,
+      "end": 2978
+    },
+    {
+      "id": 11,
+      "name": "Scene11_GaveTooMuchLoop",
+      "start": 2979,
+      "end": 3187
+    }
+  ],
+  "totalFrames": 3188
 }
