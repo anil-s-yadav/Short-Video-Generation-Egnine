@@ -60,6 +60,12 @@ import {
   IGNORE_PERSON_FPS,
   IGNORE_PERSON_TOTAL_FRAMES,
 } from "./scenes/ignore-person-video/timeline";
+import { RealValuePsychologyShort } from "./scenes/real-value-psychology/RealValuePsychologyShort";
+import { RealValuePsychologyThumb } from "./scenes/real-value-psychology/RealValuePsychologyThumb";
+import {
+  RV_FPS,
+  RV_TOTAL_FRAMES,
+} from "./scenes/real-value-psychology/timeline";
 // __AUTO_EPISODE_IMPORTS__
 
 export const RemotionRoot: React.FC = () => {
@@ -72,6 +78,21 @@ export const RemotionRoot: React.FC = () => {
   return (
     <>
       {/* __AUTO_EPISODES__ */}
+      {/* --- Dark Psychology: Real Value / Benjamin Franklin Effect Short (1080x1920, 60fps) --- */}
+      <Composition
+        id="RealValuePsychologyShort"
+        component={RealValuePsychologyShort}
+        durationInFrames={RV_TOTAL_FRAMES}
+        fps={RV_FPS}
+        width={1080}
+        height={1920}
+      />
+      <Still
+        id="RealValuePsychologyThumb"
+        component={RealValuePsychologyThumb}
+        width={1080}
+        height={1920}
+      />
       {/* --- Dark Psychology: Ignore Trap Short (1080x1920, 60fps) --- */}
       <Composition
         id="IgnorePersonShort"
