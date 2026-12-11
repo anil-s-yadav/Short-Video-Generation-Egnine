@@ -8,6 +8,10 @@ These rules govern every Short generated in this repository (**Full HD `1080×19
   - Prefer `src/engine/DarkPsychologyShort.tsx` (`<DarkPsychologyShort timeline={...} />`) driven by `src/data/<slug>_timeline.json` over writing 10+ boilerplate per-scene `.tsx` files unless a beat needs custom one-off graphics.
   - Pre-process clips cleanly in parallel using `scripts/prepare_clips.py <slug> --fps=30` (auto-detects `h264_nvenc` / `h264_qsv` / `h264_amf` / `h264_videotoolbox` / `libx264` across CPUs) and prep/align voiceover via `scripts/prepare_audio.py <slug> --fps=30`.
   - Hardware capability check on any PC: `npm run hw` (`scripts/lib/media-tools.js` calibrates concurrency, RAM caches, GPU acceleration, and full system FFmpeg once per machine). Use `--sw` if a headless/VM machine lacks GPU ANGLE support.
+- **Locked Dark-Psychology Retention Template (`RealValuePsychologyShort` Standard):**
+  - **0:00–0:14 Hook Rhythm:** Open immediately on visual metaphor (light/contrast pulling figures) + fast `<=3s` scene cuts. Auto-apply 2-step `punchSteps` (`1.08 → 1.15`) on any long hold (`>=4.2s`) so pacing never drags.
+  - **2D Contrast Overlays:** Use `split-labels` (`❌` red vs `✅` gold) over visual brain/choice moments, top-center white/gold `pill` badges for effect names, rotated `stamp` (`FAIL ❌`) + 3f camera shake, and place `share-arrow` at **`right: 195px`, `top: 58%`** aiming rightward cleanly clear of YouTube's action rail.
+  - **Safe-Zone Kinetic Captions & Audio:** Place bold white Devanagari captions (`Y = 66%`, `left/right = 140px`, `#FF2A2A` / `#FFD700` impact words), switch BGM around the narrative pivot (`suspenseMystery → darkControlBeat`), and hard-cut cleanly on the final word (`0ms` gap).
 
 ## 1. Visual Minimalism, Mobile Safe Zone & Anti-Clutter (CRITICAL)
 - **ONE focus per beat:** Show **1 clear hero prop, diagram, or video clip** at a time. Never stack 3+ cards, comparison panels, or multi-bullet `PinnedCard` lists simultaneously.

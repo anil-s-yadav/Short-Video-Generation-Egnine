@@ -117,8 +117,12 @@ export interface DarkSceneSpec {
   startFrame: number;
   endFrame: number;
   durationFrames: number;
+  baseScale?: number;
+  originX?: string;
+  originY?: string;
   sfx?: DarkSfxCue[];
   punchCut?: DarkPunchCutSpec;
+  punchSteps?: DarkPunchCutSpec[];
   glitchAtFrames?: number[];
   overlays?: DarkOverlayItem[];
 }
@@ -338,46 +342,56 @@ const OverlayLayer: React.FC<{ overlays?: DarkOverlayItem[] }> = ({ overlays }) 
               key={idx}
               style={{
                 position: "absolute",
-                right: 44,
-                top: "52%",
+                right: 195,
+                top: "58%",
                 transform: `translate(${nudge.toFixed(2)}px, -50%) scale(${(pop * pulse).toFixed(4)})`,
                 opacity: pop,
                 display: "flex",
-                flexDirection: "column",
                 alignItems: "center",
-                gap: 8,
+                gap: 12,
                 pointerEvents: "none",
                 zIndex: 72,
               }}
             >
-              <div
-                style={{
-                  width: 90,
-                  height: 90,
-                  borderRadius: 999,
-                  backgroundColor: "rgba(10, 12, 18, 0.84)",
-                  border: "2.5px solid rgba(255, 255, 255, 0.92)",
-                  boxShadow: "0 10px 26px rgba(0, 0, 0, 0.85), 0 0 22px rgba(255, 255, 255, 0.30)",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                }}
-              >
-                <svg width="48" height="48" viewBox="0 0 24 24" fill="none">
-                  <path
-                    d="M15 5L21 11L15 17V13C9.5 13 5.5 14.8 3 19C4.1 13.4 7.7 9 15 9V5Z"
-                    fill="#FFFFFF"
-                    stroke="#FFFFFF"
-                    strokeWidth="1.2"
-                    strokeLinejoin="round"
-                  />
-                </svg>
+              <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 8 }}>
+                <div
+                  style={{
+                    width: 90,
+                    height: 90,
+                    borderRadius: 999,
+                    backgroundColor: "rgba(10, 12, 18, 0.86)",
+                    border: "2.5px solid rgba(255, 255, 255, 0.94)",
+                    boxShadow: "0 10px 26px rgba(0, 0, 0, 0.85), 0 0 24px rgba(255, 255, 255, 0.32)",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                  }}
+                >
+                  <svg width="48" height="48" viewBox="0 0 24 24" fill="none">
+                    <path
+                      d="M15 5L21 11L15 17V13C9.5 13 5.5 14.8 3 19C4.1 13.4 7.7 9 15 9V5Z"
+                      fill="#FFFFFF"
+                      stroke="#FFFFFF"
+                      strokeWidth="1.2"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </div>
+                <div style={{ padding: "4px 12px", borderRadius: 999, backgroundColor: "rgba(10,12,18,0.90)", border: "1.5px solid rgba(255,255,255,0.65)" }}>
+                  <span style={{ fontFamily: PSYCH_UI_FONT, fontWeight: 900, fontSize: 20, letterSpacing: "0.08em", color: "#FFFFFF" }}>
+                    {ov.label ?? "SHARE"}
+                  </span>
+                </div>
               </div>
-              <div style={{ padding: "4px 12px", borderRadius: 999, backgroundColor: "rgba(10,12,18,0.88)", border: "1.5px solid rgba(255,255,255,0.6)" }}>
-                <span style={{ fontFamily: PSYCH_UI_FONT, fontWeight: 900, fontSize: 20, letterSpacing: "0.08em", color: "#FFFFFF" }}>
-                  {ov.label ?? "SHARE"}
-                </span>
-              </div>
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" style={{ filter: "drop-shadow(0 4px 10px rgba(0,0,0,0.9))" }}>
+                <path
+                  d="M5 12H19M13 6L19 12L13 18"
+                  stroke="#FFFFFF"
+                  strokeWidth="2.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
             </div>
           );
         }
@@ -479,15 +493,23 @@ export const DarkPsychologyScene: React.FC<{ scene: DarkSceneSpec; overlayOnly?:
   overlayOnly = false,
 }) => {
   const frame = useCurrentFrame();
-  const punch = scene.punchCut;
-  const punchActive = punch ? frame >= punch.atFrame : false;
-  const videoScale = punchActive ? punch?.scale ?? 1.10 : 1.0;
+  const steps: DarkPunchCutSpec[] =
+    scene.punchSteps && scene.punchSteps.length > 0
+      ? scene.punchSteps
+      : scene.punchCut
+      ? [scene.punchCut]
+      : [];
+  const activeStep = [...steps].reverse().find((s) => frame >= s.atFrame) ?? null;
+  const videoScale = activeStep ? activeStep.scale ?? 1.10 : scene.baseScale ?? 1.0;
 
   let shakeX = 0;
   let shakeY = 0;
-  if (punch?.shakeFrames && punch.shakeFrames > 0 && frame >= punch.atFrame && frame < punch.atFrame + punch.shakeFrames) {
-    const px = punch.shakePx ?? 10;
-    const step = frame - punch.atFrame;
+  const shakeSource = [...steps].find(
+    (s) => s.shakeFrames && s.shakeFrames > 0 && frame >= s.atFrame && frame < s.atFrame + s.shakeFrames
+  );
+  if (shakeSource) {
+    const px = shakeSource.shakePx ?? 10;
+    const step = frame - shakeSource.atFrame;
     const seq = [
       [px, -Math.round(px * 0.75)],
       [-px, px],
@@ -502,7 +524,7 @@ export const DarkPsychologyScene: React.FC<{ scene: DarkSceneSpec; overlayOnly?:
     <AbsoluteFill
       style={{
         transform: `translate(${shakeX}px, ${shakeY}px) scale(${videoScale})`,
-        transformOrigin: `${punch?.originX ?? "center"} ${punch?.originY ?? "38%"}`,
+        transformOrigin: `${activeStep?.originX ?? scene.originX ?? "center"} ${activeStep?.originY ?? scene.originY ?? "38%"}`,
       }}
     >
       <OffthreadVideo
@@ -527,9 +549,11 @@ export const DarkPsychologyScene: React.FC<{ scene: DarkSceneSpec; overlayOnly?:
     <SceneStage mode="room" driftMode="push-in" driftScaleEnd={1.0} transitionIn={{ type: "none" }} transitionOut={{ type: "none" }}>
       {!overlayOnly && <SceneAudioCues sfx={scene.sfx} sceneDuration={scene.durationFrames} />}
       {videoEl}
-      {punch?.flashColor && (
-        <ImpactFlash atFrame={punch.atFrame} durationFrames={2} color={punch.flashColor} peakOpacity={0.22} />
-      )}
+      {steps
+        .filter((s) => Boolean(s.flashColor))
+        .map((s, fi) => (
+          <ImpactFlash key={fi} atFrame={s.atFrame} durationFrames={2} color={s.flashColor!} peakOpacity={0.22} />
+        ))}
       <OverlayLayer overlays={scene.overlays} />
     </SceneStage>
   );

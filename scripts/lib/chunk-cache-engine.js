@@ -373,6 +373,7 @@ function computeDataSliceSignature(jsonFiles, part, epConfig) {
     if (parsed.cues && typeof parsed.cues === "object") {
       const targetPrefix = `scene${part.sceneId}`;
       for (const [k, v] of Object.entries(parsed.cues)) {
+        if (k === "totalFrames" || k === "totalDurationSec") continue;
         const sceneMatch = /^scene(\d+)/i.exec(k);
         if (!sceneMatch || k.toLowerCase().startsWith(targetPrefix)) {
           filteredCues[k] = v;
@@ -706,7 +707,8 @@ async function runChunkedRender({ root, epConfig, isDraft: forcedDraft = false, 
     customGl: flags.customGl,
     swRender: flags.swRender,
   });
-  const crf = isDraft ? 24 : 19;
+  const crf = profile.hardwareAcceleration === "disable" ? (isDraft ? 24 : 19) : undefined;
+  const videoBitrate = profile.hardwareAcceleration === "disable" ? undefined : isDraft ? "4M" : "12M";
   const jpegQuality = isDraft ? 78 : 90;
   const x264Preset = flags.preset || (isDraft ? profile.x264PresetDraft : profile.x264PresetFinal);
 
@@ -794,6 +796,7 @@ async function runChunkedRender({ root, epConfig, isDraft: forcedDraft = false, 
         fps,
         isDraft,
         crf,
+        videoBitrate,
         jpegQuality,
         x264Preset,
         hardwareAcceleration: profile.hardwareAcceleration,
@@ -955,8 +958,8 @@ async function runChunkedRender({ root, epConfig, isDraft: forcedDraft = false, 
         imageFormat: "jpeg",
         jpegQuality,
         pixelFormat: "yuv420p",
-        x264Preset,
-        crf,
+        ...(crf !== undefined ? { crf } : { videoBitrate }),
+        ...(profile.hardwareAcceleration === "disable" ? { x264Preset } : {}),
         scale: isDraft ? 0.5 : 1,
         concurrency: profile.concurrency,
         chromiumOptions: profile.chromiumOptions,

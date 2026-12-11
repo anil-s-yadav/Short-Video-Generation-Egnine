@@ -506,7 +506,7 @@ def main() -> None:
 
         clip_name = f"{slug}/clips/{raw_clips[idx].name}" if idx < len(raw_clips) else ""
         dur_f = max(1, end_f - cur_start + 1)
-        punch_f = max(15, int(round(dur_f * 0.58))) if dur_f / fps > 2.5 else None
+        scene_dur_sec = dur_f / fps
 
         scene_obj: dict[str, Any] = {
             "id": sid,
@@ -520,8 +520,16 @@ def main() -> None:
             "sfx": [{"file": "whoosh.wav", "from": 0, "durationInFrames": 10, "volume": 0.15}] if sid > 1 else [],
             "overlays": [],
         }
-        if punch_f is not None:
-            scene_obj["punchCut"] = {"atFrame": punch_f, "scale": 1.10}
+        if scene_dur_sec >= 4.2:
+            step1 = max(12, int(round(dur_f * 0.32)))
+            step2 = max(step1 + 15, int(round(dur_f * 0.68)))
+            scene_obj["punchSteps"] = [
+                {"atFrame": step1, "scale": 1.08},
+                {"atFrame": step2, "scale": 1.15},
+            ]
+        elif scene_dur_sec > 2.5:
+            punch_f = max(15, int(round(dur_f * 0.56)))
+            scene_obj["punchSteps"] = [{"atFrame": punch_f, "scale": 1.10}]
         scenes.append(scene_obj)
         cur_start = end_f + 1
 
