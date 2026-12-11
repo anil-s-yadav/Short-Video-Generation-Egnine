@@ -54,6 +54,12 @@ import {
   FRAUD_CALL_FPS,
   FRAUD_CALL_TOTAL_FRAMES,
 } from "./scenes/fraud-call/timeline";
+import { IgnorePersonShort } from "./scenes/ignore-person-video/IgnorePersonShort";
+import { IgnorePersonThumb } from "./scenes/ignore-person-video/IgnorePersonThumb";
+import {
+  IGNORE_PERSON_FPS,
+  IGNORE_PERSON_TOTAL_FRAMES,
+} from "./scenes/ignore-person-video/timeline";
 // __AUTO_EPISODE_IMPORTS__
 
 export const RemotionRoot: React.FC = () => {
@@ -66,6 +72,21 @@ export const RemotionRoot: React.FC = () => {
   return (
     <>
       {/* __AUTO_EPISODES__ */}
+      {/* --- Dark Psychology: Ignore Trap Short (1080x1920, 60fps) --- */}
+      <Composition
+        id="IgnorePersonShort"
+        component={IgnorePersonShort}
+        durationInFrames={IGNORE_PERSON_TOTAL_FRAMES}
+        fps={IGNORE_PERSON_FPS}
+        width={1080}
+        height={1920}
+      />
+      <Still
+        id="IgnorePersonThumb"
+        component={IgnorePersonThumb}
+        width={1080}
+        height={1920}
+      />
       {/* --- Fraud Call Silent Bot Trap Short (1080x1920, 30fps) --- */}
       <Composition
         id="FraudCallShort"

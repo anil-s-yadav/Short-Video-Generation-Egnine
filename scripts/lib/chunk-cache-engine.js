@@ -286,10 +286,10 @@ function extractPublicAssetRefs(sourceFiles, rootDir, extraPaths = []) {
     if (!file || !fs.existsSync(file)) continue;
     const content = fs.readFileSync(file, "utf8");
 
-    if (/(FraudSfx|WidgetSfx|sfx\/|sfxMap)/.test(content)) usesSfxDir = true;
-    if (/(bgmKey|bgm\/|AudioEngine)/.test(content)) usesBgmDir = true;
+    if (/(Sfx\b|WidgetSfx|sfx\/|sfxMap)/.test(content)) usesSfxDir = true;
+    if (/(bgmKey|getBgmSrc|bgm\/|AudioEngine)/.test(content)) usesBgmDir = true;
 
-    for (const m of content.matchAll(/bgmKey\s*=\s*["']([^"']+)["']/g)) {
+    for (const m of content.matchAll(/(?:bgmKey\s*=\s*|getBgmSrc\(\s*)["']([^"']+)["']/g)) {
       bgmKeys.add(m[1]);
     }
     for (const m of content.matchAll(/staticFile\(\s*["']([^"']+)["']\s*\)/g)) {
@@ -298,8 +298,8 @@ function extractPublicAssetRefs(sourceFiles, rootDir, extraPaths = []) {
     for (const m of content.matchAll(/["']([a-z0-9_-]+\/[^"']+\.(?:mp4|mov|webm|png|jpe?g|webp|svg|wav|mp3|aac|ogg))["']/gi)) {
       recordAsset(m[1]);
     }
-    // FraudSfx file="foo.wav" -> public/sfx/foo.wav
-    for (const m of content.matchAll(/<FraudSfx[^>]*file\s*=\s*["']([^"']+)["']/g)) {
+    // Any *Sfx component file="foo.wav" -> public/sfx/foo.wav
+    for (const m of content.matchAll(/<[A-Za-z0-9_]*Sfx[^>]*file\s*=\s*["']([^"']+)["']/g)) {
       recordAsset(`sfx/${m[1]}`);
       usesSfxDir = true;
     }

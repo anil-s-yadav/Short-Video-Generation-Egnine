@@ -1,0 +1,18 @@
+{
+  "slug": "ignore-person-video",
+  "fps": 60,
+  "compositionId": "IgnorePersonShort",
+  "thumbId": "IgnorePersonThumb",
+  "outFile": "ignore_person_short.mp4",
+  "scenes": [
+    { "id": 1, "name": "Scene01_HookIgnoreTest", "start": 0, "end": 354 },
+    { "id": 2, "name": "Scene02_CorridorPressure", "start": 355, "end": 772 },
+    { "id": 3, "name": "Scene03_FranticTexting", "start": 773, "end": 987 },
+    { "id": 4, "name": "Scene04_RemoteControl", "start": 988, "end": 1314 },
+    { "id": 5, "name": "Scene05_AngerBlockTrap", "start": 1315, "end": 1631 },
+    { "id": 6, "name": "Scene06_CalmPhoneFacedown", "start": 1632, "end": 1878 },
+    { "id": 7, "name": "Scene07_WalkingAwayCalm", "start": 1879, "end": 2246 },
+    { "id": 8, "name": "Scene08_RoleReversal", "start": 2247, "end": 2595 },
+    { "id": 9, "name": "Scene09_ChessGameFlip", "start": 2596, "end": 2823 }
+  ]
+}
