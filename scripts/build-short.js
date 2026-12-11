@@ -159,16 +159,14 @@ export const ${pascal}Thumb: React.FC = () => {
       mediaFilter="contrast(1.18) saturate(1.24) brightness(1.06)"
       accentColor="#FF2A2A"
       highlightColor="#FFD700"
-      liveBadge="PSYCHOLOGY SECRET"
       headline="${headline}"
+      headlineFontSize={96}
       stampText="🚫 सच जान लो!"
-      bottomHook="आख़िर तक देखो! 👀⚡"
       spotlight={{ x: 540, y: 880, radius: 120, color: "#FFD700", label: "SECRET!" }}
-      arrow={{ x1: 900, y1: 1240, cx: 780, cy: 1090, x2: 645, y2: 940, color: "#FF2A2A", strokeWidth: 14 }}
+      arrow={{ x1: 900, y1: 1220, cx: 780, cy: 1080, x2: 645, y2: 940, color: "#FF2A2A", strokeWidth: 14 }}
       displayFont={PSYCH_HINDI_FONT}
       uiFont={PSYCH_UI_FONT}
-      topOffsetPx={64}
-      bottomOffsetPx={170}
+      topOffsetPx={248}
     />
   );
 };

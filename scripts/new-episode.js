@@ -343,14 +343,14 @@ export const ${pascal}Thumb: React.FC = () => {
     <ViralThumbnail
       // clipSrc="${slug}/clips/01_hook.mp4"
       // clipStartFrom={20}
-      liveBadge="ALERT • 00:01"
       headline="${title}"
+      headlineFontSize={96}
       stampText="🚫 सच जान लो!"
-      bottomHook="आख़िर तक देखो! 👀"
-      spotlight={{ x: 540, y: 1120, radius: 130, color: "#FACC15", label: "LOOK HERE!" }}
-      arrow={{ x1: 820, y1: 600, cx: 880, cy: 900, x2: 660, y2: 1060, color: "#FACC15" }}
+      spotlight={{ x: 540, y: 920, radius: 120, color: "#FACC15", label: "LOOK HERE!" }}
+      arrow={{ x1: 860, y1: 1220, cx: 780, cy: 1060, x2: 650, y2: 960, color: "#FF2D20" }}
       accentColor="#FF2D20"
       highlightColor="#FACC15"
+      topOffsetPx={248}
     />
   );
 };

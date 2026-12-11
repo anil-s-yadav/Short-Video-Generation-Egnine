@@ -52,17 +52,19 @@ export interface ViralThumbnailProps {
   /** Secondary curiosity contrast color (default "#FACC15") */
   highlightColor?: string;
 
-  /** Optional top urgency pill (e.g. "UNKNOWN CALL • 00:03") */
+  /** Optional top urgency pill (skipped when feedSafe=true so YT Home crop/badges never clip it) */
   liveBadge?: string;
-  /** Main giant hook headline */
+  /** Main giant hook headline (keep 2-4 words max on 1 line for mobile shelf readability) */
   headline: string;
   /** Optional substring inside headline rendered in highlightColor */
   headlineAccent?: string;
   headlineFontSize?: number;
-  /** Slanted high-contrast alert stamp directly under headline */
+  /** Slanted high-contrast alert stamp directly under headline (keep <=3 words) */
   stampText?: string;
-  /** Curiosity-gap stakes bar in lower safe band */
+  /** Lower strip (disabled when feedSafe=true so YouTube's Home-screen white title stays unobstructed) */
   bottomHook?: string;
+  /** Enforce YouTube Shorts Shelf & Home-Screen safe zones (default true) */
+  feedSafe?: boolean;
 
   /** Optional glowing circular target reticle around focal prop */
   spotlight?: ThumbSpotlight;
@@ -72,9 +74,9 @@ export interface ViralThumbnailProps {
   /** Override font families if episode uses specialized weights */
   displayFont?: string;
   uiFont?: string;
-  /** Vertical offset for top headline stack (default 108px) */
+  /** Vertical offset for top headline stack (default 248px: below YT Home top crop & New/... chrome) */
   topOffsetPx?: number;
-  /** Distance from bottom for lower stakes hook (default 190px) */
+  /** Distance from bottom if feedSafe=false (unused in feedSafe mode so YT title band stays clean) */
   bottomOffsetPx?: number;
 }
 
@@ -123,16 +125,21 @@ export const ViralThumbnail: React.FC<ViralThumbnailProps> = ({
   liveBadge,
   headline,
   headlineAccent,
-  headlineFontSize = 104,
+  headlineFontSize = 98,
   stampText,
   bottomHook,
+  feedSafe = true,
   spotlight,
   arrow,
   displayFont = `${devanagariThumbFont}, ${montserratFont}, sans-serif`,
   uiFont = `${montserratFont}, ${bebasFont}, sans-serif`,
-  topOffsetPx = 104,
+  topOffsetPx = 248,
   bottomOffsetPx = 188,
 }) => {
+  const effectiveTopOffset = feedSafe ? Math.max(236, topOffsetPx) : topOffsetPx;
+  const showTopBadge = !feedSafe && Boolean(liveBadge);
+  const showBottomHook = !feedSafe && Boolean(bottomHook);
+  const safeSpotlightY = feedSafe && spotlight ? Math.min(1260, Math.max(520, spotlight.y)) : spotlight?.y ?? 880;
   const mediaStyle: React.CSSProperties = {
     position: "absolute",
     inset: 0,
@@ -173,7 +180,7 @@ export const ViralThumbnail: React.FC<ViralThumbnailProps> = ({
           inset: 0,
           background: `
             radial-gradient(circle at 50% 48%, transparent 28%, ${accentColor}26 68%, rgba(3, 5, 10, 0.88) 100%),
-            linear-gradient(180deg, rgba(3, 5, 10, 0.90) 0%, rgba(3, 5, 10, 0.45) 22%, rgba(3, 5, 10, 0.05) 45%, rgba(3, 5, 10, 0.14) 68%, rgba(3, 5, 10, 0.92) 100%)
+            linear-gradient(180deg, rgba(3, 5, 10, 0.82) 0%, rgba(3, 5, 10, 0.56) 24%, rgba(3, 5, 10, 0.04) 44%, rgba(3, 5, 10, 0.22) 72%, rgba(3, 5, 10, 0.94) 100%)
           `,
           pointerEvents: "none",
         }}
@@ -226,7 +233,7 @@ export const ViralThumbnail: React.FC<ViralThumbnailProps> = ({
             <g>
               <circle
                 cx={spotlight.x}
-                cy={spotlight.y}
+                cy={safeSpotlightY}
                 r={(spotlight.radius ?? 120) + 12}
                 fill="none"
                 stroke="#04060B"
@@ -235,7 +242,7 @@ export const ViralThumbnail: React.FC<ViralThumbnailProps> = ({
               />
               <circle
                 cx={spotlight.x}
-                cy={spotlight.y}
+                cy={safeSpotlightY}
                 r={spotlight.radius ?? 120}
                 fill="none"
                 stroke={spotlight.color || highlightColor}
@@ -244,7 +251,7 @@ export const ViralThumbnail: React.FC<ViralThumbnailProps> = ({
               />
               <circle
                 cx={spotlight.x}
-                cy={spotlight.y}
+                cy={safeSpotlightY}
                 r={(spotlight.radius ?? 120) - 18}
                 fill="none"
                 stroke={accentColor}
@@ -281,8 +288,8 @@ export const ViralThumbnail: React.FC<ViralThumbnailProps> = ({
         <div
           style={{
             position: "absolute",
-            left: Math.max(40, Math.min(720, spotlight.x - 165)),
-            top: Math.min(1680, spotlight.y + (spotlight.radius ?? 120) + 14),
+            left: Math.max(64, Math.min(700, spotlight.x - 165)),
+            top: Math.min(feedSafe ? 1280 : 1680, safeSpotlightY + (spotlight.radius ?? 120) + 14),
             backgroundColor: accentColor,
             border: `3.5px solid ${highlightColor}`,
             borderRadius: 12,
@@ -307,22 +314,22 @@ export const ViralThumbnail: React.FC<ViralThumbnailProps> = ({
         </div>
       )}
 
-      {/* 5. Top Viral Headline + Urgent Stamp (kept clear above subject's eyes) */}
+      {/* 5. Top Viral Headline + Urgent Stamp (placed below YT Home feed top crop & New/... chrome) */}
       <div
         style={{
           position: "absolute",
-          top: topOffsetPx,
-          left: 44,
-          right: 44,
+          top: effectiveTopOffset,
+          left: 64,
+          right: 64,
           display: "flex",
           flexDirection: "column",
           alignItems: "center",
-          gap: 16,
+          gap: 14,
           zIndex: 42,
           pointerEvents: "none",
         }}
       >
-        {liveBadge && (
+        {showTopBadge && (
           <div
             style={{
               display: "inline-flex",
@@ -408,8 +415,8 @@ export const ViralThumbnail: React.FC<ViralThumbnailProps> = ({
         )}
       </div>
 
-      {/* 6. Lower Curiosity-Gap Stakes Strip */}
-      {bottomHook && (
+      {/* 6. Lower Curiosity-Gap Strip (disabled by default when feedSafe=true so YT title bar stays clear) */}
+      {showBottomHook && (
         <div
           style={{
             position: "absolute",
