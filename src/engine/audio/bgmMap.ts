@@ -11,6 +11,7 @@ export const BGM_MAP = {
   noirMystery: "bgm/noir-mystery.mp3",
   rainThriller: "bgm/rain-thriller.mp3",
   darkControlBeat: "bgm/dark-control-beat.mp3",
+  reroquiSuing: "bgm/Reroqui - Suing.mp3",
 } as const;
 
 export type BgmKey = keyof typeof BGM_MAP;

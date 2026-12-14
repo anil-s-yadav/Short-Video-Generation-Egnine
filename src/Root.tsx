@@ -66,6 +66,9 @@ import {
   RV_FPS,
   RV_TOTAL_FRAMES,
 } from "./scenes/real-value-psychology/timeline";
+import { CaughtLieShort } from "./scenes/caught-lie/CaughtLieShort";
+import { CaughtLieThumb } from "./scenes/caught-lie/CaughtLieThumb";
+import caughtLieTimeline from "./data/caught_lie_timeline.json";
 // __AUTO_EPISODE_IMPORTS__
 
 export const RemotionRoot: React.FC = () => {
@@ -78,6 +81,21 @@ export const RemotionRoot: React.FC = () => {
   return (
     <>
       {/* __AUTO_EPISODES__ */}
+      {/* --- Dark Psychology: Catching Lies / Cognitive Load (1080x1920, 30fps) --- */}
+      <Composition
+        id="CaughtLieShort"
+        component={CaughtLieShort}
+        durationInFrames={caughtLieTimeline.totalFrames}
+        fps={caughtLieTimeline.fps}
+        width={1080}
+        height={1920}
+      />
+      <Still
+        id="CaughtLieThumb"
+        component={CaughtLieThumb}
+        width={1080}
+        height={1920}
+      />
       {/* --- Dark Psychology: Real Value / Benjamin Franklin Effect Short (1080x1920, 60fps) --- */}
       <Composition
         id="RealValuePsychologyShort"

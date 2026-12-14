@@ -132,6 +132,7 @@ export interface DarkBgmSwitchSpec {
   durationFrames: number;
   bgmKey: BgmKey;
   volume?: number;
+  startFrom?: number;
 }
 
 export interface DarkTimelineSpec {
@@ -552,7 +553,7 @@ export const DarkPsychologyScene: React.FC<{ scene: DarkSceneSpec; overlayOnly?:
       {steps
         .filter((s) => Boolean(s.flashColor))
         .map((s, fi) => (
-          <ImpactFlash key={fi} atFrame={s.atFrame} durationFrames={2} color={s.flashColor!} peakOpacity={0.22} />
+          <ImpactFlash key={fi} atFrame={s.atFrame} durationFrames={4} color={s.flashColor!} peakOpacity={0.22} />
         ))}
       <OverlayLayer overlays={scene.overlays} />
     </SceneStage>
@@ -643,7 +644,7 @@ export const DarkPsychologyShort: React.FC<{
           <Audio src={staticFile(timeline.audioFile)} volume={1.0} />
           {(timeline.bgmSwitches ?? []).map((bgm, idx) => (
             <Sequence key={`bgm-${idx}`} from={bgm.fromFrame} durationInFrames={bgm.durationFrames} layout="none">
-              <Audio src={getBgmSrc(bgm.bgmKey)} loop volume={bgm.volume ?? 0.26} />
+              <Audio src={getBgmSrc(bgm.bgmKey)} startFrom={bgm.startFrom ?? 0} loop volume={bgm.volume ?? 0.26} />
             </Sequence>
           ))}
         </>

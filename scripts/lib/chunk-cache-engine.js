@@ -293,10 +293,10 @@ function extractPublicAssetRefs(sourceFiles, rootDir, extraPaths = []) {
     if (!file || !fs.existsSync(file)) continue;
     const content = fs.readFileSync(file, "utf8");
 
-    if (/(Sfx\b|WidgetSfx|sfx\/|sfxMap)/.test(content)) usesSfxDir = true;
-    if (/(bgmKey|getBgmSrc|bgm\/|AudioEngine)/.test(content)) usesBgmDir = true;
+    if (/(Sfx\b|WidgetSfx|sfx\/|sfxMap|DarkPsychologyShort|"sfx"\s*:)/.test(content)) usesSfxDir = true;
+    if (/(bgmKey|getBgmSrc|bgm\/|AudioEngine|DarkPsychologyShort|"bgmSwitches"\s*:)/.test(content)) usesBgmDir = true;
 
-    for (const m of content.matchAll(/(?:bgmKey\s*=\s*|getBgmSrc\(\s*)["']([^"']+)["']/g)) {
+    for (const m of content.matchAll(/(?:bgmKey["']?\s*[:=]\s*|getBgmSrc\(\s*)["']([^"']+)["']/g)) {
       bgmKeys.add(m[1]);
     }
     for (const m of content.matchAll(/staticFile\(\s*["']([^"']+)["']\s*\)/g)) {
@@ -543,7 +543,7 @@ function buildEpisodePublicStage({ rootDir, slug, epScenesDir, masterFilePath, s
       const bgmMapText = fs.readFileSync(bgmMapPath, "utf8");
       const matchedFiles = new Set();
       for (const key of refs.bgmKeys) {
-        const re = new RegExp(`${key}[\\s\\S]*?bgm\\/([^"'\\s]+)`, "m");
+        const re = new RegExp(`${key}[\\s\\S]*?bgm\\/([^"']+)["']`, "m");
         const m = re.exec(bgmMapText);
         if (m) matchedFiles.add(m[1]);
       }

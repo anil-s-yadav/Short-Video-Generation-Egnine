@@ -291,12 +291,13 @@ async function renderDirtyBatch({
     forSeamlessAacConcatenation: fullSpanAudio ? true : undefined,
     ffmpegOverride: ({ args }) => {
       // Guard: only modify the H.264 video encode invocation
-      if (!args.includes("libx264") && !args.includes("h264")) {
-        return args;
-      }
+      const isLibx264 = args.includes("libx264");
+      const isH264 = isLibx264 || args.some((a) => /h264/i.test(a));
+      if (!isH264) return args;
       const next = [];
       for (let i = 0; i < args.length - 1; i++) next.push(args[i]);
-      next.push("-bf", "0", "-sc_threshold", "0", "-force_key_frames", `expr:${relKeyExpr}`);
+      if (isLibx264) next.push("-sc_threshold", "0");
+      next.push("-bf", "0", "-force_key_frames", `expr:${relKeyExpr}`);
       next.push(args[args.length - 1]);
       return next;
     },

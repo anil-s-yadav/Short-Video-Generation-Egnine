@@ -275,6 +275,22 @@ def load_jobs(args: argparse.Namespace) -> list[ClipJob]:
     return jobs
 
 
+def crop_filter_for_mode(crop_mode: str, w: int, h: int) -> str | None:
+    if crop_mode == "veo":
+        if w == 1080 and h == 1920:
+            return "crop=1016:1806:32:22"
+        if w == 720 and h == 1280:
+            return "crop=676:1202:22:14"
+    elif crop_mode == "clean-star":
+        if w == 1080 and h == 1920:
+            return "crop=900:1600:90:15"
+        if w == 720 and h == 1280:
+            return "crop=600:1066:60:10"
+    elif ":" in crop_mode:
+        return f"crop={crop_mode}"
+    return None
+
+
 def build_ffmpeg_filter(job: ClipJob, w: int, h: int, dur: float) -> str:
     end_sec = max(job.trim_start + 1.0, dur - job.trim_end)
     parts: list[str] = [
@@ -286,11 +302,9 @@ def build_ffmpeg_filter(job: ClipJob, w: int, h: int, dur: float) -> str:
         x0, y0, x1, y1 = job.star_box
         parts.append(f"delogo=x={x0}:y={y0}:w={max(8, x1 - x0)}:h={max(8, y1 - y0)}")
 
-    # Crop out bottom-right Veo mark cleanly when clip is standard 1080x1920 vertical
-    if job.crop_mode == "veo" and w == 1080 and h == 1920:
-        parts.append("crop=1016:1806:32:22")
-    elif ":" in job.crop_mode:
-        parts.append(f"crop={job.crop_mode}")
+    cf = crop_filter_for_mode(job.crop_mode, w, h)
+    if cf:
+        parts.append(cf)
 
     parts.append(f"scale={W}:{H}:flags=bilinear")
     parts.append(f"fps={job.fps}")
@@ -315,7 +329,8 @@ def process_one_ffmpeg(job: ClipJob, ffmpeg_bin: str, ffprobe_bin: str, enc_args
             if job.star_box
             else ""
         )
-        crop = "crop=1016:1806:32:22," if (job.crop_mode == "veo" and w == 1080 and h == 1920) else (f"crop={job.crop_mode}," if ":" in job.crop_mode else "")
+        cf = crop_filter_for_mode(job.crop_mode, w, h)
+        crop = f"{cf}," if cf else ""
         vf = (
             f"trim=start={job.trim_start:.3f}:end={end_sec:.3f},setpts=PTS-STARTPTS,"
             + delogo

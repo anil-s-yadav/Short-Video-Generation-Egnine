@@ -108,9 +108,18 @@ def parse_script_sentences(script_path: Path) -> list[dict[str, Any]]:
                 if tok:
                     word_colors.append((tok, None))
 
+        # Attach any stray standalone punctuation tokens to previous word, and strip empty tokens
+        merged: list[tuple[str, str | None]] = []
+        for raw_tok, explicit_color in word_colors:
+            if re.fullmatch(r"[।,\.\?!\"'—–\-:;]+", raw_tok) and merged:
+                prev_w, prev_c = merged[-1]
+                merged[-1] = (prev_w + raw_tok, prev_c)
+            else:
+                merged.append((raw_tok, explicit_color))
+
         # Auto-highlight obvious Hindi power keywords if author left plain text untagged
         enriched: list[tuple[str, str | None]] = []
-        for raw_tok, explicit_color in word_colors:
+        for raw_tok, explicit_color in merged:
             c = explicit_color
             clean = re.sub(r"^[—–\-]+|[।,\.\?!\"'—–\-:;]+$", "", raw_tok)
             if c is None and clean:
@@ -424,7 +433,14 @@ def run_whisper(wav_path: Path, model_size: str) -> list[tuple[float, float, str
         cpu_threads=threads,
         local_files_only=is_local,
     )
-    segs, _ = model.transcribe(str(wav_path), language="hi", word_timestamps=True, beam_size=3, vad_filter=False)
+    segs, _ = model.transcribe(
+        str(wav_path),
+        language="hi",
+        word_timestamps=True,
+        beam_size=5,
+        vad_filter=False,
+        condition_on_previous_text=False,
+    )
     words: list[tuple[float, float, str]] = []
     for seg in segs:
         if getattr(seg, "words", None):

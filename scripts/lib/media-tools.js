@@ -3,7 +3,7 @@ const fs = require("fs");
 const os = require("os");
 const path = require("path");
 
-const HW_CACHE_VERSION = 1;
+const HW_CACHE_VERSION = 2;
 
 function findRemotionCompositorBinary(toolName, rootDir) {
   const ext = process.platform === "win32" ? ".exe" : "";
@@ -242,6 +242,9 @@ function detectHardwareCapabilities(rootDir, { forceRefresh = false } = {}) {
 
   const preferredEncoder = availableEncoders[0] || "libx264";
   const hasHardwareVideoEncoder = preferredEncoder !== "libx264";
+  // Remotion's native hardwareAcceleration only supports NVENC (Win/Linux) & VideoToolbox (macOS) — never Intel QSV/AMF
+  const supportsRemotionHwEncode =
+    availableEncoders.includes("h264_nvenc") || availableEncoders.includes("h264_videotoolbox");
 
   // Adaptive multi-PC resource allocation: protects weak 4-core/8GB PCs while scaling up high-end rigs
   let tier = "balanced";
@@ -296,8 +299,8 @@ function detectHardwareCapabilities(rootDir, { forceRefresh = false } = {}) {
     availableEncoders,
     preferredEncoder,
     hasHardwareVideoEncoder,
-    remotionHardwareAcceleration:
-      tier === "high" || hasHardwareVideoEncoder ? "if-possible" : "if-possible",
+    supportsRemotionHwEncode,
+    remotionHardwareAcceleration: supportsRemotionHwEncode ? "if-possible" : "disable",
     renderConcurrency,
     offthreadVideoThreads,
     clipWorkers,

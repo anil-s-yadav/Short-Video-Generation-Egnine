@@ -1,0 +1,80 @@
+{
+  "slug": "caught-lie",
+  "fps": 30,
+  "totalFrames": 1584,
+  "compositionId": "CaughtLieShort",
+  "thumbId": "CaughtLieThumb",
+  "outFile": "caught_lie_short.mp4",
+  "scenes": [
+    {
+      "id": 1,
+      "name": "Scene01",
+      "clip": "caught-lie/clips/01_hook_dont_check_eyes.mp4",
+      "start": 0,
+      "end": 175
+    },
+    {
+      "id": 2,
+      "name": "Scene02",
+      "clip": "caught-lie/clips/02_myth_looking_away.mp4",
+      "start": 176,
+      "end": 311
+    },
+    {
+      "id": 3,
+      "name": "Scene03",
+      "clip": "caught-lie/clips/03_liar_intense_stare.mp4",
+      "start": 312,
+      "end": 529
+    },
+    {
+      "id": 4,
+      "name": "Scene04",
+      "clip": "caught-lie/clips/04_cognitive_load_truth_memory.mp4",
+      "start": 530,
+      "end": 704
+    },
+    {
+      "id": 5,
+      "name": "Scene05",
+      "clip": "caught-lie/clips/05_brain_overload_two_signs.mp4",
+      "start": 705,
+      "end": 831
+    },
+    {
+      "id": 6,
+      "name": "Scene06",
+      "clip": "caught-lie/clips/06_sign1_detail_repeat_question.mp4",
+      "start": 832,
+      "end": 1043
+    },
+    {
+      "id": 7,
+      "name": "Scene07",
+      "clip": "caught-lie/clips/07_sign2_reverse_story_test.mp4",
+      "start": 1044,
+      "end": 1194
+    },
+    {
+      "id": 8,
+      "name": "Scene08",
+      "clip": "caught-lie/clips/08_script_freeze_glitch.mp4",
+      "start": 1195,
+      "end": 1332
+    },
+    {
+      "id": 9,
+      "name": "Scene09",
+      "clip": "caught-lie/clips/09_hands_suddenly_freeze.mp4",
+      "start": 1333,
+      "end": 1433
+    },
+    {
+      "id": 10,
+      "name": "Scene10",
+      "clip": "caught-lie/clips/10_watch_brain_load_loop.mp4",
+      "start": 1434,
+      "end": 1583
+    }
+  ]
+}
