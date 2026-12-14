@@ -33,9 +33,10 @@ Drive pacing with camera motion and crisp HUD primitives instead of boxed UI lay
 - **Centralized BGM (`public/bgm/` + `bgmKey`):** Store ALL BGM tracks in `public/bgm/` registered in `src/engine/audio/bgmMap.ts` (`0.08–0.11` volume with silence `dropouts` before reveals). Keep SFX in `public/sfx/` (`<= 0.25`).
 - **Never use `default.mp3` anywhere.**
 
-## 4. Folder & Asset Hygiene (`public/`)
+## 4. Folder & Asset Hygiene (`public/`, Code-Only Git)
 - **One canonical `kebab-case` folder per episode (`public/<slug>/`):** Never create a second `public/<slug>/` folder if assets were dropped into a space or underscore folder (`npm run new:episode` and `npm run clean:public -- --fix` enforce this automatically).
-- **Keep processed derivatives inside `public/<slug>/clips/` and `public/<slug>/cutouts/`** and move unreferenced raw source originals to git-ignored `raw-assets/<slug>/` once finished, keeping GitHub lean and `smart-render.js` staging fast.
+- **Code-Only Git (NEVER commit episode `.mp4`/`.wav`/`.mp3`/`.png`):** `.gitignore` excludes `public/*/clips/`, `public/*/cutouts/`, `public/*/*.{mp4,wav,mp3,png,jpg}`, `raw-assets/`, `.render-cache/`, and `out/`. Commit ONLY `src/`, `scripts/`, `src/data/*.json`, `public/bgm/`, `public/sfx/`, and small text configs so cross-PC `git clone`/`git pull` stays `< 30 MB`.
+- **Reclaim local SSD cache after publishing:** Run `npm run clean:episode <slug>` (clears `.render-cache/<slug>-*` and `out/parts/<slug>/`) once a Short's final `out/*.mp4` is exported.
 
 ## 5. Multi-Part Chunked Caching & Fast Edit-Render Protocol (CRITICAL)
 Every render goes through `scripts/smart-render.js` + `scripts/lib/chunk-cache-engine.js` + `scripts/lib/fast-render-optimizer.js` (`.render-cache/<slug>-<mode>/`, `.remotion-tmp/bundle-cache/app/`, `out/parts/<slug>/`, and final `out/<outFile>`). Never run raw `npx remotion render` or `npx remotion still` (which re-copy 730MB+ `public/`):

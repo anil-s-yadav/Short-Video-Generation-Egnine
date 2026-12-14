@@ -16,6 +16,7 @@
     "prepare:clips": "python scripts/prepare_clips.py",
     "prepare:audio": "python scripts/prepare_audio.py",
     "clean:public": "node scripts/normalize-public.js",
+    "clean:episode": "node scripts/clean-episode.js",
     "typecheck": "tsc --noEmit",
     "render": "node scripts/smart-render.js",
     "render:doom": "node scripts/smart-render.js doom-mask"

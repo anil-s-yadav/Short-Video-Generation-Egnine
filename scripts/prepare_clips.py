@@ -117,7 +117,7 @@ def detect_encoder(ffmpeg_bin: str | None) -> tuple[str, list[str], bool]:
     if ffmpeg_bin:
         for enc in order:
             if enc == "libx264":
-                return "libx264", ["-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-pix_fmt", "yuv420p"], True
+                return "libx264", ["-c:v", "libx264", "-preset", "veryfast", "-crf", "22", "-pix_fmt", "yuv420p"], True
             pix = "nv12" if enc == "h264_qsv" else "yuv420p"
             test = subprocess.run(
                 [
@@ -141,13 +141,13 @@ def detect_encoder(ffmpeg_bin: str | None) -> tuple[str, list[str], bool]:
             )
             if test.returncode == 0:
                 if enc == "h264_nvenc":
-                    return enc, ["-c:v", "h264_nvenc", "-preset", "p4", "-cq", "20", "-pix_fmt", "yuv420p"], True
+                    return enc, ["-c:v", "h264_nvenc", "-preset", "p4", "-cq", "23", "-pix_fmt", "yuv420p"], True
                 if enc == "h264_qsv":
-                    return enc, ["-c:v", "h264_qsv", "-preset", "faster", "-global_quality", "20", "-pix_fmt", "nv12"], True
+                    return enc, ["-c:v", "h264_qsv", "-preset", "faster", "-global_quality", "24", "-pix_fmt", "nv12"], True
                 if enc == "h264_amf":
-                    return enc, ["-c:v", "h264_amf", "-quality", "balanced", "-qp_i", "20", "-qp_p", "20", "-pix_fmt", "yuv420p"], True
+                    return enc, ["-c:v", "h264_amf", "-quality", "balanced", "-qp_i", "23", "-qp_p", "23", "-pix_fmt", "yuv420p"], True
                 if enc == "h264_videotoolbox":
-                    return enc, ["-c:v", "h264_videotoolbox", "-q:v", "65", "-pix_fmt", "yuv420p"], True
+                    return enc, ["-c:v", "h264_videotoolbox", "-q:v", "60", "-pix_fmt", "yuv420p"], True
 
     return "libx264", [], False
 
@@ -403,9 +403,9 @@ def process_one_pyav_worker(payload: tuple[ClipJob, int, bool]) -> str:
         stream.pix_fmt = target_pix
         stream.time_base = Fraction(1, job.fps)
         stream.options = (
-            {"preset": "faster", "global_quality": "20", "g": str(job.fps), "bf": "0"}
+            {"preset": "faster", "global_quality": "24", "g": str(job.fps), "bf": "0"}
             if use_qsv
-            else {"crf": "19", "preset": "veryfast", "threads": "2", "g": str(job.fps), "bf": "0"}
+            else {"crf": "22", "preset": "veryfast", "threads": "2", "g": str(job.fps), "bf": "0"}
         )
         for pts, idx in enumerate(idx_seq):
             vf = cache[idx]

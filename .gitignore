@@ -1,6 +1,23 @@
 # Dependencies
 node_modules/
 
+# Episode Media (heavy binaries stay local / Drive-synced; shared bgm/ and sfx/ stay tracked)
+public/*/clips/
+public/*/cutouts/
+public/*/*.mp4
+public/*/*.mov
+public/*/*.webm
+public/*/*.wav
+public/*/*.mp3
+public/*/*.m4a
+public/*/*.aac
+public/*/*.png
+public/*/*.jpg
+public/*/*.jpeg
+public/*/*.webp
+!public/bgm/**
+!public/sfx/**
+
 # Build & Render Outputs
 out/
 .render-cache/

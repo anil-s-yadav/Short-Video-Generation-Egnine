@@ -85,8 +85,10 @@ Wait-free inspection before full render:
 npm run render -- <slug> --qa=0,150,420 --qa-only --thumb
 ```
 
-### Step C — Multi-Part Incremental Re-Rendering
-Every scene in `episode.config.json` hashes independently (`Scene*.tsx` + overlapping slice in `src/data/*.json` + referenced `public/` files) into `.render-cache/<slug>-<mode>/`. **Never run raw `npx remotion render/still`.** Always use:
+### Step C — Multi-Part Incremental Re-Rendering & Code-Only Git
+Every scene in `episode.config.json` hashes independently into `.render-cache/<slug>-<mode>/`. **Never run raw `npx remotion render/still`.**
+- **Code-Only Git Sync:** Episode media (`public/*/clips/`, `public/*/vo_master.wav`, `raw-assets/`, `.render-cache/`, `out/`) stays local/Drive-synced and is git-ignored. Only `src/`, `scripts/`, `public/bgm/`, and `public/sfx/` are tracked in Git (~25 MB total), keeping `git pull` between Home and Office PCs under 2 seconds.
+- **Reclaim Local Disk Space:** After publishing a video, clean its chunk cache via `npm run clean:episode <slug>` (or `--all-caches`).
 
 ```bash
 # Inspect cached vs dirty parts without rendering:
