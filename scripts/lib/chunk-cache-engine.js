@@ -10,6 +10,7 @@ const {
 } = require("@remotion/renderer");
 const {
   computeHardwareRenderProfile,
+  createStageProgressReporter,
   groupContiguousBatches,
   renderDirtyBatch,
   renderQaFramesFast,
@@ -970,11 +971,13 @@ async function runChunkedRender({ root, epConfig, isDraft: forcedDraft = false, 
         mediaCacheSizeInBytes: profile.mediaCacheSizeInBytes,
       };
 
+      const totalScenes = (epConfig.scenes || []).length;
       const batches = groupContiguousBatches(runVideoParts);
       for (const batch of batches) {
         const res = await renderDirtyBatch({
           batch,
           totalFrames: epConfig.totalFrames || composition.durationInFrames,
+          totalScenes,
           fps,
           needAudio: runAudio && !audioRenderedInBatch,
           audioPath,
@@ -1009,17 +1012,25 @@ async function runChunkedRender({ root, epConfig, isDraft: forcedDraft = false, 
       if (runAudio && !audioRenderedInBatch) {
         const aStart = Date.now();
         console.log(`\n[AUDIO] Rendering clean AAC track for ${epConfig.compositionId}...`);
-        await renderMedia({
-          composition,
-          serveUrl,
-          puppeteerInstance: browser,
-          outputLocation: audioPath,
-          codec: "aac",
-          concurrency: profile.concurrency,
-          chromiumOptions: profile.chromiumOptions,
-          chromeMode: profile.chromeMode,
-          overwrite: true,
-        });
+        const audioReporter = createStageProgressReporter(`AUDIO | ${epConfig.compositionId}`);
+        let audioOk = false;
+        try {
+          await renderMedia({
+            composition,
+            serveUrl,
+            puppeteerInstance: browser,
+            outputLocation: audioPath,
+            codec: "aac",
+            concurrency: profile.concurrency,
+            chromiumOptions: profile.chromiumOptions,
+            chromeMode: profile.chromeMode,
+            onProgress: (p) => audioReporter.onProgress(p),
+            overwrite: true,
+          });
+          audioOk = true;
+        } finally {
+          audioReporter.finish({ aborted: !audioOk });
+        }
         manifest.audio = { hash: audioSig };
         saveManifest(manifestPath, manifest);
         console.log(`  [OK] audio.aac rendered in ${((Date.now() - aStart) / 1000).toFixed(1)}s`);

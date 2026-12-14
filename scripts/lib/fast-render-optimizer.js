@@ -213,6 +213,315 @@ function verifyExactSplitPart(ffprobeBin, segPath, expectedFrames) {
   }
 }
 
+function formatDurationMs(ms) {
+  const totalSec = Math.max(0, ms / 1000);
+  if (totalSec < 60) return `${totalSec.toFixed(1)}s`;
+  const rounded = Math.round(totalSec);
+  const mins = Math.floor(rounded / 60);
+  const secs = rounded % 60;
+  return `${mins}m ${String(secs).padStart(2, "0")}s`;
+}
+
+function makeProgressBar(pct, width = 12) {
+  const clamped = Math.max(0, Math.min(100, pct));
+  const filled = Math.round((clamped / 100) * width);
+  return `[${"█".repeat(filled)}${"░".repeat(width - filled)}]`;
+}
+
+function formatPartLabel(part, totalScenes, compact = false) {
+  const width = Math.max(2, totalScenes ? String(totalScenes).length : 2);
+  const scNum = String(part.sceneId).padStart(width, "0");
+  const sceneTag = totalScenes ? `Scene ${scNum}/${totalScenes}` : `Scene ${scNum}`;
+  const subTag = part.subChunkCount > 1 ? ` (${part.subChunkIndex}/${part.subChunkCount})` : "";
+  if (compact) {
+    return `${sceneTag} | ${part.id}${subTag}`;
+  }
+  const chunkSuffix = part.subChunkCount > 1 ? ` ${part.subChunkIndex}/${part.subChunkCount}` : "";
+  return `${sceneTag} | ${part.sceneName} (${part.id}${chunkSuffix})`;
+}
+
+/**
+ * Shared stdout writer supporting smooth single-line TTY updates and clean milestone lines in logs.
+ */
+function createProgressWriter() {
+  const isTTY = Boolean(process.stdout.isTTY);
+  let inlineOpen = false;
+  let lastDrawAt = 0;
+
+  return {
+    isTTY,
+    writeLive(text, immediate = false) {
+      if (!isTTY) return;
+      const now = Date.now();
+      if (!immediate && now - lastDrawAt < 120) return;
+      lastDrawAt = now;
+      const maxCols = Math.max(40, (process.stdout.columns || 100) - 1);
+      process.stdout.write(`\r${text.slice(0, maxCols)}\x1b[K`);
+      inlineOpen = true;
+    },
+    commitLine(text) {
+      if (isTTY) {
+        const maxCols = Math.max(40, (process.stdout.columns || 100) - 1);
+        process.stdout.write(`\r${text.slice(0, maxCols)}\x1b[K\n`);
+        inlineOpen = false;
+        lastDrawAt = Date.now();
+      } else {
+        console.log(text);
+      }
+    },
+    flushNewline() {
+      if (isTTY && inlineOpen) {
+        process.stdout.write("\n");
+        inlineOpen = false;
+      }
+    },
+  };
+}
+
+/**
+ * Track and log rendering percentages scene-by-scene across single parts or contiguous batches.
+ */
+function createSceneProgressReporter({ items, totalScenes = null, batchStart, batchEnd }) {
+  const writer = createProgressWriter();
+  const isSinglePart = items.length === 1;
+  const totalFrames = Math.max(1, batchEnd - batchStart + 1);
+  const compactLabel = writer.isTTY && (process.stdout.columns || 100) < 96;
+  const tStart = Date.now();
+
+  let cumFrames = 0;
+  const states = items.map((item) => {
+    const dur = Math.max(1, item.part.durationFrames);
+    const st = {
+      item,
+      label: formatPartLabel(item.part, totalScenes, compactLabel),
+      dur,
+      relStartCount: cumFrames,
+      relEndCount: cumFrames + dur,
+      startedAt: null,
+      lastLogBucket: -1,
+      lastLivePct: -1,
+      doneCommitted: false,
+    };
+    cumFrames += dur;
+    return st;
+  });
+
+  let cursorIdx = 0;
+  let encodeBucket = -1;
+  let encodeLivePct = -1;
+  let finished = false;
+
+  const logMilestoneOrLive = (state, pct, line, { forceCommit = false } = {}) => {
+    if (forceCommit) {
+      writer.commitLine(line);
+      return;
+    }
+    if (writer.isTTY) {
+      if (pct !== state.lastLivePct) {
+        state.lastLivePct = pct;
+        writer.writeLive(line, pct === 0);
+      }
+      return;
+    }
+    const bucket = pct === 0 ? 0 : Math.floor(pct / 25);
+    if (bucket > state.lastLogBucket) {
+      state.lastLogBucket = bucket;
+      writer.commitLine(line);
+    }
+  };
+
+  return {
+    onProgress(p) {
+      if (finished) return;
+      const now = Date.now();
+      const renderedFrames = Math.max(0, Number(p?.renderedFrames || 0));
+      const encodedFrames = Math.max(0, Number(p?.encodedFrames || 0));
+      const overallPct = Math.max(0, Math.min(100, Math.round(Number(p?.progress || 0) * 100)));
+      const stage = p?.stitchStage || "encoding";
+      const etaMs = Number(p?.renderEstimatedTime || 0);
+      const etaSuffix = etaMs > 0 ? ` | ETA ${formatDurationMs(etaMs)}` : "";
+
+      if (isSinglePart) {
+        const st = states[0];
+        if (!st.startedAt) st.startedAt = now;
+        const pct = Math.min(99, overallPct);
+        const frameDone = Math.min(st.dur, renderedFrames);
+        const bar = writer.isTTY ? `${makeProgressBar(pct)} ` : "";
+        const line = `  [${st.label}] ${bar}${String(pct).padStart(3)}% (${frameDone}/${st.dur}f | ${stage})${etaSuffix}`;
+        logMilestoneOrLive(st, pct, line);
+        return;
+      }
+
+      // Advance cleanly across any scenes whose rendered frame windows just completed
+      while (cursorIdx < states.length && renderedFrames >= states[cursorIdx].relEndCount) {
+        const doneState = states[cursorIdx];
+        if (!doneState.startedAt) doneState.startedAt = now;
+        if (!doneState.doneCommitted) {
+          const bar = writer.isTTY ? `${makeProgressBar(100)} ` : "";
+          const sceneElapsed = formatDurationMs(now - doneState.startedAt);
+          const batchRenderPct =
+            doneState.relEndCount >= totalFrames
+              ? 100
+              : Math.min(99, Math.floor((doneState.relEndCount / totalFrames) * 100));
+          const doneLine = `  [${doneState.label}] ${bar}100% (${doneState.dur}/${doneState.dur}f) | Batch ${batchRenderPct}% | ${sceneElapsed}`;
+          logMilestoneOrLive(doneState, 100, doneLine, { forceCommit: true });
+          doneState.doneCommitted = true;
+        }
+        cursorIdx += 1;
+        if (cursorIdx < states.length && !states[cursorIdx].startedAt) {
+          states[cursorIdx].startedAt = now;
+        }
+      }
+
+      if (cursorIdx < states.length) {
+        const cur = states[cursorIdx];
+        if (!cur.startedAt) cur.startedAt = now;
+        const sceneDone = Math.max(0, Math.min(cur.dur, renderedFrames - cur.relStartCount));
+        const scenePct = Math.min(99, Math.floor((sceneDone / cur.dur) * 100));
+        const batchRenderPct = Math.min(99, Math.floor((renderedFrames / totalFrames) * 100));
+        const bar = writer.isTTY ? `${makeProgressBar(scenePct)} ` : "";
+        const curLine = `  [${cur.label}] ${bar}${String(scenePct).padStart(3)}% (${sceneDone}/${cur.dur}f) | Batch ${batchRenderPct}%${etaSuffix}`;
+        logMilestoneOrLive(cur, scenePct, curLine);
+      } else {
+        const encPct = Math.min(99, overallPct);
+        const bar = writer.isTTY ? `${makeProgressBar(encPct)} ` : "";
+        const elapsed = formatDurationMs(now - tStart);
+        const encLine = `  [BATCH ENCODE/MUX | ${states.length} scenes] ${bar}${String(encPct).padStart(3)}% (${encodedFrames}/${totalFrames}f enc | ${stage}) | ${elapsed}`;
+        if (writer.isTTY) {
+          if (encPct !== encodeLivePct) {
+            encodeLivePct = encPct;
+            writer.writeLive(encLine);
+          }
+        } else {
+          const bucket = Math.floor(encPct / 25);
+          if (bucket > encodeBucket && encPct >= 75) {
+            encodeBucket = bucket;
+            writer.commitLine(encLine);
+          }
+        }
+      }
+    },
+
+    finish({ aborted = false } = {}) {
+      if (finished) return;
+      finished = true;
+      if (aborted) {
+        writer.flushNewline();
+        return;
+      }
+      const elapsed = formatDurationMs(Date.now() - tStart);
+      if (isSinglePart) {
+        const st = states[0];
+        if (!st.doneCommitted) {
+          const bar = writer.isTTY ? `${makeProgressBar(100)} ` : "";
+          writer.commitLine(`  [${st.label}] ${bar}100% (${st.dur}/${st.dur}f) | ${elapsed}`);
+          st.doneCommitted = true;
+        }
+        return;
+      }
+
+      while (cursorIdx < states.length) {
+        const st = states[cursorIdx];
+        if (!st.doneCommitted) {
+          const bar = writer.isTTY ? `${makeProgressBar(100)} ` : "";
+          const batchRenderPct =
+            st.relEndCount >= totalFrames
+              ? 100
+              : Math.min(99, Math.floor((st.relEndCount / totalFrames) * 100));
+          writer.commitLine(
+            `  [${st.label}] ${bar}100% (${st.dur}/${st.dur}f) | Batch ${batchRenderPct}%`
+          );
+          st.doneCommitted = true;
+        }
+        cursorIdx += 1;
+      }
+      const bar = writer.isTTY ? `${makeProgressBar(100)} ` : "";
+      writer.commitLine(
+        `  [BATCH ENCODE/MUX | ${states.length} scenes] ${bar}100% (${totalFrames}/${totalFrames}f) | ${elapsed}`
+      );
+    },
+  };
+}
+
+/**
+ * Simple percentage reporter for standalone passes such as audio rendering.
+ */
+function createStageProgressReporter(label) {
+  const writer = createProgressWriter();
+  const tStart = Date.now();
+  let lastBucket = -1;
+  let lastPct = -1;
+  let finished = false;
+
+  return {
+    onProgress(p) {
+      if (finished) return;
+      const pct = Math.max(0, Math.min(99, Math.round(Number(p?.progress || 0) * 100)));
+      const bar = writer.isTTY ? `${makeProgressBar(pct)} ` : "";
+      const line = `  [${label}] ${bar}${String(pct).padStart(3)}%`;
+      if (writer.isTTY) {
+        if (pct !== lastPct) {
+          lastPct = pct;
+          writer.writeLive(line);
+        }
+      } else {
+        const bucket = pct === 0 ? 0 : Math.floor(pct / 25);
+        if (bucket > lastBucket) {
+          lastBucket = bucket;
+          writer.commitLine(line);
+        }
+      }
+    },
+    finish({ aborted = false } = {}) {
+      if (finished) return;
+      finished = true;
+      if (aborted) {
+        writer.flushNewline();
+        return;
+      }
+      const bar = writer.isTTY ? `${makeProgressBar(100)} ` : "";
+      writer.commitLine(`  [${label}] ${bar}100% | ${formatDurationMs(Date.now() - tStart)}`);
+    },
+  };
+}
+
+async function renderSinglePartWithProgress({
+  item,
+  totalScenes,
+  composition,
+  serveUrl,
+  browser,
+  renderOpts,
+  fullSpanAudio = false,
+  audioPath,
+}) {
+  const reporter = createSceneProgressReporter({
+    items: [item],
+    totalScenes,
+    batchStart: item.part.start,
+    batchEnd: item.part.end,
+  });
+  let ok = false;
+  try {
+    await renderMedia({
+      ...renderOpts,
+      composition,
+      serveUrl,
+      puppeteerInstance: browser,
+      outputLocation: item.segPath,
+      frameRange: [item.part.start, item.part.end],
+      muted: !fullSpanAudio,
+      separateAudioTo: fullSpanAudio ? audioPath : undefined,
+      forSeamlessAacConcatenation: fullSpanAudio ? true : undefined,
+      onProgress: (p) => reporter.onProgress(p),
+      overwrite: true,
+    });
+    ok = true;
+  } finally {
+    reporter.finish({ aborted: !ok });
+  }
+}
+
 /**
  * Render a contiguous batch of dirty parts in ONE Chromium pass, placing exact closed-GOP
  * IDR keyframes (`-bf 0 -sc_threshold 0 -force_key_frames`) at part boundaries,
@@ -222,6 +531,7 @@ function verifyExactSplitPart(ffprobeBin, segPath, expectedFrames) {
 async function renderDirtyBatch({
   batch,
   totalFrames,
+  totalScenes = null,
   fps,
   needAudio,
   audioPath,
@@ -245,17 +555,15 @@ async function renderDirtyBatch({
       console.log(
         `[RENDER PART] ${item.part.id} (Scene ${item.part.sceneId}: ${item.part.sceneName}, f${item.part.start}..${item.part.end})...`
       );
-      await renderMedia({
-        ...renderOpts,
+      await renderSinglePartWithProgress({
+        item,
+        totalScenes,
         composition,
         serveUrl,
-        puppeteerInstance: browser,
-        outputLocation: item.segPath,
-        frameRange: [item.part.start, item.part.end],
-        muted: !fullSpanAudio,
-        separateAudioTo: fullSpanAudio ? audioPath : undefined,
-        forSeamlessAacConcatenation: fullSpanAudio ? true : undefined,
-        overwrite: true,
+        browser,
+        renderOpts,
+        fullSpanAudio,
+        audioPath,
       });
       if (fullSpanAudio) audioDone = true;
       onPartDone(item);
@@ -279,30 +587,43 @@ async function renderDirtyBatch({
     `[BATCH RENDER] ${batch.length} contiguous parts (${batch[0].part.id}..${batch[batch.length - 1].part.id}, f${batchStart}..${batchEnd}, audio=${fullSpanAudio ? "piggyback" : "skip"})...`
   );
 
-  await renderMedia({
-    ...renderOpts,
-    composition,
-    serveUrl,
-    puppeteerInstance: browser,
-    outputLocation: tmpBatchPath,
-    frameRange: [batchStart, batchEnd],
-    muted: !fullSpanAudio,
-    separateAudioTo: fullSpanAudio ? audioPath : undefined,
-    forSeamlessAacConcatenation: fullSpanAudio ? true : undefined,
-    ffmpegOverride: ({ args }) => {
-      // Guard: only modify the H.264 video encode invocation
-      const isLibx264 = args.includes("libx264");
-      const isH264 = isLibx264 || args.some((a) => /h264/i.test(a));
-      if (!isH264) return args;
-      const next = [];
-      for (let i = 0; i < args.length - 1; i++) next.push(args[i]);
-      if (isLibx264) next.push("-sc_threshold", "0");
-      next.push("-bf", "0", "-force_key_frames", `expr:${relKeyExpr}`);
-      next.push(args[args.length - 1]);
-      return next;
-    },
-    overwrite: true,
+  const batchReporter = createSceneProgressReporter({
+    items: batch,
+    totalScenes,
+    batchStart,
+    batchEnd,
   });
+  let batchOk = false;
+  try {
+    await renderMedia({
+      ...renderOpts,
+      composition,
+      serveUrl,
+      puppeteerInstance: browser,
+      outputLocation: tmpBatchPath,
+      frameRange: [batchStart, batchEnd],
+      muted: !fullSpanAudio,
+      separateAudioTo: fullSpanAudio ? audioPath : undefined,
+      forSeamlessAacConcatenation: fullSpanAudio ? true : undefined,
+      onProgress: (p) => batchReporter.onProgress(p),
+      ffmpegOverride: ({ args }) => {
+        // Guard: only modify the H.264 video encode invocation
+        const isLibx264 = args.includes("libx264");
+        const isH264 = isLibx264 || args.some((a) => /h264/i.test(a));
+        if (!isH264) return args;
+        const next = [];
+        for (let i = 0; i < args.length - 1; i++) next.push(args[i]);
+        if (isLibx264) next.push("-sc_threshold", "0");
+        next.push("-bf", "0", "-force_key_frames", `expr:${relKeyExpr}`);
+        next.push(args[args.length - 1]);
+        return next;
+      },
+      overwrite: true,
+    });
+    batchOk = true;
+  } finally {
+    batchReporter.finish({ aborted: !batchOk });
+  }
 
   // Losslessly split the batch MP4 on exact closed-GOP IDR frames into part caches
   const fallbackItems = [];
@@ -345,15 +666,13 @@ async function renderDirtyBatch({
 
   if (fallbackItems.length > 0) {
     for (const item of fallbackItems) {
-      await renderMedia({
-        ...renderOpts,
+      await renderSinglePartWithProgress({
+        item,
+        totalScenes,
         composition,
         serveUrl,
-        puppeteerInstance: browser,
-        outputLocation: item.segPath,
-        frameRange: [item.part.start, item.part.end],
-        muted: true,
-        overwrite: true,
+        browser,
+        renderOpts,
       });
       onPartDone(item);
     }
@@ -403,6 +722,8 @@ async function renderQaFramesFast({
 
 module.exports = {
   computeHardwareRenderProfile,
+  createSceneProgressReporter,
+  createStageProgressReporter,
   resolveOptimizedBundle,
   groupContiguousBatches,
   renderDirtyBatch,
