@@ -276,6 +276,7 @@ def load_jobs(args: argparse.Namespace) -> list[ClipJob]:
         star_raw = ov.get("starBox")
         star_box = tuple(star_raw) if isinstance(star_raw, list) and len(star_raw) == 4 else None
 
+        default_crop = args.still_crop if is_image_path(src_path) else args.crop
         jobs.append(
             ClipJob(
                 src=src_path,
@@ -284,7 +285,7 @@ def load_jobs(args: argparse.Namespace) -> list[ClipJob]:
                 speed=float(ov.get("speed", args.speed)),
                 trim_start=float(ov.get("trimStart", args.trim_start)),
                 trim_end=float(ov.get("trimEnd", args.trim_end)),
-                crop_mode=str(ov.get("crop", args.crop)),
+                crop_mode=str(ov.get("crop", default_crop)),
                 min_out_sec=min_out_sec,
                 star_box=star_box,  # type: ignore[arg-type]
             )
@@ -500,7 +501,8 @@ def main() -> None:
     parser.add_argument("--speed", type=float, default=1.15, help="Default retention playback multiplier")
     parser.add_argument("--trim-start", type=float, default=0.45, help="Trim initial slow AI ramp-up sec")
     parser.add_argument("--trim-end", type=float, default=0.25, help="Trim trailing pad sec")
-    parser.add_argument("--crop", default="veo", help="Crop mode: veo | none | W:H:X:Y")
+    parser.add_argument("--crop", default="veo", help="Video crop mode: veo | clean-star | none | W:H:X:Y")
+    parser.add_argument("--still-crop", default="clean-star", help="Still image crop mode (default clean-star)")
     parser.add_argument("--timeline", default=None, help="Optional timeline JSON with per-clip overrides")
     parser.add_argument("--raw-dir", default=None, help="Override raw input directory")
     parser.add_argument("--out-dir", default=None, help="Override prepared clip output directory")

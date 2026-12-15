@@ -72,6 +72,9 @@ import caughtLieTimeline from "./data/caught_lie_timeline.json";
 import { ZeigarnikEffectShort } from "./scenes/zeigarnik-effect/ZeigarnikEffectShort";
 import { ZeigarnikEffectThumb } from "./scenes/zeigarnik-effect/ZeigarnikEffectThumb";
 import zeigarnikEffectTimeline from "./data/zeigarnik_effect_timeline.json";
+import { JyadaSafaiMatDoShort } from "./scenes/jyada-safai-mat-do/JyadaSafaiMatDoShort";
+import { JyadaSafaiMatDoThumb } from "./scenes/jyada-safai-mat-do/JyadaSafaiMatDoThumb";
+import jyadaSafaiMatDoTimeline from "./data/jyada_safai_mat_do_timeline.json";
 // __AUTO_EPISODE_IMPORTS__
 
 export const RemotionRoot: React.FC = () => {
@@ -84,6 +87,21 @@ export const RemotionRoot: React.FC = () => {
   return (
     <>
       {/* __AUTO_EPISODES__ */}
+      {/* --- Dark Psychology: Jyada Safai Mat Do / Stop Over-Explaining (1080x1920, 30fps) --- */}
+      <Composition
+        id="JyadaSafaiMatDoShort"
+        component={JyadaSafaiMatDoShort}
+        durationInFrames={jyadaSafaiMatDoTimeline.totalFrames}
+        fps={jyadaSafaiMatDoTimeline.fps}
+        width={1080}
+        height={1920}
+      />
+      <Still
+        id="JyadaSafaiMatDoThumb"
+        component={JyadaSafaiMatDoThumb}
+        width={1080}
+        height={1920}
+      />
       {/* --- Dark Psychology: Zeigarnik Effect / Unfinished Loop (1080x1920, 30fps) --- */}
       <Composition
         id="ZeigarnikEffectShort"

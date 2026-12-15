@@ -1,0 +1,73 @@
+{
+  "slug": "jyada-safai-mat-do",
+  "fps": 30,
+  "totalFrames": 501,
+  "compositionId": "JyadaSafaiMatDoShort",
+  "thumbId": "JyadaSafaiMatDoThumb",
+  "outFile": "jyada_safai_mat_do_short.mp4",
+  "scenes": [
+    {
+      "id": 1,
+      "name": "Scene01",
+      "clip": "jyada-safai-mat-do/clips/01_hook_red_threads.mp4",
+      "start": 0,
+      "end": 99
+    },
+    {
+      "id": 2,
+      "name": "Scene02",
+      "clip": "jyada-safai-mat-do/clips/02_two_assumptions.png",
+      "start": 100,
+      "end": 182
+    },
+    {
+      "id": 3,
+      "name": "Scene03",
+      "clip": "jyada-safai-mat-do/clips/03_guilt_or_permission.png",
+      "start": 183,
+      "end": 244
+    },
+    {
+      "id": 4,
+      "name": "Scene04",
+      "clip": "jyada-safai-mat-do/clips/04_overexplaining_trap.png",
+      "start": 245,
+      "end": 291
+    },
+    {
+      "id": 5,
+      "name": "Scene05",
+      "clip": "jyada-safai-mat-do/clips/05_cut_the_excuses.mp4",
+      "start": 292,
+      "end": 348
+    },
+    {
+      "id": 6,
+      "name": "Scene06",
+      "clip": "jyada-safai-mat-do/clips/06_calm_boundary.png",
+      "start": 349,
+      "end": 403
+    },
+    {
+      "id": 7,
+      "name": "Scene07",
+      "clip": "jyada-safai-mat-do/clips/07_go_silent.mp4",
+      "start": 404,
+      "end": 422
+    },
+    {
+      "id": 8,
+      "name": "Scene08",
+      "clip": "jyada-safai-mat-do/clips/08_power_in_stillness.png",
+      "start": 423,
+      "end": 478
+    },
+    {
+      "id": 9,
+      "name": "Scene09",
+      "clip": "jyada-safai-mat-do/clips/09_loop_snap_back.mp4",
+      "start": 479,
+      "end": 500
+    }
+  ]
+}

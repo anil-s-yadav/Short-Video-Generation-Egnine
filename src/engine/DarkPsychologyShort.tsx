@@ -127,6 +127,7 @@ export interface DarkSceneSpec {
   zoomRange?: {
     fromScale: number;
     toScale: number;
+    startFrame?: number;
     durationFrames?: number;
     easing?: "out" | "inOut" | "linear";
   };
@@ -510,7 +511,8 @@ export const DarkPsychologyScene: React.FC<{ scene: DarkSceneSpec; overlayOnly?:
   const activeStep = [...steps].reverse().find((s) => frame >= s.atFrame) ?? null;
   let videoScale = activeStep ? activeStep.scale ?? 1.10 : scene.baseScale ?? 1.0;
   if (scene.zoomRange) {
-    const zDur = Math.max(1, scene.zoomRange.durationFrames ?? scene.durationFrames);
+    const zStart = scene.zoomRange.startFrame ?? 0;
+    const zDur = Math.max(1, scene.zoomRange.durationFrames ?? scene.durationFrames - zStart);
     const easeFn =
       scene.zoomRange.easing === "linear"
         ? Easing.linear
@@ -519,7 +521,7 @@ export const DarkPsychologyScene: React.FC<{ scene: DarkSceneSpec; overlayOnly?:
         : Easing.out(Easing.cubic);
     videoScale = interpolate(
       frame,
-      [0, zDur],
+      [zStart, zStart + zDur],
       [scene.zoomRange.fromScale, scene.zoomRange.toScale],
       { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: easeFn }
     );
