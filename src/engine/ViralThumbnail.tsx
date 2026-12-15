@@ -65,6 +65,8 @@ export interface ViralThumbnailProps {
   bottomHook?: string;
   /** Enforce YouTube Shorts Shelf & Home-Screen safe zones (default true) */
   feedSafe?: boolean;
+  /** Keep ONLY the single Hindi headline line and strip stampText / spotlight.label clutter (default true) */
+  singleHeadlineOnly?: boolean;
 
   /** Optional glowing circular target reticle around focal prop */
   spotlight?: ThumbSpotlight;
@@ -129,6 +131,7 @@ export const ViralThumbnail: React.FC<ViralThumbnailProps> = ({
   stampText,
   bottomHook,
   feedSafe = true,
+  singleHeadlineOnly = true,
   spotlight,
   arrow,
   displayFont = `${devanagariThumbFont}, ${montserratFont}, sans-serif`,
@@ -137,8 +140,10 @@ export const ViralThumbnail: React.FC<ViralThumbnailProps> = ({
   bottomOffsetPx = 188,
 }) => {
   const effectiveTopOffset = feedSafe ? Math.max(236, topOffsetPx) : topOffsetPx;
-  const showTopBadge = !feedSafe && Boolean(liveBadge);
-  const showBottomHook = !feedSafe && Boolean(bottomHook);
+  const showTopBadge = !feedSafe && !singleHeadlineOnly && Boolean(liveBadge);
+  const showBottomHook = !feedSafe && !singleHeadlineOnly && Boolean(bottomHook);
+  const showStamp = !singleHeadlineOnly && Boolean(stampText);
+  const showSpotlightLabel = !singleHeadlineOnly && Boolean(spotlight?.label);
   const safeSpotlightY = feedSafe && spotlight ? Math.min(1260, Math.max(520, spotlight.y)) : spotlight?.y ?? 880;
   const mediaStyle: React.CSSProperties = {
     position: "absolute",
@@ -284,7 +289,7 @@ export const ViralThumbnail: React.FC<ViralThumbnailProps> = ({
         </svg>
       )}
 
-      {spotlight?.label && (
+      {showSpotlightLabel && spotlight?.label && (
         <div
           style={{
             position: "absolute",
@@ -384,7 +389,7 @@ export const ViralThumbnail: React.FC<ViralThumbnailProps> = ({
           {renderHighlightedHeadline(headline, headlineAccent, highlightColor)}
         </div>
 
-        {stampText && (
+        {showStamp && (
           <div
             style={{
               transform: "rotate(-2.8deg)",

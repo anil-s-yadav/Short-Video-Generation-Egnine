@@ -345,8 +345,7 @@ export const ${pascal}Thumb: React.FC = () => {
       // clipStartFrom={20}
       headline="${title}"
       headlineFontSize={96}
-      stampText="🚫 सच जान लो!"
-      spotlight={{ x: 540, y: 920, radius: 120, color: "#FACC15", label: "LOOK HERE!" }}
+      spotlight={{ x: 540, y: 920, radius: 120, color: "#FACC15" }}
       arrow={{ x1: 860, y1: 1220, cx: 780, cy: 1060, x2: 650, y2: 960, color: "#FF2D20" }}
       accentColor="#FF2D20"
       highlightColor="#FACC15"

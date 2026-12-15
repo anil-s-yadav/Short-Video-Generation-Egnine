@@ -53,10 +53,10 @@ Every render goes through `scripts/smart-render.js` + `scripts/lib/chunk-cache-e
 - **When editing timelines (`src/data/*.json` or `episode.config.json`):** Keep `episode.config.json` updated cleanly with exact scene `[start, end]` frame ranges, and put per-scene captions/cues inside `src/data/<slug>_timeline.json` so editing text/cues in one part leaves all other cached parts intact.
 
 ## 6. High-CTR YouTube Home-Screen Safe Thumbnail Standard (`src/engine/ViralThumbnail.tsx`)
-Every episode thumbnail (`*Thumb.tsx` + `ShortThumbnail.tsx`) MUST use `<ViralThumbnail />` (`feedSafe` enabled by default) designed cleanly for BOTH the 9:16 player AND YouTube's cropped Home-screen Shorts shelf:
-- **Zero top pill & zero bottom text behind YouTube's Title:** Do NOT render rounded top `liveBadge` pills (chopped by shelf crop / overlaps `New` & `...`) and NEVER place `bottomHook`, badges, or labels in the bottom **`28%` (`y >= 1380px`)** where YouTube renders its white 2-line video title on mobile Home cards.
-- **Shelf-Safe Headline Band (`topOffsetPx ~ 248px`, `y = 245px..480px`, `left/right = 64px`):** Use **1 crisp `2–4` word `headline`** (`headlineAccent` in `#FACC15`/`#FF2D20`, `16px` stroke) + at most **1 compact slanted `stampText`** (`<= 3` words)—minimal text, zero stacked banner clutter, and never covering human eyes.
-- **Mid-Frame Focal Direction (`y = 520px..1300px`):** Place the dashed `spotlight` reticle and curved neon `arrow` strictly inside `y = 520..1280px` pointing at the key visual prop, over a subtle dark lower gradient so YouTube's white feed title reads cleanly.
+Every episode thumbnail (`*Thumb.tsx` + `ShortThumbnail.tsx`) MUST use `<ViralThumbnail />` (`feedSafe` and `singleHeadlineOnly` enabled by default) designed cleanly for BOTH the 9:16 player AND YouTube's cropped Home-screen Shorts shelf:
+- **Zero extra text lines / badges / bottom clutter:** Render ONLY the **1 Hindi headline** (`singleHeadlineOnly=true` strips `stampText`, `spotlight.label`, top `liveBadge`, and `bottomHook` automatically so nothing collides with YouTube's top chrome or bottom white 2-line video title at `y >= 1380px`).
+- **Shelf-Safe Single Hindi Headline (`topOffsetPx ~ 248px`, `left/right = 64px`):** Use **1 crisp `2–4` word Hindi `headline`** (`headlineAccent` in `#FACC15`/`#FF2D20`, `16px` stroke) — minimal text, zero extra pills or English sub-banners, and never covering human eyes.
+- **Mid-Frame Focal Direction (`y = 520px..1300px`):** Place the dashed `spotlight` reticle (no text `label`) and curved neon `arrow` strictly inside `y = 520..1280px` pointing at the key visual prop, over a subtle dark lower gradient so YouTube's white feed title reads cleanly.
 
 ## 7. Response Style After Completion
 - Keep final completion responses concise: show only essential info (resolution/fps/duration/commit) + clickable links to the final video and thumbnail.

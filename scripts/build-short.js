@@ -161,8 +161,7 @@ export const ${pascal}Thumb: React.FC = () => {
       highlightColor="#FFD700"
       headline="${headline}"
       headlineFontSize={96}
-      stampText="🚫 सच जान लो!"
-      spotlight={{ x: 540, y: 880, radius: 120, color: "#FFD700", label: "SECRET!" }}
+      spotlight={{ x: 540, y: 880, radius: 120, color: "#FFD700" }}
       arrow={{ x1: 900, y1: 1220, cx: 780, cy: 1080, x2: 645, y2: 940, color: "#FF2A2A", strokeWidth: 14 }}
       displayFont={PSYCH_HINDI_FONT}
       uiFont={PSYCH_UI_FONT}
