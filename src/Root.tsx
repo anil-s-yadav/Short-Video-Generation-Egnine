@@ -75,6 +75,9 @@ import zeigarnikEffectTimeline from "./data/zeigarnik_effect_timeline.json";
 import { JyadaSafaiMatDoShort } from "./scenes/jyada-safai-mat-do/JyadaSafaiMatDoShort";
 import { JyadaSafaiMatDoThumb } from "./scenes/jyada-safai-mat-do/JyadaSafaiMatDoThumb";
 import jyadaSafaiMatDoTimeline from "./data/jyada_safai_mat_do_timeline.json";
+import { HaloEffectShort } from "./scenes/halo-effect/HaloEffectShort";
+import { HaloEffectThumb } from "./scenes/halo-effect/HaloEffectThumb";
+import haloEffectTimeline from "./data/halo_effect_timeline.json";
 // __AUTO_EPISODE_IMPORTS__
 
 export const RemotionRoot: React.FC = () => {
@@ -87,6 +90,21 @@ export const RemotionRoot: React.FC = () => {
   return (
     <>
       {/* __AUTO_EPISODES__ */}
+      {/* --- Dark Psychology: Halo Effect / Hidden Red Flags (1080x1920, 30fps) --- */}
+      <Composition
+        id="HaloEffectShort"
+        component={HaloEffectShort}
+        durationInFrames={haloEffectTimeline.totalFrames}
+        fps={haloEffectTimeline.fps}
+        width={1080}
+        height={1920}
+      />
+      <Still
+        id="HaloEffectThumb"
+        component={HaloEffectThumb}
+        width={1080}
+        height={1920}
+      />
       {/* --- Dark Psychology: Jyada Safai Mat Do / Stop Over-Explaining (1080x1920, 30fps) --- */}
       <Composition
         id="JyadaSafaiMatDoShort"

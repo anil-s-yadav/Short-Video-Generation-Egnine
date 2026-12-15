@@ -1,0 +1,73 @@
+{
+  "slug": "halo-effect",
+  "fps": 30,
+  "totalFrames": 734,
+  "compositionId": "HaloEffectShort",
+  "thumbId": "HaloEffectThumb",
+  "outFile": "halo_effect_short.mp4",
+  "scenes": [
+    {
+      "id": 1,
+      "name": "Scene01",
+      "clip": "halo-effect/clips/01_hook_halo_and_chains.mp4",
+      "start": 0,
+      "end": 146
+    },
+    {
+      "id": 2,
+      "name": "Scene02",
+      "clip": "halo-effect/clips/02_blinded_no_doubt.png",
+      "start": 147,
+      "end": 198
+    },
+    {
+      "id": 3,
+      "name": "Scene03",
+      "clip": "halo-effect/clips/03_halo_effect_ring.png",
+      "start": 199,
+      "end": 259
+    },
+    {
+      "id": 4,
+      "name": "Scene04",
+      "clip": "halo-effect/clips/04_calm_voice_waves.mp4",
+      "start": 260,
+      "end": 337
+    },
+    {
+      "id": 5,
+      "name": "Scene05",
+      "clip": "halo-effect/clips/05_brain_shortcut.png",
+      "start": 338,
+      "end": 397
+    },
+    {
+      "id": 6,
+      "name": "Scene06",
+      "clip": "halo-effect/clips/06_false_safety_shield.png",
+      "start": 398,
+      "end": 492
+    },
+    {
+      "id": 7,
+      "name": "Scene07",
+      "clip": "halo-effect/clips/07_hidden_red_flags.mp4",
+      "start": 493,
+      "end": 588
+    },
+    {
+      "id": 8,
+      "name": "Scene08",
+      "clip": "halo-effect/clips/08_trust_actions_gold.mp4",
+      "start": 589,
+      "end": 678
+    },
+    {
+      "id": 9,
+      "name": "Scene09",
+      "clip": "halo-effect/clips/09_loop_snap_halo.mp4",
+      "start": 679,
+      "end": 733
+    }
+  ]
+}
