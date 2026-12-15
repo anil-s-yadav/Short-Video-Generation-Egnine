@@ -3,6 +3,7 @@ import {
   AbsoluteFill,
   Audio,
   Easing,
+  Img,
   OffthreadVideo,
   Sequence,
   interpolate,
@@ -123,6 +124,12 @@ export interface DarkSceneSpec {
   sfx?: DarkSfxCue[];
   punchCut?: DarkPunchCutSpec;
   punchSteps?: DarkPunchCutSpec[];
+  zoomRange?: {
+    fromScale: number;
+    toScale: number;
+    durationFrames?: number;
+    easing?: "out" | "inOut" | "linear";
+  };
   glitchAtFrames?: number[];
   overlays?: DarkOverlayItem[];
 }
@@ -501,7 +508,22 @@ export const DarkPsychologyScene: React.FC<{ scene: DarkSceneSpec; overlayOnly?:
       ? [scene.punchCut]
       : [];
   const activeStep = [...steps].reverse().find((s) => frame >= s.atFrame) ?? null;
-  const videoScale = activeStep ? activeStep.scale ?? 1.10 : scene.baseScale ?? 1.0;
+  let videoScale = activeStep ? activeStep.scale ?? 1.10 : scene.baseScale ?? 1.0;
+  if (scene.zoomRange) {
+    const zDur = Math.max(1, scene.zoomRange.durationFrames ?? scene.durationFrames);
+    const easeFn =
+      scene.zoomRange.easing === "linear"
+        ? Easing.linear
+        : scene.zoomRange.easing === "inOut"
+        ? Easing.inOut(Easing.cubic)
+        : Easing.out(Easing.cubic);
+    videoScale = interpolate(
+      frame,
+      [0, zDur],
+      [scene.zoomRange.fromScale, scene.zoomRange.toScale],
+      { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: easeFn }
+    );
+  }
 
   let shakeX = 0;
   let shakeY = 0;
@@ -521,6 +543,7 @@ export const DarkPsychologyScene: React.FC<{ scene: DarkSceneSpec; overlayOnly?:
     shakeY = pair[1];
   }
 
+  const isStillImage = Boolean(scene.clip && /\.(png|jpe?g|webp)$/i.test(scene.clip));
   let videoEl: React.ReactNode = overlayOnly || !scene.clip ? null : (
     <AbsoluteFill
       style={{
@@ -528,11 +551,18 @@ export const DarkPsychologyScene: React.FC<{ scene: DarkSceneSpec; overlayOnly?:
         transformOrigin: `${activeStep?.originX ?? scene.originX ?? "center"} ${activeStep?.originY ?? scene.originY ?? "38%"}`,
       }}
     >
-      <OffthreadVideo
-        src={staticFile(scene.clip)}
-        muted
-        style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center center" }}
-      />
+      {isStillImage ? (
+        <Img
+          src={staticFile(scene.clip)}
+          style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center center" }}
+        />
+      ) : (
+        <OffthreadVideo
+          src={staticFile(scene.clip)}
+          muted
+          style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center center" }}
+        />
+      )}
     </AbsoluteFill>
   );
 

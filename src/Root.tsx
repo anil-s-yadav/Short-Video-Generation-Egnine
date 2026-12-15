@@ -69,6 +69,9 @@ import {
 import { CaughtLieShort } from "./scenes/caught-lie/CaughtLieShort";
 import { CaughtLieThumb } from "./scenes/caught-lie/CaughtLieThumb";
 import caughtLieTimeline from "./data/caught_lie_timeline.json";
+import { ZeigarnikEffectShort } from "./scenes/zeigarnik-effect/ZeigarnikEffectShort";
+import { ZeigarnikEffectThumb } from "./scenes/zeigarnik-effect/ZeigarnikEffectThumb";
+import zeigarnikEffectTimeline from "./data/zeigarnik_effect_timeline.json";
 // __AUTO_EPISODE_IMPORTS__
 
 export const RemotionRoot: React.FC = () => {
@@ -81,6 +84,21 @@ export const RemotionRoot: React.FC = () => {
   return (
     <>
       {/* __AUTO_EPISODES__ */}
+      {/* --- Dark Psychology: Zeigarnik Effect / Unfinished Loop (1080x1920, 30fps) --- */}
+      <Composition
+        id="ZeigarnikEffectShort"
+        component={ZeigarnikEffectShort}
+        durationInFrames={zeigarnikEffectTimeline.totalFrames}
+        fps={zeigarnikEffectTimeline.fps}
+        width={1080}
+        height={1920}
+      />
+      <Still
+        id="ZeigarnikEffectThumb"
+        component={ZeigarnikEffectThumb}
+        width={1080}
+        height={1920}
+      />
       {/* --- Dark Psychology: Catching Lies / Cognitive Load (1080x1920, 30fps) --- */}
       <Composition
         id="CaughtLieShort"

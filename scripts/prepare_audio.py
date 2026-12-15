@@ -133,6 +133,21 @@ def parse_script_sentences(script_path: Path) -> list[dict[str, Any]]:
     return parsed
 
 
+def build_atempo_chain(speed: float) -> str:
+    """Build FFmpeg atempo filter chain supporting any multiplier cleanly with preserved pitch."""
+    filters: list[str] = []
+    rem = float(speed)
+    while rem > 2.0:
+        filters.append("atempo=2.0")
+        rem /= 2.0
+    while rem < 0.5:
+        filters.append("atempo=0.5")
+        rem /= 0.5
+    if abs(rem - 1.0) > 1e-4:
+        filters.append(f"atempo={rem:.5f}")
+    return ",".join(filters) if filters else "anull"
+
+
 def detect_speech_spans_and_tighten(
     raw_vo: Path,
     out_wav: Path,
@@ -140,36 +155,70 @@ def detect_speech_spans_and_tighten(
     max_pause: float,
     target_pause: float,
     noise_db: float,
+    speed: float = 1.0,
+    head_pad_ms: float = 15.0,
+    tail_pad_ms: float = 15.0,
 ) -> float:
-    """Trim >max_pause silences to target_pause, hard-cut leading/trailing dead air (0ms loop), and normalize to -14 LUFS."""
+    """Apply optional pitch-safe speedup, trim >max_pause silences, cut head/tail gaps cleanly, and normalize to -14 LUFS."""
     import av
 
-    with av.open(str(raw_vo)) as c:
+    src_to_decode = raw_vo
+    tmp_tempo = out_wav.with_suffix(".tempo.wav")
+    out_wav.parent.mkdir(parents=True, exist_ok=True)
+    if abs(speed - 1.0) > 1e-4:
+        if not ffmpeg_bin:
+            raise RuntimeError("FFmpeg is required for pitch-preserving --speed audio adjustment.")
+        subprocess.run(
+            [
+                ffmpeg_bin,
+                "-y",
+                "-v",
+                "error",
+                "-i",
+                str(raw_vo),
+                "-af",
+                build_atempo_chain(speed),
+                "-ar",
+                "44100",
+                "-ac",
+                "1",
+                str(tmp_tempo),
+            ],
+            check=True,
+        )
+        src_to_decode = tmp_tempo
+
+    with av.open(str(src_to_decode)) as c:
         resampler = av.AudioResampler(format="flt", layout="mono", rate=44100)
         chunks = [resampler.resample(fr)[0].to_ndarray().reshape(-1) for fr in c.decode(audio=0)]
+    tmp_tempo.unlink(missing_ok=True)
     pcm = np.concatenate(chunks).astype(np.float32)
     sr = 44100
 
-    # Fast 10ms RMS scan for active speech windows
-    win = int(sr * 0.01)
+    # 5ms RMS scan for accurate speech pauses and outer consonant edges
+    win = int(sr * 0.005)
     n_win = len(pcm) // win
     rms = np.sqrt(np.mean(pcm[: n_win * win].reshape(n_win, win) ** 2, axis=1) + 1e-12)
     thresh = 10 ** (noise_db / 20.0)
+    edge_thresh = 10 ** ((noise_db - 4.0) / 20.0)
     active = rms > thresh
+    edge_active = rms > edge_thresh
 
-    # Find contiguous silence runs > max_pause
     keep_segments: list[np.ndarray] = []
-    first_speech = int(np.argmax(active)) if np.any(active) else 0
-    last_speech = int(n_win - 1 - np.argmax(active[::-1])) if np.any(active) else n_win - 1
-    head_samp = max(0, first_speech * win - int(0.015 * sr))
-    tail_samp = min(len(pcm), (last_speech + 1) * win + int(0.015 * sr))
+    first_edge = int(np.argmax(edge_active)) if np.any(edge_active) else 0
+    last_edge = int(n_win - 1 - np.argmax(edge_active[::-1])) if np.any(edge_active) else n_win - 1
+    first_speech = int(np.argmax(active)) if np.any(active) else first_edge
+    last_speech = int(n_win - 1 - np.argmax(active[::-1])) if np.any(active) else last_edge
+
+    head_samp = max(0, first_edge * win - int((head_pad_ms / 1000.0) * sr))
+    tail_samp = min(len(pcm), (last_edge + 1) * win + int((tail_pad_ms / 1000.0) * sr))
 
     # Split internal silence gaps exceeding max_pause down to target_pause
     cur = head_samp
     i = first_speech
-    min_gap_win = int(round(max_pause / 0.01))
+    min_gap_win = int(round(max_pause / 0.005))
     keep_gap_samp = int(round(target_pause * sr))
-    fade_samp = int(0.004 * sr)
+    fade_samp = int(0.003 * sr)
 
     while i <= last_speech:
         if not active[i]:
@@ -196,9 +245,12 @@ def detect_speech_spans_and_tighten(
         keep_segments.append(seg)
 
     tightened = np.concatenate(keep_segments) if keep_segments else pcm[head_samp:tail_samp]
+    # Micro 2ms loop edge taper prevents click without introducing any silent gap
+    edge_taper = min(int(0.002 * sr), max(1, len(tightened) // 20))
+    if len(tightened) > edge_taper * 4:
+        tightened[:edge_taper] *= np.linspace(0.0, 1.0, edge_taper, dtype=np.float32)
+        tightened[-edge_taper:] *= np.linspace(1.0, 0.0, edge_taper, dtype=np.float32)
 
-    # Write temporary WAV then normalize via FFmpeg if full FFmpeg exists, else soft-limit Peak -1dB / ~ -14 LUFS gain
-    out_wav.parent.mkdir(parents=True, exist_ok=True)
     tmp_wav = out_wav.with_suffix(".pre_norm.wav")
     pcm16 = np.clip(tightened * 32767.0, -32768, 32767).astype(np.int16)
     with wave.open(str(tmp_wav), "wb") as wf:
@@ -455,8 +507,11 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Universal Audio Tightener & script.txt Whisper Aligner")
     parser.add_argument("slug", help="Episode slug (kebab-case)")
     parser.add_argument("--fps", type=int, default=30, help="Target FPS (default 30)")
+    parser.add_argument("--speed", type=float, default=1.0, help="Pitch-safe audio speed multiplier (e.g. 1.2)")
     parser.add_argument("--max-pause", type=float, default=0.12, help="Tighten pauses longer than this (sec)")
     parser.add_argument("--target-pause", type=float, default=0.08, help="Target shortened pause duration (sec)")
+    parser.add_argument("--head-pad-ms", type=float, default=15.0, help="Leading silence pad in ms (0 for zero-gap loop)")
+    parser.add_argument("--tail-pad-ms", type=float, default=15.0, help="Trailing silence pad in ms (0 for zero-gap loop)")
     parser.add_argument("--noise-db", type=float, default=-34.0, help="Silence RMS threshold in dBFS")
     parser.add_argument("--model", default="auto", help="Whisper model (auto -> 'base' with script.txt else 'small')")
     parser.add_argument("--script", default=None, help="Optional override path to script.txt")
@@ -473,7 +528,17 @@ def main() -> None:
     out_wav = Path(args.out_wav) if args.out_wav else (ROOT / "public" / slug / "vo_master.wav")
     ffmpeg_bin, _ = find_full_ffmpeg()
 
-    total_dur = detect_speech_spans_and_tighten(raw_vo, out_wav, ffmpeg_bin, args.max_pause, args.target_pause, args.noise_db)
+    total_dur = detect_speech_spans_and_tighten(
+        raw_vo,
+        out_wav,
+        ffmpeg_bin,
+        args.max_pause,
+        args.target_pause,
+        args.noise_db,
+        speed=args.speed,
+        head_pad_ms=args.head_pad_ms,
+        tail_pad_ms=args.tail_pad_ms,
+    )
     total_frames = max(1, int(round(total_dur * fps)))
 
     has_script = script_path is not None
@@ -498,9 +563,17 @@ def main() -> None:
     aligned = dp_align_words(script_tokens, whisper_words, total_dur)
     captions = chunk_captions(aligned, fps=fps)
 
-    # Derive contiguous frame windows for each sentence / clip 1..N
+    # Derive contiguous frame windows for each sentence / clip+still 1..N
     clip_dir = Path(args.clips_dir) if args.clips_dir else (ROOT / "public" / slug / "clips")
-    raw_clips = sorted(clip_dir.glob("*.mp4")) if clip_dir.exists() else []
+    raw_clips = (
+        sorted(
+            p
+            for p in clip_dir.iterdir()
+            if p.is_file() and p.suffix.lower() in {".mp4", ".png", ".jpg", ".jpeg", ".webp"}
+        )
+        if clip_dir.exists()
+        else []
+    )
     scenes: list[dict[str, Any]] = []
     n_scenes = max(1, len(sentences))
     cur_start = 0

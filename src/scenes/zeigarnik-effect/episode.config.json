@@ -1,0 +1,101 @@
+{
+  "slug": "zeigarnik-effect",
+  "fps": 30,
+  "totalFrames": 1159,
+  "compositionId": "ZeigarnikEffectShort",
+  "thumbId": "ZeigarnikEffectThumb",
+  "outFile": "zeigarnik_effect_short.mp4",
+  "scenes": [
+    {
+      "id": 1,
+      "name": "Scene01",
+      "clip": "zeigarnik-effect/clips/01_hook_missing_piece.mp4",
+      "start": 0,
+      "end": 90
+    },
+    {
+      "id": 2,
+      "name": "Scene02",
+      "clip": "zeigarnik-effect/clips/02_clear_vs_ghosted.mp4",
+      "start": 91,
+      "end": 247
+    },
+    {
+      "id": 3,
+      "name": "Scene03",
+      "clip": "zeigarnik-effect/clips/03_not_special_shatter.png",
+      "start": 248,
+      "end": 307
+    },
+    {
+      "id": 4,
+      "name": "Scene04",
+      "clip": "zeigarnik-effect/clips/04_zeigarnik_effect_ring.mp4",
+      "start": 308,
+      "end": 371
+    },
+    {
+      "id": 5,
+      "name": "Scene05",
+      "clip": "zeigarnik-effect/clips/05_waiter_unfinished_order.mp4",
+      "start": 372,
+      "end": 504
+    },
+    {
+      "id": 6,
+      "name": "Scene06",
+      "clip": "zeigarnik-effect/clips/06_finished_story_deleted.mp4",
+      "start": 505,
+      "end": 619
+    },
+    {
+      "id": 7,
+      "name": "Scene07",
+      "clip": "zeigarnik-effect/clips/07_missing_shard_stuck.mp4",
+      "start": 620,
+      "end": 682
+    },
+    {
+      "id": 8,
+      "name": "Scene08",
+      "clip": "zeigarnik-effect/clips/08_your_mistake_spotlight.png",
+      "start": 683,
+      "end": 739
+    },
+    {
+      "id": 9,
+      "name": "Scene09",
+      "clip": "zeigarnik-effect/clips/09_open_entire_book.mp4",
+      "start": 740,
+      "end": 823
+    },
+    {
+      "id": 10,
+      "name": "Scene10",
+      "clip": "zeigarnik-effect/clips/10_empty_palms_feeling.png",
+      "start": 824,
+      "end": 860
+    },
+    {
+      "id": 11,
+      "name": "Scene11",
+      "clip": "zeigarnik-effect/clips/11_closure_bored_walkaway.mp4",
+      "start": 861,
+      "end": 1028
+    },
+    {
+      "id": 12,
+      "name": "Scene12",
+      "clip": "zeigarnik-effect/clips/12_leave_some_mystery.mp4",
+      "start": 1029,
+      "end": 1126
+    },
+    {
+      "id": 13,
+      "name": "Scene13",
+      "clip": "zeigarnik-effect/clips/13_open_loop_snap.mp4",
+      "start": 1127,
+      "end": 1158
+    }
+  ]
+}

@@ -206,13 +206,22 @@ class ClipJob:
     star_box: tuple[int, int, int, int] | None
 
 
-def normalize_clip_out_name(raw_name: str) -> str:
-    """Turn '01_hook_reverse_pull_3c4366a5_1080p.mp4' -> '01_hook_reverse_pull.mp4' cleanly."""
+IMAGE_EXTS = {".png", ".jpg", ".jpeg", ".webp"}
+
+
+def is_image_path(p: Path) -> bool:
+    return p.suffix.lower() in IMAGE_EXTS
+
+
+def normalize_clip_out_name(raw_name: str, src_path: Path | None = None) -> str:
+    """Turn '01_hook_reverse_pull_3c4366a5_1080p.mp4' -> '01_hook_reverse_pull.mp4' (or '.png' for stills)."""
     stem = Path(raw_name).stem
     stem = re.sub(r"_[0-9a-f]{6,10}(?:_1080p)?$", "", stem, flags=re.IGNORECASE)
     stem = re.sub(r"_1080p$", "", stem, flags=re.IGNORECASE)
+    stem = re.sub(r"\s*\(\d+\)$", "", stem)
     stem = re.sub(r"[^a-zA-Z0-9_-]+", "_", stem).strip("_")
-    return f"{stem}.mp4"
+    out_ext = ".png" if (src_path and is_image_path(src_path)) else ".mp4"
+    return f"{stem}{out_ext}"
 
 
 def load_jobs(args: argparse.Namespace) -> list[ClipJob]:
@@ -221,22 +230,26 @@ def load_jobs(args: argparse.Namespace) -> list[ClipJob]:
     pub_clips = Path(args.out_dir) if args.out_dir else (ROOT / "public" / slug / "clips")
     pub_clips.mkdir(parents=True, exist_ok=True)
 
-    # Check raw-assets/<slug>/ (or fallback raw-assets/<slug>/clips/)
+    # Check raw-assets/<slug>/ (or fallback raw-assets/<slug>/clips/) for videos + still images
+    allowed_exts = {".mp4"} | IMAGE_EXTS
     src_candidates: list[Path] = []
     for folder in (raw_dir, raw_dir / "clips"):
         if folder.exists():
             src_candidates.extend(
                 sorted(
                     p
-                    for p in folder.glob("*.mp4")
-                    if not p.name.startswith("_") and ".tmp" not in p.name
+                    for p in folder.iterdir()
+                    if p.is_file()
+                    and p.suffix.lower() in allowed_exts
+                    and not p.name.startswith("_")
+                    and ".tmp" not in p.name
                 )
             )
             if src_candidates:
                 break
 
     if not src_candidates:
-        raise FileNotFoundError(f"No raw .mp4 clips found under {raw_dir}")
+        raise FileNotFoundError(f"No raw .mp4 clips or image stills found under {raw_dir}")
 
     timeline_path = Path(args.timeline) if args.timeline else (ROOT / "src" / "data" / f"{slug.replace('-', '_')}_timeline.json")
     scene_overrides: list[dict[str, Any]] = []
@@ -248,10 +261,14 @@ def load_jobs(args: argparse.Namespace) -> list[ClipJob]:
             scene_overrides = []
 
     jobs: list[ClipJob] = []
+    seen_out_names: set[str] = set()
     for idx, src_path in enumerate(src_candidates):
         ov = scene_overrides[idx] if idx < len(scene_overrides) else {}
         clip_rel = ov.get("clip")
-        out_name = Path(clip_rel).name if clip_rel else normalize_clip_out_name(src_path.name)
+        out_name = Path(clip_rel).name if clip_rel else normalize_clip_out_name(src_path.name, src_path)
+        if out_name in seen_out_names and re.search(r"\(\d+\)$", src_path.stem):
+            continue
+        seen_out_names.add(out_name)
         dst_path = pub_clips / out_name
 
         dur_sec = float(ov.get("durationFrames", 0)) / max(1, args.fps) if ov.get("durationFrames") else 0.0
@@ -275,20 +292,57 @@ def load_jobs(args: argparse.Namespace) -> list[ClipJob]:
     return jobs
 
 
-def crop_filter_for_mode(crop_mode: str, w: int, h: int) -> str | None:
+def compute_crop_box(crop_mode: str, w: int, h: int) -> tuple[int, int, int, int] | None:
     if crop_mode == "veo":
         if w == 1080 and h == 1920:
-            return "crop=1016:1806:32:22"
+            return (1016, 1806, 32, 22)
         if w == 720 and h == 1280:
-            return "crop=676:1202:22:14"
+            return (676, 1202, 22, 14)
+        cw = (int(round(w * 0.94)) // 2) * 2
+        ch = (int(round(h * 0.94)) // 2) * 2
+        return (cw, ch, (w - cw) // 2, int(round(h * 0.011)))
     elif crop_mode == "clean-star":
         if w == 1080 and h == 1920:
-            return "crop=900:1600:90:15"
+            return (900, 1600, 90, 15)
         if w == 720 and h == 1280:
-            return "crop=600:1066:60:10"
+            return (600, 1066, 60, 10)
+        cw = (int(round(w * 0.8333)) // 2) * 2
+        ch = (int(round(h * 0.8333)) // 2) * 2
+        return (cw, ch, (w - cw) // 2, int(round(h * 0.008)))
     elif ":" in crop_mode:
-        return f"crop={crop_mode}"
+        vals = [int(v) for v in crop_mode.split(":")]
+        if len(vals) == 4:
+            return (vals[0], vals[1], vals[2], vals[3])
     return None
+
+
+def crop_filter_for_mode(crop_mode: str, w: int, h: int) -> str | None:
+    box = compute_crop_box(crop_mode, w, h)
+    if box:
+        cw, ch, x, y = box
+        return f"crop={cw}:{ch}:{x}:{y}"
+    return f"crop={crop_mode}" if ":" in crop_mode else None
+
+
+def process_one_image_pil(job: ClipJob, force: bool) -> str:
+    if not force and job.dst.exists() and job.dst.stat().st_size > 20_000:
+        return f"[SKIP] {job.dst.name}"
+
+    from PIL import Image
+
+    im = Image.open(job.src).convert("RGB")
+    w, h = im.size
+    box = compute_crop_box(job.crop_mode, w, h)
+    if box:
+        cw, ch, x, y = box
+        im = im.crop((x, y, x + cw, y + ch))
+    if im.size != (W, H):
+        im = im.resize((W, H), Image.Resampling.LANCZOS)
+    tmp = job.dst.with_suffix(".tmp.png")
+    im.save(tmp, format="PNG", optimize=True)
+    os.replace(tmp, job.dst)
+    size_mb = job.dst.stat().st_size / (1024 * 1024)
+    return f"[READY STILL] {job.dst.name} ({size_mb:.1f} MB)"
 
 
 def build_ffmpeg_filter(job: ClipJob, w: int, h: int, dur: float) -> str:
@@ -312,6 +366,8 @@ def build_ffmpeg_filter(job: ClipJob, w: int, h: int, dur: float) -> str:
 
 
 def process_one_ffmpeg(job: ClipJob, ffmpeg_bin: str, ffprobe_bin: str, enc_args: list[str], force: bool) -> str:
+    if is_image_path(job.src):
+        return process_one_image_pil(job, force)
     if not force and job.dst.exists() and job.dst.stat().st_size > 100_000:
         return f"[SKIP] {job.dst.name}"
 
@@ -368,6 +424,8 @@ def process_one_ffmpeg(job: ClipJob, ffmpeg_bin: str, ffprobe_bin: str, enc_args
 def process_one_pyav_worker(payload: tuple[ClipJob, int, bool]) -> str:
     """Fallback parallel PyAV encoder when full system FFmpeg is absent on a fresh PC."""
     job, force_qsv, force = payload
+    if is_image_path(job.src):
+        return process_one_image_pil(job, force)
     if not force and job.dst.exists() and job.dst.stat().st_size > 100_000:
         return f"[SKIP] {job.dst.name}"
 
