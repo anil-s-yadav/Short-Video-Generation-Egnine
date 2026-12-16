@@ -1,0 +1,87 @@
+{
+  "slug": "strategic-silence",
+  "fps": 30,
+  "totalFrames": 1081,
+  "compositionId": "StrategicSilenceShort",
+  "thumbId": "StrategicSilenceThumb",
+  "outFile": "strategic_silence_short.mp4",
+  "scenes": [
+    {
+      "id": 1,
+      "name": "Scene01",
+      "clip": "strategic-silence/clips/01_confession_table.mp4",
+      "start": 0,
+      "end": 115
+    },
+    {
+      "id": 2,
+      "name": "Scene02",
+      "clip": "strategic-silence/clips/02_space_to_speak.png",
+      "start": 116,
+      "end": 197
+    },
+    {
+      "id": 3,
+      "name": "Scene03",
+      "clip": "strategic-silence/clips/03_stop_arguing_silent.mp4",
+      "start": 198,
+      "end": 324
+    },
+    {
+      "id": 4,
+      "name": "Scene04",
+      "clip": "strategic-silence/clips/04_restless_tension.png",
+      "start": 325,
+      "end": 381
+    },
+    {
+      "id": 5,
+      "name": "Scene05",
+      "clip": "strategic-silence/clips/05_strategic_silence_core.png",
+      "start": 382,
+      "end": 462
+    },
+    {
+      "id": 6,
+      "name": "Scene06",
+      "clip": "strategic-silence/clips/06_room_control.png",
+      "start": 463,
+      "end": 577
+    },
+    {
+      "id": 7,
+      "name": "Scene07",
+      "clip": "strategic-silence/clips/07_brain_silence_panic.mp4",
+      "start": 578,
+      "end": 666
+    },
+    {
+      "id": 8,
+      "name": "Scene08",
+      "clip": "strategic-silence/clips/08_weakness_spills.mp4",
+      "start": 667,
+      "end": 787
+    },
+    {
+      "id": 9,
+      "name": "Scene09",
+      "clip": "strategic-silence/clips/09_zero_questions_asked.png",
+      "start": 788,
+      "end": 845
+    },
+    {
+      "id": 10,
+      "name": "Scene10",
+      "clip": "strategic-silence/clips/10_four_seconds_still.mp4",
+      "start": 846,
+      "end": 982
+    },
+    {
+      "id": 11,
+      "name": "Scene11",
+      "clip": "strategic-silence/clips/11_loop_control_snap.mp4",
+      "start": 983,
+      "end": 1080
+    }
+  ]
+}

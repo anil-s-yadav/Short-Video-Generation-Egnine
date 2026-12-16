@@ -78,6 +78,7 @@ export type DarkOverlayItem =
       borderColor?: string;
       titleColor?: string;
       subtitleColor?: string;
+      topPercent?: number;
     }
   | {
       type: "split-labels";
@@ -193,7 +194,7 @@ const OverlayLayer: React.FC<{ overlays?: DarkOverlayItem[] }> = ({ overlays }) 
               key={idx}
               style={{
                 position: "absolute",
-                top: "18.5%",
+                top: `${ov.topPercent ?? 18.5}%`,
                 left: 140,
                 right: 140,
                 display: "flex",
