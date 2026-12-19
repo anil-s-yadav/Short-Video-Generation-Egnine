@@ -1,0 +1,80 @@
+{
+  "slug": "psychological-reactance",
+  "fps": 30,
+  "totalFrames": 873,
+  "compositionId": "PsychologicalReactanceShort",
+  "thumbId": "PsychologicalReactanceThumb",
+  "outFile": "psychological_reactance_short.mp4",
+  "scenes": [
+    {
+      "id": 1,
+      "name": "Scene01",
+      "clip": "psychological-reactance/clips/01_hook_forbidden_gate.mp4",
+      "start": 0,
+      "end": 130
+    },
+    {
+      "id": 2,
+      "name": "Scene02",
+      "clip": "psychological-reactance/clips/02_unwanted_before.png",
+      "start": 131,
+      "end": 183
+    },
+    {
+      "id": 3,
+      "name": "Scene03",
+      "clip": "psychological-reactance/clips/03_ordinary_forbidden.png",
+      "start": 184,
+      "end": 270
+    },
+    {
+      "id": 4,
+      "name": "Scene04",
+      "clip": "psychological-reactance/clips/04_suddenly_precious.mp4",
+      "start": 271,
+      "end": 318
+    },
+    {
+      "id": 5,
+      "name": "Scene05",
+      "clip": "psychological-reactance/clips/05_psychological_reactance.png",
+      "start": 319,
+      "end": 396
+    },
+    {
+      "id": 6,
+      "name": "Scene06",
+      "clip": "psychological-reactance/clips/06_freedom_under_attack.mp4",
+      "start": 397,
+      "end": 519
+    },
+    {
+      "id": 7,
+      "name": "Scene07",
+      "clip": "psychological-reactance/clips/07_fighting_for_control.png",
+      "start": 520,
+      "end": 620
+    },
+    {
+      "id": 8,
+      "name": "Scene08",
+      "clip": "psychological-reactance/clips/08_locked_door_value.mp4",
+      "start": 621,
+      "end": 701
+    },
+    {
+      "id": 9,
+      "name": "Scene09",
+      "clip": "psychological-reactance/clips/09_pause_and_step_back.png",
+      "start": 702,
+      "end": 792
+    },
+    {
+      "id": 10,
+      "name": "Scene10",
+      "clip": "psychological-reactance/clips/10_loop_desire_or_ego.mp4",
+      "start": 793,
+      "end": 872
+    }
+  ]
+}

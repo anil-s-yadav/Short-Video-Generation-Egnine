@@ -84,6 +84,9 @@ import strategicSilenceTimeline from "./data/strategic_silence_timeline.json";
 import { IntermittentReinforcementShort } from "./scenes/intermittent-reinforcement/IntermittentReinforcementShort";
 import { IntermittentReinforcementThumb } from "./scenes/intermittent-reinforcement/IntermittentReinforcementThumb";
 import intermittentReinforcementTimeline from "./data/intermittent_reinforcement_timeline.json";
+import { PsychologicalReactanceShort } from "./scenes/psychological-reactance/PsychologicalReactanceShort";
+import { PsychologicalReactanceThumb } from "./scenes/psychological-reactance/PsychologicalReactanceThumb";
+import psychologicalReactanceTimeline from "./data/psychological_reactance_timeline.json";
 // __AUTO_EPISODE_IMPORTS__
 
 export const RemotionRoot: React.FC = () => {
@@ -96,6 +99,21 @@ export const RemotionRoot: React.FC = () => {
   return (
     <>
       {/* __AUTO_EPISODES__ */}
+      {/* --- Dark Psychology: Psychological Reactance / Forbidden Gate Trap (1080x1920, 30fps) --- */}
+      <Composition
+        id="PsychologicalReactanceShort"
+        component={PsychologicalReactanceShort}
+        durationInFrames={psychologicalReactanceTimeline.totalFrames}
+        fps={psychologicalReactanceTimeline.fps}
+        width={1080}
+        height={1920}
+      />
+      <Still
+        id="PsychologicalReactanceThumb"
+        component={PsychologicalReactanceThumb}
+        width={1080}
+        height={1920}
+      />
       {/* --- Dark Psychology: Intermittent Reinforcement / Hot-Cold Addiction Trap (1080x1920, 30fps) --- */}
       <Composition
         id="IntermittentReinforcementShort"
