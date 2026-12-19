@@ -81,6 +81,9 @@ import haloEffectTimeline from "./data/halo_effect_timeline.json";
 import { StrategicSilenceShort } from "./scenes/strategic-silence/StrategicSilenceShort";
 import { StrategicSilenceThumb } from "./scenes/strategic-silence/StrategicSilenceThumb";
 import strategicSilenceTimeline from "./data/strategic_silence_timeline.json";
+import { IntermittentReinforcementShort } from "./scenes/intermittent-reinforcement/IntermittentReinforcementShort";
+import { IntermittentReinforcementThumb } from "./scenes/intermittent-reinforcement/IntermittentReinforcementThumb";
+import intermittentReinforcementTimeline from "./data/intermittent_reinforcement_timeline.json";
 // __AUTO_EPISODE_IMPORTS__
 
 export const RemotionRoot: React.FC = () => {
@@ -93,6 +96,21 @@ export const RemotionRoot: React.FC = () => {
   return (
     <>
       {/* __AUTO_EPISODES__ */}
+      {/* --- Dark Psychology: Intermittent Reinforcement / Hot-Cold Addiction Trap (1080x1920, 30fps) --- */}
+      <Composition
+        id="IntermittentReinforcementShort"
+        component={IntermittentReinforcementShort}
+        durationInFrames={intermittentReinforcementTimeline.totalFrames}
+        fps={intermittentReinforcementTimeline.fps}
+        width={1080}
+        height={1920}
+      />
+      <Still
+        id="IntermittentReinforcementThumb"
+        component={IntermittentReinforcementThumb}
+        width={1080}
+        height={1920}
+      />
       {/* --- Dark Psychology: Strategic Silence / Stay Silent Control (1080x1920, 30fps) --- */}
       <Composition
         id="StrategicSilenceShort"

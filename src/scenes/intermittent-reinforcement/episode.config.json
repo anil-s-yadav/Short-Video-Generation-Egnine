@@ -1,0 +1,87 @@
+{
+  "slug": "intermittent-reinforcement",
+  "fps": 30,
+  "totalFrames": 924,
+  "compositionId": "IntermittentReinforcementShort",
+  "thumbId": "IntermittentReinforcementThumb",
+  "outFile": "intermittent_reinforcement_short.mp4",
+  "scenes": [
+    {
+      "id": 1,
+      "name": "Scene01",
+      "clip": "intermittent-reinforcement/clips/01_hook_lever_flicker.mp4",
+      "start": 0,
+      "end": 117
+    },
+    {
+      "id": 2,
+      "name": "Scene02",
+      "clip": "intermittent-reinforcement/clips/02_addicted_to_spark.png",
+      "start": 118,
+      "end": 187
+    },
+    {
+      "id": 3,
+      "name": "Scene03",
+      "clip": "intermittent-reinforcement/clips/03_steady_love_ignored.png",
+      "start": 188,
+      "end": 289
+    },
+    {
+      "id": 4,
+      "name": "Scene04",
+      "clip": "intermittent-reinforcement/clips/04_chasing_the_pain.mp4",
+      "start": 290,
+      "end": 369
+    },
+    {
+      "id": 5,
+      "name": "Scene05",
+      "clip": "intermittent-reinforcement/clips/05_intermittent_reinforcement.png",
+      "start": 370,
+      "end": 457
+    },
+    {
+      "id": 6,
+      "name": "Scene06",
+      "clip": "intermittent-reinforcement/clips/06_slot_machine_reels.mp4",
+      "start": 458,
+      "end": 509
+    },
+    {
+      "id": 7,
+      "name": "Scene07",
+      "clip": "intermittent-reinforcement/clips/07_unpredictable_affection.mp4",
+      "start": 510,
+      "end": 613
+    },
+    {
+      "id": 8,
+      "name": "Scene08",
+      "clip": "intermittent-reinforcement/clips/08_dopamine_spike.png",
+      "start": 614,
+      "end": 676
+    },
+    {
+      "id": 9,
+      "name": "Scene09",
+      "clip": "intermittent-reinforcement/clips/09_clinging_to_hope.png",
+      "start": 677,
+      "end": 795
+    },
+    {
+      "id": 10,
+      "name": "Scene10",
+      "clip": "intermittent-reinforcement/clips/10_hot_cold_trap_cut.mp4",
+      "start": 796,
+      "end": 862
+    },
+    {
+      "id": 11,
+      "name": "Scene11",
+      "clip": "intermittent-reinforcement/clips/11_loop_addiction_snap.mp4",
+      "start": 863,
+      "end": 923
+    }
+  ]
+}
