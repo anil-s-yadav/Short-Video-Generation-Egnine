@@ -524,8 +524,11 @@ function buildEpisodePublicStage({ rootDir, slug, epScenesDir, masterFilePath, s
     fs.symlinkSync(target, linkPath, type);
   };
 
-  // Always expose episode folder
+  // Always expose episode folder and shared public/assets/ (bgm + sfx) when present
   linkDir(path.join(rootDir, "public", slug), path.join(stageDir, slug));
+  if (fs.existsSync(path.join(rootDir, "public", "assets"))) {
+    linkDir(path.join(rootDir, "public", "assets"), path.join(stageDir, "assets"));
+  }
 
   const refs = extractPublicAssetRefs(
     [masterFilePath, ...getAllFiles(epScenesDir), ...sceneFiles, ...dataJsonFiles],

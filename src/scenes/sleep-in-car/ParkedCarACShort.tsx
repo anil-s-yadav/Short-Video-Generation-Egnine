@@ -422,6 +422,7 @@ export const ParkedCarACShort: React.FC = () => {
           <Sequence key={`bgm-${bed.src}-${idx}`} from={from} durationInFrames={dur} layout="none">
             <Audio
               src={staticFile(bed.src)}
+              startFrom={secToFrame(bed.startOffsetSec ?? 0)}
               loop
               volume={(f) => {
                 const inMul = interpolate(f, [0, fadeInF], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });

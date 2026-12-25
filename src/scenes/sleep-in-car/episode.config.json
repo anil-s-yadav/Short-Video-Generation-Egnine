@@ -1,87 +1,87 @@
 {
   "slug": "sleep-in-car",
   "fps": 30,
-  "totalFrames": 1586,
+  "totalFrames": 1399,
   "compositionId": "ParkedCarACShort",
   "thumbId": "ParkedCarACThumb",
-  "outFile": "parked_car_ac_short.mp4",
+  "outFile": "sleep-in-car-final.mp4",
   "scenes": [
     {
       "id": 1,
       "name": "Scene01HookCarNap",
       "clip": "sleep-in-car/clips/01_hook_car_nap.mp4",
       "start": 0,
-      "end": 119
+      "end": 89
     },
     {
       "id": 2,
       "name": "Scene02CoolAirVent",
       "clip": "sleep-in-car/clips/02_cool_air_vent.mp4",
-      "start": 120,
-      "end": 358
+      "start": 90,
+      "end": 279
     },
     {
       "id": 3,
       "name": "Scene03RecirculationButton",
       "clip": "sleep-in-car/clips/03_recirculation_button.mp4",
-      "start": 359,
-      "end": 424
+      "start": 280,
+      "end": 335
     },
     {
       "id": 4,
       "name": "Scene04CabinAirXray",
       "clip": "sleep-in-car/clips/04_cabin_air_xray.mp4",
-      "start": 425,
-      "end": 523
+      "start": 336,
+      "end": 428
     },
     {
       "id": 5,
       "name": "Scene05ExhaustSeepXray",
       "clip": "sleep-in-car/clips/05_exhaust_seep_xray.mp4",
-      "start": 524,
-      "end": 675
+      "start": 429,
+      "end": 571
     },
     {
       "id": 6,
       "name": "Scene06InvisibleGasJar",
       "clip": "sleep-in-car/clips/06_invisible_gas_jar.mp4",
-      "start": 676,
-      "end": 862
+      "start": 572,
+      "end": 736
     },
     {
       "id": 7,
       "name": "Scene07BloodGrip200x",
       "clip": "sleep-in-car/clips/07_200x_blood_grip.mp4",
-      "start": 863,
-      "end": 994
+      "start": 737,
+      "end": 850
     },
     {
       "id": 8,
       "name": "Scene08SilentSleepMacro",
       "clip": "sleep-in-car/clips/08_silent_sleep_still.png",
-      "start": 995,
-      "end": 1189
+      "start": 851,
+      "end": 1033
     },
     {
       "id": 9,
       "name": "Scene09KeyOffSafe",
       "clip": "sleep-in-car/clips/09_key_off_safe.mp4",
-      "start": 1190,
-      "end": 1342
+      "start": 1034,
+      "end": 1172
     },
     {
       "id": 10,
       "name": "Scene10WindowCrackSafe",
       "clip": "sleep-in-car/clips/10_window_crack_safe.mp4",
-      "start": 1343,
-      "end": 1397
+      "start": 1173,
+      "end": 1220
     },
     {
       "id": 11,
       "name": "Scene11FamilySharePlane",
       "clip": "sleep-in-car/clips/11_family_share_plane.mp4",
-      "start": 1398,
-      "end": 1585
+      "start": 1221,
+      "end": 1398
     }
   ]
 }
