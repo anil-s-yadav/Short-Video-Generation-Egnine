@@ -73,6 +73,8 @@ export interface ViralThumbnailProps {
   /** Optional bold curved CTR arrow pointing into spotlight/danger */
   arrow?: ThumbArrow;
 
+  /** Multiplier on top/bottom/vignette dark scrim (default 1; lower values e.g. 0.45 brighten dark source shots) */
+  scrimOpacity?: number;
   /** Override font families if episode uses specialized weights */
   displayFont?: string;
   uiFont?: string;
@@ -132,6 +134,7 @@ export const ViralThumbnail: React.FC<ViralThumbnailProps> = ({
   bottomHook,
   feedSafe = true,
   singleHeadlineOnly = true,
+  scrimOpacity = 1,
   spotlight,
   arrow,
   displayFont = `${devanagariThumbFont}, ${montserratFont}, sans-serif`,
@@ -183,6 +186,7 @@ export const ViralThumbnail: React.FC<ViralThumbnailProps> = ({
         style={{
           position: "absolute",
           inset: 0,
+          opacity: scrimOpacity,
           background: `
             radial-gradient(circle at 50% 48%, transparent 28%, ${accentColor}26 68%, rgba(3, 5, 10, 0.88) 100%),
             linear-gradient(180deg, rgba(3, 5, 10, 0.82) 0%, rgba(3, 5, 10, 0.56) 24%, rgba(3, 5, 10, 0.04) 44%, rgba(3, 5, 10, 0.22) 72%, rgba(3, 5, 10, 0.94) 100%)
@@ -196,8 +200,8 @@ export const ViralThumbnail: React.FC<ViralThumbnailProps> = ({
         style={{
           position: "absolute",
           inset: 0,
-          boxShadow: `inset 0 0 110px rgba(0, 0, 0, 0.85), inset 0 0 26px ${accentColor}66`,
-          border: `5px solid ${accentColor}AA`,
+          boxShadow: `inset 0 0 ${Math.round(110 * scrimOpacity)}px rgba(0, 0, 0, ${(0.85 * scrimOpacity).toFixed(2)}), inset 0 0 34px ${accentColor}AA`,
+          border: `6px solid ${accentColor}CC`,
           pointerEvents: "none",
           zIndex: 18,
         }}

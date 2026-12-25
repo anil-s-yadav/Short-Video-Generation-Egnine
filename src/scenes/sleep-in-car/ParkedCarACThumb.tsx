@@ -12,9 +12,10 @@ export const ParkedCarACThumb: React.FC = () => {
       mediaScale={1.04}
       mediaTransformOrigin="center 46%"
       mediaObjectPosition="center center"
-      mediaFilter="contrast(1.14) saturate(1.18) brightness(1.04)"
-      accentColor="#FF2A2A"
-      highlightColor="#FFD700"
+      mediaFilter="brightness(1.42) contrast(1.26) saturate(1.75)"
+      scrimOpacity={0.38}
+      accentColor="#FF2D20"
+      highlightColor="#FFE135"
       headline="AC में सोना = मौत?"
       headlineAccent="मौत?"
       headlineFontSize={94}
@@ -22,7 +23,7 @@ export const ParkedCarACThumb: React.FC = () => {
         x: 470,
         y: 1105,
         radius: 175,
-        color: "#FFD700",
+        color: "#FFE135",
       }}
       arrow={{
         x1: 840,
@@ -31,8 +32,8 @@ export const ParkedCarACThumb: React.FC = () => {
         cy: 1215,
         x2: 650,
         y2: 1162,
-        color: "#FF2A2A",
-        strokeWidth: 13,
+        color: "#FF2D20",
+        strokeWidth: 14,
       }}
       displayFont={PSYCH_HINDI_FONT}
       uiFont={PSYCH_UI_FONT}
