@@ -3,6 +3,7 @@ import {
   AbsoluteFill,
   Audio,
   Easing,
+  Img,
   OffthreadVideo,
   Sequence,
   interpolate,
@@ -10,6 +11,7 @@ import {
   useCurrentFrame,
 } from "remotion";
 import {
+  BGM_BEDS,
   CUE_TIMES_SEC,
   SFX_CUES,
   SLEEP_IN_CAR_FPS,
@@ -202,14 +204,21 @@ const SceneWrapper: React.FC<{ scene: SceneTimingConfig }> = ({ scene }) => {
           filter: combinedFilter,
         }}
       >
-        <OffthreadVideo
-          src={staticFile(scene.clipSrc)}
-          startFrom={scene.startFrom}
-          playbackRate={scene.playbackRate}
-          muted
-          volume={0}
-          style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center center" }}
-        />
+        {/\.(png|jpe?g|webp)$/i.test(scene.clipSrc) ? (
+          <Img
+            src={staticFile(scene.clipSrc)}
+            style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center center" }}
+          />
+        ) : (
+          <OffthreadVideo
+            src={staticFile(scene.clipSrc)}
+            startFrom={scene.startFrom}
+            playbackRate={scene.playbackRate}
+            muted
+            volume={0}
+            style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center center" }}
+          />
+        )}
 
         {/* World-locked overlays that track zoom/drift seamlessly */}
         {scene.id === 3 && (
@@ -402,7 +411,32 @@ export const ParkedCarACShort: React.FC = () => {
       {/* Primary crisp Hindi narration (1.0 = 100%, unmodified duration = 52.24s) */}
       <Audio src={staticFile(SLEEP_IN_CAR_VOICE_SRC)} volume={1.0} />
 
-      {/* Layered procedural WAV SFX & ambient beds */}
+      {/* Crossfading background music beds (dark tension 0:00–0:40 → warm relief 0:40–end) */}
+      {BGM_BEDS.map((bed, idx) => {
+        const from = Math.max(0, secToFrame(bed.atSec));
+        const maxDur = Math.max(1, SLEEP_IN_CAR_TOTAL_FRAMES - from);
+        const dur = Math.min(maxDur, secToFrame(bed.durationSec));
+        const fadeInF = Math.max(1, secToFrame(bed.fadeInSec));
+        const fadeOutF = Math.max(1, secToFrame(bed.fadeOutSec));
+        return (
+          <Sequence key={`bgm-${bed.src}-${idx}`} from={from} durationInFrames={dur} layout="none">
+            <Audio
+              src={staticFile(bed.src)}
+              loop
+              volume={(f) => {
+                const inMul = interpolate(f, [0, fadeInF], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+                const outMul = interpolate(f, [Math.max(0, dur - fadeOutF), dur], [1, 0], {
+                  extrapolateLeft: "clamp",
+                  extrapolateRight: "clamp",
+                });
+                return bed.volume * Math.min(inMul, outMul);
+              }}
+            />
+          </Sequence>
+        );
+      })}
+
+      {/* Layered procedural WAV SFX */}
       {SFX_CUES.map((cue, idx) => {
         const from = Math.max(0, secToFrame(cue.atSec));
         const maxDur = Math.max(1, SLEEP_IN_CAR_TOTAL_FRAMES - from);

@@ -25,13 +25,13 @@
       "name": "Scene03RecirculationButton",
       "clip": "sleep-in-car/clips/03_recirculation_button.mp4",
       "start": 359,
-      "end": 469
+      "end": 424
     },
     {
       "id": 4,
       "name": "Scene04CabinAirXray",
       "clip": "sleep-in-car/clips/04_cabin_air_xray.mp4",
-      "start": 470,
+      "start": 425,
       "end": 523
     },
     {
@@ -58,7 +58,7 @@
     {
       "id": 8,
       "name": "Scene08SilentSleepMacro",
-      "clip": "sleep-in-car/clips/08_silent_sleep_macro.mp4",
+      "clip": "sleep-in-car/clips/08_silent_sleep_still.png",
       "start": 995,
       "end": 1189
     },

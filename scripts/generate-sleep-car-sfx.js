@@ -109,22 +109,25 @@ function genThudWarning() {
 }
 
 function genWhooshCut() {
-  const dur = 0.30;
+  const dur = 0.34;
   const n = Math.floor(SR * dur);
   const out = new Float32Array(n);
   const rand = makeRng(123);
+  // Smooth warm 2-pole low-pass whoosh (zero harsh high-frequency hiss!)
   let lp1 = 0;
   let lp2 = 0;
+  let lp3 = 0;
   for (let i = 0; i < n; i++) {
     const t = i / SR;
     const u = t / dur;
-    const env = Math.sin(Math.PI * Math.pow(u, 0.75));
-    const cutoff = 0.03 + 0.22 * Math.sin(Math.PI * u);
+    const env = Math.pow(Math.sin(Math.PI * Math.pow(u, 0.85)), 1.3);
+    const cutoffHz = 240 + 420 * Math.sin(Math.PI * u);
+    const a = 1 - Math.exp((-2 * Math.PI * cutoffHz) / SR);
     const w = rand() * 2;
-    lp1 += cutoff * (w - lp1);
-    lp2 += cutoff * 0.65 * (lp1 - lp2);
-    const air = lp1 - lp2 * 0.55;
-    out[i] = Math.tanh(air * 3.8) * env * 0.82;
+    lp1 += a * (w - lp1);
+    lp2 += a * (lp1 - lp2);
+    lp3 += a * (lp2 - lp3);
+    out[i] = Math.tanh(lp3 * 2.4) * env * 0.62;
   }
   writeWav("whoosh_cut.wav", out);
 }

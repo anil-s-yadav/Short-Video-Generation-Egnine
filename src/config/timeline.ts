@@ -77,9 +77,9 @@ export const SLEEP_IN_CAR_SCENES: SceneTimingConfig[] = [
     name: "Scene03RecirculationButton",
     clipSrc: "sleep-in-car/clips/03_recirculation_button.mp4",
     startSec: 11.95,
-    endSec: 15.65,
+    endSec: 14.15, // trimmed ~1.5s off tail right after amber LED glows
     startFrom: 0,
-    playbackRate: 0.76, // plays pre-trimmed 2.85s clean finger press -> amber LED ON with zero cutaway
+    playbackRate: 1.18,
     scaleFrom: 1.04,
     scaleTo: 1.16,
     scaleEasing: "out",
@@ -92,10 +92,10 @@ export const SLEEP_IN_CAR_SCENES: SceneTimingConfig[] = [
     id: 4,
     name: "Scene04CabinAirXray",
     clipSrc: "sleep-in-car/clips/04_cabin_air_xray.mp4",
-    startSec: 15.65,
+    startSec: 14.15, // +1.50s extra read time (3.30s total) for the cyan looping arrows!
     endSec: 17.45,
     startFrom: 0,
-    playbackRate: 1.45,
+    playbackRate: 1.08,
     scaleFrom: 1.04,
     scaleTo: 1.12,
     scaleEasing: "linear",
@@ -157,13 +157,13 @@ export const SLEEP_IN_CAR_SCENES: SceneTimingConfig[] = [
   {
     id: 8,
     name: "Scene08SilentSleepMacro",
-    clipSrc: "sleep-in-car/clips/08_silent_sleep_macro.mp4",
+    clipSrc: "sleep-in-car/clips/08_silent_sleep_still.png", // tight dark-basement sleeping-man portrait (100% continuity!)
     startSec: 33.15,
     endSec: 39.65,
     startFrom: 0,
-    playbackRate: 1.15,
-    scaleFrom: 1.12,
-    scaleTo: 1.03,
+    playbackRate: 1.0,
+    scaleFrom: 1.17,
+    scaleTo: 1.08,
     scaleEasing: "inOut",
     originX: "50%",
     originY: "42%",
@@ -225,7 +225,7 @@ export const CUE_TIMES_SEC = {
   s01Warning: 2.7,          // "रुकिए"
   s02Check: 7.95,           // "अंदर तो एसी चल रहा है"
   s02Cross: 10.18,          // "यहीं ज़्यादातर लोग फँसते हैं"
-  s03LedClick: 13.25,       // amber recirculation LED clicks ON ("रीसर्कुलेशन मोड")
+  s03LedClick: 12.82,       // amber recirculation LED clicks ON ("रीसर्कुलेशन मोड")
   s06NoScent: 26.9,         // "न बदबू होती है"
   s06NoColor: 27.98,        // "न रंग"
   s07Impact200x: 30.56,     // "200 गुना" (matches sphere collision!)
@@ -244,17 +244,45 @@ export interface SfxCue {
   volume: number;
 }
 
-export const SFX_CUES: SfxCue[] = [
-  // Continuous tension bed (0 -> 39.65s relief shift)
-  { src: "sleep-in-car/sfx/sub_tension_bed.wav", atSec: 0.0, durationSec: 39.85, volume: 0.1 },
-  // Hopeful warm pad (39.65s -> end)
-  { src: "sleep-in-car/sfx/relief_warm_pad.wav", atSec: 39.65, durationSec: 13.22, volume: 0.11 },
+export interface BgmBedCue {
+  src: string;
+  atSec: number;
+  durationSec: number;
+  volume: number;
+  fadeInSec: number;
+  fadeOutSec: number;
+}
 
-  // Major world transitions (whoosh)
-  { src: "sleep-in-car/sfx/whoosh_cut.wav", atSec: 22.42, volume: 0.22 }, // into Clip 06 mustard studio
-  { src: "sleep-in-car/sfx/whoosh_cut.wav", atSec: 39.55, volume: 0.24 }, // into Clip 09 daylight relief
-  { src: "sleep-in-car/sfx/whoosh_cut.wav", atSec: 44.68, volume: 0.2 },  // into Clip 10 fresh air breeze
-  { src: "sleep-in-car/sfx/whoosh_cut.wav", atSec: 46.52, volume: 0.2 },  // into Clip 11 dusk rooftops
+/**
+ * Smooth crossfading background music beds:
+ * - 0:00 → 40.6s: dark documentary tension BGM (audible on mobile speakers, ~10% volume)
+ * - 39.2 → end:   crossfades smoothly into warm relief synth pad at 0:40
+ */
+export const BGM_BEDS: BgmBedCue[] = [
+  {
+    src: "sleep-in-car/sfx/suspense-mystery.mp3",
+    atSec: 0.0,
+    durationSec: 40.8,
+    volume: 0.14,
+    fadeInSec: 0.6,
+    fadeOutSec: 2.0,
+  },
+  {
+    src: "sleep-in-car/sfx/relief_warm_pad.wav",
+    atSec: 39.2,
+    durationSec: 13.67,
+    volume: 0.12,
+    fadeInSec: 1.5,
+    fadeOutSec: 0.8,
+  },
+];
+
+export const SFX_CUES: SfxCue[] = [
+  // Major world transitions (softened warm low-pass whoosh, ~35% quieter)
+  { src: "sleep-in-car/sfx/whoosh_cut.wav", atSec: 22.42, volume: 0.14 }, // into Clip 06 mustard studio
+  { src: "sleep-in-car/sfx/whoosh_cut.wav", atSec: 39.55, volume: 0.15 }, // into Clip 09 daylight relief
+  { src: "sleep-in-car/sfx/whoosh_cut.wav", atSec: 44.68, volume: 0.12 }, // into Clip 10 fresh air breeze
+  { src: "sleep-in-car/sfx/whoosh_cut.wav", atSec: 46.52, volume: 0.12 }, // into Clip 11 dusk rooftops
 
   // Impact bass thuds
   { src: "sleep-in-car/sfx/thud_warning.wav", atSec: CUE_TIMES_SEC.s01Warning, volume: 0.35 },
