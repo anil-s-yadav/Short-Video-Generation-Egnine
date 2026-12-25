@@ -1,0 +1,87 @@
+{
+  "slug": "sleep-in-car",
+  "fps": 30,
+  "totalFrames": 1586,
+  "compositionId": "ParkedCarACShort",
+  "thumbId": "ParkedCarACThumb",
+  "outFile": "parked_car_ac_short.mp4",
+  "scenes": [
+    {
+      "id": 1,
+      "name": "Scene01HookCarNap",
+      "clip": "sleep-in-car/clips/01_hook_car_nap.mp4",
+      "start": 0,
+      "end": 119
+    },
+    {
+      "id": 2,
+      "name": "Scene02CoolAirVent",
+      "clip": "sleep-in-car/clips/02_cool_air_vent.mp4",
+      "start": 120,
+      "end": 358
+    },
+    {
+      "id": 3,
+      "name": "Scene03RecirculationButton",
+      "clip": "sleep-in-car/clips/03_recirculation_button.mp4",
+      "start": 359,
+      "end": 469
+    },
+    {
+      "id": 4,
+      "name": "Scene04CabinAirXray",
+      "clip": "sleep-in-car/clips/04_cabin_air_xray.mp4",
+      "start": 470,
+      "end": 523
+    },
+    {
+      "id": 5,
+      "name": "Scene05ExhaustSeepXray",
+      "clip": "sleep-in-car/clips/05_exhaust_seep_xray.mp4",
+      "start": 524,
+      "end": 675
+    },
+    {
+      "id": 6,
+      "name": "Scene06InvisibleGasJar",
+      "clip": "sleep-in-car/clips/06_invisible_gas_jar.mp4",
+      "start": 676,
+      "end": 862
+    },
+    {
+      "id": 7,
+      "name": "Scene07BloodGrip200x",
+      "clip": "sleep-in-car/clips/07_200x_blood_grip.mp4",
+      "start": 863,
+      "end": 994
+    },
+    {
+      "id": 8,
+      "name": "Scene08SilentSleepMacro",
+      "clip": "sleep-in-car/clips/08_silent_sleep_macro.mp4",
+      "start": 995,
+      "end": 1189
+    },
+    {
+      "id": 9,
+      "name": "Scene09KeyOffSafe",
+      "clip": "sleep-in-car/clips/09_key_off_safe.mp4",
+      "start": 1190,
+      "end": 1342
+    },
+    {
+      "id": 10,
+      "name": "Scene10WindowCrackSafe",
+      "clip": "sleep-in-car/clips/10_window_crack_safe.mp4",
+      "start": 1343,
+      "end": 1397
+    },
+    {
+      "id": 11,
+      "name": "Scene11FamilySharePlane",
+      "clip": "sleep-in-car/clips/11_family_share_plane.mp4",
+      "start": 1398,
+      "end": 1585
+    }
+  ]
+}

@@ -87,6 +87,9 @@ import intermittentReinforcementTimeline from "./data/intermittent_reinforcement
 import { PsychologicalReactanceShort } from "./scenes/psychological-reactance/PsychologicalReactanceShort";
 import { PsychologicalReactanceThumb } from "./scenes/psychological-reactance/PsychologicalReactanceThumb";
 import psychologicalReactanceTimeline from "./data/psychological_reactance_timeline.json";
+import { ParkedCarACShort } from "./scenes/sleep-in-car/ParkedCarACShort";
+import { ParkedCarACThumb } from "./scenes/sleep-in-car/ParkedCarACThumb";
+import { SLEEP_IN_CAR_FPS, SLEEP_IN_CAR_TOTAL_FRAMES } from "./config/timeline";
 // __AUTO_EPISODE_IMPORTS__
 
 export const RemotionRoot: React.FC = () => {
@@ -99,6 +102,21 @@ export const RemotionRoot: React.FC = () => {
   return (
     <>
       {/* __AUTO_EPISODES__ */}
+      {/* --- Documentary Short: Parked Car AC / Carbon Monoxide Safety (1080x1920, 30fps, Zero Subtitles) --- */}
+      <Composition
+        id="ParkedCarACShort"
+        component={ParkedCarACShort}
+        durationInFrames={SLEEP_IN_CAR_TOTAL_FRAMES}
+        fps={SLEEP_IN_CAR_FPS}
+        width={1080}
+        height={1920}
+      />
+      <Still
+        id="ParkedCarACThumb"
+        component={ParkedCarACThumb}
+        width={1080}
+        height={1920}
+      />
       {/* --- Dark Psychology: Psychological Reactance / Forbidden Gate Trap (1080x1920, 30fps) --- */}
       <Composition
         id="PsychologicalReactanceShort"
