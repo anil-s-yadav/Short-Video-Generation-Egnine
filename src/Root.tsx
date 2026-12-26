@@ -6,6 +6,17 @@ import {
   YouTubeExplainer,
 } from "./compositions/YouTubeExplainer";
 import { YouTubeShort } from "./compositions/YouTubeShort";
+import {
+  calculateScenePreviewMetadata,
+  ScenePreviewComposition,
+  type ScenePreviewProps,
+} from "./compositions/ScenePreviewComposition";
+import {
+  COOKER_SAFETY_PLUG_FPS,
+  COOKER_SAFETY_PLUG_TOTAL_FRAMES,
+  CookerSafetyPlugShort,
+} from "./compositions/cooker-safety-plug/CookerSafetyPlugShort";
+import { CookerSafetyPlugThumb } from "./scenes/cooker-safety-plug/CookerSafetyPlugThumb";
 import { ShortThumbnail } from "./components/ShortThumbnail";
 import { LastGtaShort, LAST_GTA_TOTAL_FRAMES } from "./compositions/LastGtaShort";
 import { LastGtaThumb } from "./compositions/LastGtaThumb";
@@ -102,6 +113,22 @@ export const RemotionRoot: React.FC = () => {
   return (
     <>
       {/* __AUTO_EPISODES__ */}
+      {/* --- 2.5D Living Diorama: Cooker Safety Plug (1080x1920, 30fps, 92.02s) --- */}
+      <Composition
+        id="CookerSafetyPlugShort"
+        component={CookerSafetyPlugShort}
+        durationInFrames={COOKER_SAFETY_PLUG_TOTAL_FRAMES}
+        fps={COOKER_SAFETY_PLUG_FPS}
+        width={1080}
+        height={1920}
+      />
+      <Still
+        id="CookerSafetyPlugThumb"
+        component={CookerSafetyPlugThumb}
+        width={1080}
+        height={1920}
+      />
+
       {/* --- Dark Psychology: Short #3 Sunk Cost Fallacy (1080x1920, 30fps) --- */}
       <Composition
         id="LeavePeoplePsycologyShort"
@@ -476,6 +503,20 @@ export const RemotionRoot: React.FC = () => {
         width={1080}
         height={1920}
         defaultProps={defaultProjectConfig}
+      />
+
+      <Composition<any, ScenePreviewProps>
+        id="ScenePreview"
+        component={ScenePreviewComposition}
+        durationInFrames={90}
+        fps={30}
+        width={1080}
+        height={1920}
+        defaultProps={{
+          videoName: "placeholder",
+          sceneId: "00_hook",
+        }}
+        calculateMetadata={calculateScenePreviewMetadata}
       />
 
       <Composition<any, VideoProjectConfig>
