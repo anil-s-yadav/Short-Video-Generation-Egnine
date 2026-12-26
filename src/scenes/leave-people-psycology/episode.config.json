@@ -1,0 +1,81 @@
+{
+  "slug": "leave-people-psycology",
+  "fps": 30,
+  "totalFrames": 1402,
+  "videoBitrate": "15M",
+  "compositionId": "LeavePeoplePsycologyShort",
+  "thumbId": "LeavePeoplePsycologyThumb",
+  "outFile": "leave_people_psycology_short.mp4",
+  "scenes": [
+    {
+      "id": 1,
+      "name": "Scene01",
+      "clip": "leave-people-psycology/clips/01_hook_unable_to_leave.mp4",
+      "start": 0,
+      "end": 136
+    },
+    {
+      "id": 2,
+      "name": "Scene02",
+      "clip": "leave-people-psycology/clips/02_stuck_unvalued_pain.mp4",
+      "start": 137,
+      "end": 289
+    },
+    {
+      "id": 3,
+      "name": "Scene03",
+      "clip": "leave-people-psycology/clips/03_truth_not_love_sunk_cost.mp4",
+      "start": 290,
+      "end": 452
+    },
+    {
+      "id": 4,
+      "name": "Scene04",
+      "clip": "leave-people-psycology/clips/04_investing_years_emotions.mp4",
+      "start": 453,
+      "end": 630
+    },
+    {
+      "id": 5,
+      "name": "Scene05",
+      "clip": "leave-people-psycology/clips/05_bad_movie_theater_trap.mp4",
+      "start": 631,
+      "end": 789
+    },
+    {
+      "id": 6,
+      "name": "Scene06",
+      "clip": "leave-people-psycology/clips/06_twist_wait_value_reverse.mp4",
+      "start": 790,
+      "end": 956
+    },
+    {
+      "id": 7,
+      "name": "Scene07",
+      "clip": "leave-people-psycology/clips/07_enduring_makes_them_certain.mp4",
+      "start": 957,
+      "end": 1094
+    },
+    {
+      "id": 8,
+      "name": "Scene08",
+      "clip": "leave-people-psycology/clips/08_past_time_never_returns.mp4",
+      "start": 1095,
+      "end": 1190
+    },
+    {
+      "id": 9,
+      "name": "Scene09",
+      "clip": "leave-people-psycology/clips/09_losing_tomorrow_for_past.mp4",
+      "start": 1191,
+      "end": 1317
+    },
+    {
+      "id": 10,
+      "name": "Scene10",
+      "clip": "leave-people-psycology/clips/10_fear_mistaken_for_love_loop.mp4",
+      "start": 1318,
+      "end": 1401
+    }
+  ]
+}

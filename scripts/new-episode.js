@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /**
- * High-Retention UltraMinds-Style Episode Generator (`60fps`, Editing-First Engine)
+ * High-Retention UltraMinds-Style Episode Generator (`30fps` default, Editing-First Engine)
  *
- * Scaffolds a ready-to-render 9:16 YouTube Short (`1080x1920`, `60fps`) + Thumbnail Still
+ * Scaffolds a ready-to-render 9:16 YouTube Short (`1080x1920`, `30fps` default) + Thumbnail Still
  * wired to:
  *   - Canonical `kebab-case` public/<slug>/ (auto-adopts Space / snake_case dropped folders)
  *   - Centralized BGM from public/bgm/ (`src/engine/audio/bgmMap.ts`)
@@ -53,7 +53,7 @@ const bgmKey = VALID_BGMS.includes(bgmArg) ? bgmArg : "suspenseMystery";
 const title = getArg("--title=", slug.replace(/-/g, " ").toUpperCase());
 const fps = Number(getArg("--fps=", "30"));
 
-// 30s starter rhythm @ 60fps (adjust via timeline.ts after ffmpeg silencedetect)
+// 30s starter rhythm @ 30fps default (adjust via timeline.ts after ffmpeg silencedetect)
 const s1Frames = Math.round(9 * fps);
 const s2Frames = Math.round(12 * fps);
 const s3Frames = Math.round(9 * fps);

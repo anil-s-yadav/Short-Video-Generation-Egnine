@@ -87,10 +87,13 @@ import intermittentReinforcementTimeline from "./data/intermittent_reinforcement
 import { PsychologicalReactanceShort } from "./scenes/psychological-reactance/PsychologicalReactanceShort";
 import { PsychologicalReactanceThumb } from "./scenes/psychological-reactance/PsychologicalReactanceThumb";
 import psychologicalReactanceTimeline from "./data/psychological_reactance_timeline.json";
+import { LeavePeoplePsycologyShort } from "./scenes/leave-people-psycology/LeavePeoplePsycologyShort";
+import { LeavePeoplePsycologyThumb } from "./scenes/leave-people-psycology/LeavePeoplePsycologyThumb";
+import leavePeopleTimeline from "./data/leave_people_psycology_timeline.json";
 // __AUTO_EPISODE_IMPORTS__
 
 export const RemotionRoot: React.FC = () => {
-  const fps = defaultProjectConfig.fps || 60;
+  const fps = defaultProjectConfig.fps || 30;
   const totalDuration = calculateTotalFrames(
     defaultProjectConfig.scenes,
     fps
@@ -99,6 +102,21 @@ export const RemotionRoot: React.FC = () => {
   return (
     <>
       {/* __AUTO_EPISODES__ */}
+      {/* --- Dark Psychology: Short #3 Sunk Cost Fallacy (1080x1920, 30fps) --- */}
+      <Composition
+        id="LeavePeoplePsycologyShort"
+        component={LeavePeoplePsycologyShort}
+        durationInFrames={leavePeopleTimeline.totalFrames}
+        fps={leavePeopleTimeline.fps}
+        width={1080}
+        height={1920}
+      />
+      <Still
+        id="LeavePeoplePsycologyThumb"
+        component={LeavePeoplePsycologyThumb}
+        width={1080}
+        height={1920}
+      />
       {/* --- Dark Psychology: Psychological Reactance / Forbidden Gate Trap (1080x1920, 30fps) --- */}
       <Composition
         id="PsychologicalReactanceShort"
@@ -444,7 +462,7 @@ export const RemotionRoot: React.FC = () => {
         height={1920}
         defaultProps={defaultProjectConfig}
         calculateMetadata={({ props }) => {
-          const currentFps = props.fps || 60;
+          const currentFps = props.fps || 30;
           return {
             durationInFrames: calculateTotalFrames(props.scenes, currentFps),
             fps: currentFps,
@@ -469,7 +487,7 @@ export const RemotionRoot: React.FC = () => {
         height={1080}
         defaultProps={defaultProjectConfig}
         calculateMetadata={({ props }) => {
-          const currentFps = props.fps || 60;
+          const currentFps = props.fps || 30;
           return {
             durationInFrames: calculateTotalFrames(props.scenes, currentFps),
             fps: currentFps,

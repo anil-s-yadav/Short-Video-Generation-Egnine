@@ -3,7 +3,7 @@ const fs = require("fs");
 const os = require("os");
 const path = require("path");
 
-const HW_CACHE_VERSION = 2;
+const HW_CACHE_VERSION = 3;
 
 function findRemotionCompositorBinary(toolName, rootDir) {
   const ext = process.platform === "win32" ? ".exe" : "";
@@ -250,7 +250,7 @@ function detectHardwareCapabilities(rootDir, { forceRefresh = false } = {}) {
   let tier = "balanced";
   if (logicalCpus <= 4 || totalRamGb <= 8.5) {
     tier = "low";
-  } else if (logicalCpus >= 12 && totalRamGb >= 16) {
+  } else if (logicalCpus >= 10 && totalRamGb >= 14.5) {
     tier = "high";
   }
 
@@ -265,13 +265,13 @@ function detectHardwareCapabilities(rootDir, { forceRefresh = false } = {}) {
     clipWorkers = 2;
     x264PresetFinal = "ultrafast";
   } else if (tier === "high") {
-    renderConcurrency = Math.min(8, Math.max(4, Math.round(logicalCpus * 0.45)));
-    offthreadVideoThreads = Math.min(4, Math.max(2, Math.floor(physicalApprox / 2)));
+    renderConcurrency = Math.min(8, Math.max(4, Math.round(logicalCpus * 0.67)));
+    offthreadVideoThreads = Math.min(4, Math.max(2, Math.floor(logicalCpus / 3)));
     clipWorkers = Math.min(8, Math.max(4, physicalApprox));
-    x264PresetFinal = "veryfast";
+    x264PresetFinal = "superfast";
   } else {
     // Balanced 4C/8T laptops (e.g. i5-10310U) or 6-8T mid desktops
-    renderConcurrency = Math.max(2, Math.min(4, Math.round(logicalCpus * 0.38)));
+    renderConcurrency = Math.max(3, Math.min(6, Math.round(logicalCpus * 0.5)));
     offthreadVideoThreads = 2;
     clipWorkers = Math.min(4, Math.max(2, physicalApprox));
     x264PresetFinal = "veryfast";
@@ -279,8 +279,14 @@ function detectHardwareCapabilities(rootDir, { forceRefresh = false } = {}) {
 
   const freeRamMb = Math.floor(os.freemem() / (1024 * 1024));
   const safeRamMb = Math.min(ramMb, Math.max(2048, freeRamMb));
-  const offthreadCacheMb = Math.max(256, Math.min(1024, Math.floor(safeRamMb * 0.04)));
-  const mediaCacheMb = Math.max(128, Math.min(512, Math.floor(safeRamMb * 0.02)));
+  const offthreadCacheMb =
+    tier === "low"
+      ? Math.max(256, Math.min(512, Math.floor(safeRamMb * 0.04)))
+      : Math.max(512, Math.min(1024, Math.floor(ramMb * 0.05)));
+  const mediaCacheMb =
+    tier === "low"
+      ? Math.max(128, Math.min(256, Math.floor(safeRamMb * 0.02)))
+      : Math.max(256, Math.min(512, Math.floor(ramMb * 0.025)));
 
   const profile = {
     version: HW_CACHE_VERSION,

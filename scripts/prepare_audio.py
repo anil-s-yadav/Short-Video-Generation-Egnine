@@ -39,12 +39,38 @@ DEFAULT_RED_WORDS = {"गलत", "नहीं", "नफ़रत", "दुश�
 DEFAULT_GOLD_WORDS = {"क़रीब", "मदद", "वफ़ादार", "दोस्त", "ख़ास", "दिमाग़", "सलाह", "राय", "मदद माँगो", "असली", "कंट्रोल", "ट्रिक", "साइकोलॉजी"}
 
 
+# Cross-script phonetic skeleton map (Devanagari + Urdu/Arabic -> shared Latin consonants)
+_PHONETIC_MAP = str.maketrans({
+    # Devanagari single-codepoint consonants & base vowels
+    "क": "k", "ख": "k", "ग": "g", "घ": "g", "ङ": "n",
+    "च": "c", "छ": "c", "ज": "j", "झ": "j", "ञ": "n",
+    "ट": "t", "ठ": "t", "ड": "d", "ढ": "d", "ण": "n",
+    "त": "t", "थ": "t", "द": "d", "ध": "d", "न": "n",
+    "प": "p", "फ": "f", "ब": "b", "भ": "b", "म": "m",
+    "य": "y", "र": "r", "ल": "l", "व": "w", "श": "s", "ष": "s", "स": "s", "ह": "h",
+    "अ": "a", "आ": "a", "इ": "i", "ई": "i", "उ": "u", "ऊ": "u", "ए": "e", "ऐ": "e", "ओ": "o", "औ": "o",
+    # Urdu / Perso-Arabic consonants
+    "ب": "b", "پ": "p", "ت": "t", "ٹ": "t", "ث": "s", "ج": "j", "چ": "c", "ح": "h", "خ": "k",
+    "د": "d", "ڈ": "d", "ذ": "z", "ر": "r", "ڑ": "r", "ز": "z", "ژ": "z", "س": "s", "ش": "s",
+    "ص": "s", "ض": "z", "ط": "t", "ظ": "z", "ع": "a", "غ": "g", "ف": "f", "ق": "k",
+    "ک": "k", "گ": "g", "ل": "l", "م": "m", "ن": "n", "ں": "n", "و": "w", "ہ": "h", "ھ": "h",
+    "ی": "y", "ے": "y", "ئ": "y", "ا": "a", "آ": "a", "أ": "a",
+})
+
+_STRIP_DIACRITICS_RE = re.compile(
+    r"[\u0900-\u0903\u093a-\u094f\u0951-\u0957\u0962-\u0963\u064b-\u065f\u0670\u06d6-\u06ed।,\.\?!\"'—–\-:;()\[\]{}\s]+"
+)
+
+
 def normalize_phonetic(w: str) -> str:
     s = w.lower().strip()
-    s = re.sub(r"[।,\.\?!\"'—–\-:;()\[\]{}]", "", s)
-    s = s.replace("क़", "क").replace("ख़", "ख").replace("ग़", "ग").replace("ज़", "ज").replace("फ़", "फ")
-    s = s.replace("ँ", "ं")
-    return s
+    for a, b in (("क़", "क"), ("ख़", "ख"), ("ग़", "ग"), ("ज़", "ज"), ("फ़", "फ"), ("ड़", "ड"), ("ढ़", "ढ"), ("क्ष", "क"), ("ज्ञ", "ग")):
+        s = s.replace(a, b)
+    s = _STRIP_DIACRITICS_RE.sub("", s)
+    s = s.translate(_PHONETIC_MAP)
+    s = re.sub(r"[aeiou]", "", s)
+    s = s.replace("v", "w").replace("ph", "f").replace("sh", "s").replace("ch", "c").replace("q", "k")
+    return s or w.lower().strip()
 
 
 def find_voiceover(slug: str) -> Path:
@@ -462,6 +488,8 @@ def resolve_cached_whisper_model(preferred: str) -> tuple[str, bool]:
 
 
 def run_whisper(wav_path: Path, model_size: str) -> list[tuple[float, float, str]]:
+    os.environ.setdefault("HF_HUB_DISABLE_XET", "1")
+    import av
     from faster_whisper import WhisperModel
 
     resolved_size, is_local = resolve_cached_whisper_model(model_size)
@@ -485,21 +513,51 @@ def run_whisper(wav_path: Path, model_size: str) -> list[tuple[float, float, str
         cpu_threads=threads,
         local_files_only=is_local,
     )
-    segs, _ = model.transcribe(
-        str(wav_path),
-        language="hi",
-        word_timestamps=True,
-        beam_size=5,
-        vad_filter=False,
-        condition_on_previous_text=False,
-    )
+    # Split into pause-bounded chunks (~5-10s) and pass PyAV 16kHz float32 arrays directly
+    # (avoids faster-whisper/av>=17 metadata_errors crash and 30s Hindi window drift)
+    with av.open(str(wav_path)) as c:
+        resampler = av.AudioResampler(format="flt", layout="mono", rate=16000)
+        chunks = [resampler.resample(fr)[0].to_ndarray().reshape(-1) for fr in c.decode(audio=0)]
+    audio_16k = np.concatenate(chunks).astype(np.float32) if chunks else np.zeros(0, dtype=np.float32)
+    total_sec = len(audio_16k) / 16000.0
+
+    win16 = 160  # 10ms
+    nw = len(audio_16k) // win16
+    rms16 = np.sqrt(np.mean(audio_16k[: nw * win16].reshape(nw, win16) ** 2, axis=1) + 1e-12)
+    act16 = rms16 > (10 ** (-34.0 / 20.0))
+    splits = [0.0]
+    i = 0
+    while i < nw:
+        if not act16[i]:
+            j = i
+            while j < nw and not act16[j]:
+                j += 1
+            if (j - i) >= 6:
+                mid = ((i + j) * 0.5) * 0.01
+                if mid - splits[-1] >= 4.0 and (total_sec - mid) >= 2.0:
+                    splits.append(mid)
+            i = j
+        else:
+            i += 1
+    splits.append(total_sec)
+
     words: list[tuple[float, float, str]] = []
-    for seg in segs:
-        if getattr(seg, "words", None):
-            for w in seg.words:
-                txt = (w.word or "").strip()
-                if txt:
-                    words.append((float(w.start), float(w.end), txt))
+    for a, b in zip(splits[:-1], splits[1:]):
+        seg_arr = audio_16k[int(a * 16000) : int(b * 16000)]
+        segs_gen, _ = model.transcribe(
+            seg_arr,
+            language="hi",
+            condition_on_previous_text=False,
+            word_timestamps=True,
+            beam_size=5,
+            vad_filter=False,
+        )
+        for seg in list(segs_gen):
+            if getattr(seg, "words", None):
+                for w in seg.words:
+                    txt = (w.word or "").strip()
+                    if txt:
+                        words.append((a + float(w.start), a + float(w.end), txt))
     return words
 
 

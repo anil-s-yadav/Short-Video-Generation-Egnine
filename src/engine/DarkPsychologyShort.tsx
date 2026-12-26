@@ -73,17 +73,33 @@ export type DarkOverlayItem =
   | {
       type: "pill";
       atFrame: number;
+      durationFrames?: number;
+      topPct?: number;
+      topPercent?: number;
       title: string;
       subtitle?: string;
       borderColor?: string;
       titleColor?: string;
       subtitleColor?: string;
+    }
+  | {
+      type: "flash-text";
+      atFrame: number;
+      durationFrames?: number;
+      topPct?: number;
       topPercent?: number;
+      text: string;
+      color?: string;
+      fontSize?: number;
     }
   | {
       type: "split-labels";
       atFrame: number;
+      durationFrames?: number;
+      topPct?: number;
+      topPercent?: number;
       secondOffsetFrames?: number;
+      fadeSecondTo?: number;
       leftText: string;
       rightText: string;
       leftColor?: string;
@@ -92,6 +108,9 @@ export type DarkOverlayItem =
   | {
       type: "stamp";
       atFrame: number;
+      durationFrames?: number;
+      topPct?: number;
+      topPercent?: number;
       text: string;
       color?: string;
       rotateDeg?: number;
@@ -133,6 +152,8 @@ export interface DarkSceneSpec {
     easing?: "out" | "inOut" | "linear";
   };
   glitchAtFrames?: number[];
+  flicker?: { fromFrame?: number; toFrame?: number; intensity?: number };
+  peakGlowEndFrames?: number;
   overlays?: DarkOverlayItem[];
 }
 
@@ -150,6 +171,7 @@ export interface DarkTimelineSpec {
   audioFile: string;
   totalFrames: number;
   vignetteOpacity?: number;
+  safeZone?: { left?: number; right?: number };
   bgmSwitches?: DarkBgmSwitchSpec[];
   scenes: DarkSceneSpec[];
   captions: DarkCaptionChunk[];
@@ -174,7 +196,11 @@ const SceneAudioCues: React.FC<{ sfx?: DarkSfxCue[]; sceneDuration: number }> = 
   );
 };
 
-const OverlayLayer: React.FC<{ overlays?: DarkOverlayItem[] }> = ({ overlays }) => {
+const OverlayLayer: React.FC<{
+  overlays?: DarkOverlayItem[];
+  leftPx?: number;
+  rightPx?: number;
+}> = ({ overlays, leftPx = 140, rightPx = 140 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   if (!overlays || overlays.length === 0) return null;
@@ -184,6 +210,15 @@ const OverlayLayer: React.FC<{ overlays?: DarkOverlayItem[] }> = ({ overlays }) 
       {overlays.map((ov, idx) => {
         if (frame < ov.atFrame) return null;
         const rel = frame - ov.atFrame;
+        const dur = "durationFrames" in ov ? ov.durationFrames : undefined;
+        if (dur !== undefined && rel >= dur) return null;
+        const exitOpacity =
+          dur !== undefined
+            ? interpolate(rel, [Math.max(0, dur - 8), dur], [1, 0], {
+                extrapolateLeft: "clamp",
+                extrapolateRight: "clamp",
+              })
+            : 1;
 
         if (ov.type === "pill") {
           const pop = spring({ frame: rel, fps, config: { damping: 13, stiffness: 320, mass: 0.5 } });
@@ -194,13 +229,14 @@ const OverlayLayer: React.FC<{ overlays?: DarkOverlayItem[] }> = ({ overlays }) 
               key={idx}
               style={{
                 position: "absolute",
-                top: `${ov.topPercent ?? 18.5}%`,
-                left: 140,
-                right: 140,
+                top: `${ov.topPct ?? ov.topPercent ?? 18.5}%`,
+                left: leftPx,
+                right: rightPx,
                 display: "flex",
                 justifyContent: "center",
                 pointerEvents: "none",
                 zIndex: 70,
+                opacity: exitOpacity,
                 transform: `scale(${sc.toFixed(4)})`,
               }}
             >
@@ -212,7 +248,7 @@ const OverlayLayer: React.FC<{ overlays?: DarkOverlayItem[] }> = ({ overlays }) 
                   gap: 4,
                   padding: "12px 26px",
                   borderRadius: 18,
-                  backgroundColor: "rgba(10, 12, 18, 0.92)",
+                  backgroundColor: "rgba(10, 12, 18, 0.90)",
                   border: `2.5px solid ${border}`,
                   boxShadow: `0 10px 28px rgba(0, 0, 0, 0.82), 0 0 22px ${border}55`,
                 }}
@@ -247,6 +283,44 @@ const OverlayLayer: React.FC<{ overlays?: DarkOverlayItem[] }> = ({ overlays }) 
           );
         }
 
+        if (ov.type === "flash-text") {
+          const pop = spring({ frame: rel, fps, config: { damping: 12, stiffness: 380, mass: 0.45 } });
+          const sc = interpolate(pop, [0, 1], [0.8, 1.04]);
+          const col = ov.color ?? "#FF2A2A";
+          return (
+            <div
+              key={idx}
+              style={{
+                position: "absolute",
+                top: `${ov.topPct ?? ov.topPercent ?? 19.0}%`,
+                left: leftPx,
+                right: rightPx,
+                display: "flex",
+                justifyContent: "center",
+                pointerEvents: "none",
+                zIndex: 73,
+                opacity: exitOpacity,
+                transform: `scale(${sc.toFixed(4)})`,
+              }}
+            >
+              <span
+                style={{
+                  fontFamily: PSYCH_HINDI_FONT,
+                  fontWeight: 900,
+                  fontSize: ov.fontSize ?? 52,
+                  color: col,
+                  WebkitTextStroke: "8px #05070B",
+                  paintOrder: "stroke fill",
+                  textShadow: `0 8px 24px rgba(0,0,0,0.95), 0 0 22px ${col}88`,
+                  whiteSpace: "nowrap",
+                }}
+              >
+                {ov.text}
+              </span>
+            </div>
+          );
+        }
+
         if (ov.type === "split-labels") {
           const leftColor = ov.leftColor ?? "#FF2A2A";
           const rightColor = ov.rightColor ?? "#FFD700";
@@ -256,19 +330,27 @@ const OverlayLayer: React.FC<{ overlays?: DarkOverlayItem[] }> = ({ overlays }) 
           const popR = showRight
             ? spring({ frame: rel - offset, fps, config: { damping: 12, stiffness: 320, mass: 0.5 } })
             : 0;
+          const rightDim =
+            showRight && ov.fadeSecondTo !== undefined
+              ? interpolate(rel - offset, [18, 54], [1, ov.fadeSecondTo], {
+                  extrapolateLeft: "clamp",
+                  extrapolateRight: "clamp",
+                })
+              : 1;
           return (
             <div
               key={idx}
               style={{
                 position: "absolute",
-                top: "18.5%",
-                left: 140,
-                right: 140,
+                top: `${ov.topPct ?? ov.topPercent ?? 18.5}%`,
+                left: leftPx,
+                right: rightPx,
                 display: "flex",
                 justifyContent: "space-between",
                 alignItems: "center",
                 gap: 16,
                 zIndex: 70,
+                opacity: exitOpacity,
                 pointerEvents: "none",
               }}
             >
@@ -294,6 +376,7 @@ const OverlayLayer: React.FC<{ overlays?: DarkOverlayItem[] }> = ({ overlays }) 
                     backgroundColor: "rgba(14, 12, 8, 0.92)",
                     border: `2.5px solid ${rightColor}`,
                     boxShadow: `0 10px 26px rgba(0, 0, 0, 0.85), 0 0 20px ${rightColor}55`,
+                    opacity: rightDim,
                     transform: `scale(${interpolate(popR, [0, 1], [0.78, 1.0]).toFixed(4)})`,
                   }}
                 >
@@ -308,6 +391,7 @@ const OverlayLayer: React.FC<{ overlays?: DarkOverlayItem[] }> = ({ overlays }) 
 
         if (ov.type === "stamp") {
           const color = ov.color ?? "#FF2A2A";
+          const hasDevanagari = /[\u0900-\u097F]/.test(ov.text);
           const slam = spring({ frame: rel, fps, config: { damping: 11, stiffness: 360, mass: 0.45 } });
           const sc = interpolate(slam, [0, 1], [1.65, 1.0]);
           return (
@@ -315,13 +399,14 @@ const OverlayLayer: React.FC<{ overlays?: DarkOverlayItem[] }> = ({ overlays }) 
               key={idx}
               style={{
                 position: "absolute",
-                top: "18.8%",
-                left: 140,
-                right: 140,
+                top: `${ov.topPct ?? ov.topPercent ?? 18.8}%`,
+                left: leftPx,
+                right: rightPx,
                 display: "flex",
                 justifyContent: "center",
                 pointerEvents: "none",
                 zIndex: 74,
+                opacity: exitOpacity,
                 transform: `rotate(${ov.rotateDeg ?? -7}deg) scale(${sc.toFixed(4)})`,
               }}
             >
@@ -335,7 +420,16 @@ const OverlayLayer: React.FC<{ overlays?: DarkOverlayItem[] }> = ({ overlays }) 
                   boxShadow: `0 12px 34px rgba(0, 0, 0, 0.88), 0 0 32px ${color}66`,
                 }}
               >
-                <span style={{ fontFamily: PSYCH_UI_FONT, fontWeight: 900, fontSize: 52, letterSpacing: "0.08em", color }}>
+                <span
+                  style={{
+                    fontFamily: hasDevanagari ? PSYCH_HINDI_FONT : PSYCH_UI_FONT,
+                    fontWeight: 900,
+                    fontSize: hasDevanagari ? 48 : 52,
+                    letterSpacing: hasDevanagari ? "0.04em" : "0.08em",
+                    color,
+                    whiteSpace: "nowrap",
+                  }}
+                >
                   {ov.text}
                 </span>
               </div>
@@ -498,10 +592,12 @@ const OverlayLayer: React.FC<{ overlays?: DarkOverlayItem[] }> = ({ overlays }) 
   );
 };
 
-export const DarkPsychologyScene: React.FC<{ scene: DarkSceneSpec; overlayOnly?: boolean }> = ({
-  scene,
-  overlayOnly = false,
-}) => {
+export const DarkPsychologyScene: React.FC<{
+  scene: DarkSceneSpec;
+  overlayOnly?: boolean;
+  leftPx?: number;
+  rightPx?: number;
+}> = ({ scene, overlayOnly = false, leftPx = 140, rightPx = 140 }) => {
   const frame = useCurrentFrame();
   const steps: DarkPunchCutSpec[] =
     scene.punchSteps && scene.punchSteps.length > 0
@@ -547,6 +643,27 @@ export const DarkPsychologyScene: React.FC<{ scene: DarkSceneSpec; overlayOnly?:
   }
 
   const isStillImage = Boolean(scene.clip && /\.(png|jpe?g|webp)$/i.test(scene.clip));
+  let flickerOpacity = 0;
+  if (scene.flicker) {
+    const fStart = scene.flicker.fromFrame ?? 0;
+    const fEnd = scene.flicker.toFrame ?? scene.durationFrames;
+    if (frame >= fStart && frame <= fEnd) {
+      const intensity = scene.flicker.intensity ?? 0.1;
+      const pulse = 0.5 + 0.5 * Math.sin(frame * 1.45 + Math.cos(frame * 0.55) * 1.3);
+      flickerOpacity = intensity * pulse;
+    }
+  }
+
+  const peakGlow =
+    scene.peakGlowEndFrames && scene.peakGlowEndFrames > 0
+      ? interpolate(
+          frame,
+          [Math.max(0, scene.durationFrames - scene.peakGlowEndFrames), scene.durationFrames - 1],
+          [0, 0.24],
+          { extrapolateLeft: "clamp", extrapolateRight: "clamp" }
+        )
+      : 0;
+
   let videoEl: React.ReactNode = overlayOnly || !scene.clip ? null : (
     <AbsoluteFill
       style={{
@@ -563,6 +680,7 @@ export const DarkPsychologyScene: React.FC<{ scene: DarkSceneSpec; overlayOnly?:
         <OffthreadVideo
           src={staticFile(scene.clip)}
           muted
+          toneMapped={false}
           style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center center" }}
         />
       )}
@@ -583,17 +701,41 @@ export const DarkPsychologyScene: React.FC<{ scene: DarkSceneSpec; overlayOnly?:
     <SceneStage mode="room" driftMode="push-in" driftScaleEnd={1.0} transitionIn={{ type: "none" }} transitionOut={{ type: "none" }}>
       {!overlayOnly && <SceneAudioCues sfx={scene.sfx} sceneDuration={scene.durationFrames} />}
       {videoEl}
+      {flickerOpacity > 0.005 && (
+        <AbsoluteFill
+          style={{
+            backgroundColor: "#040508",
+            opacity: flickerOpacity,
+            pointerEvents: "none",
+            zIndex: 55,
+          }}
+        />
+      )}
+      {peakGlow > 0.005 && (
+        <AbsoluteFill
+          style={{
+            background: "radial-gradient(circle at 50% 34%, rgba(255, 42, 42, 0.35) 0%, rgba(255, 215, 0, 0.16) 45%, transparent 78%)",
+            opacity: peakGlow,
+            pointerEvents: "none",
+            zIndex: 56,
+          }}
+        />
+      )}
       {steps
         .filter((s) => Boolean(s.flashColor))
         .map((s, fi) => (
           <ImpactFlash key={fi} atFrame={s.atFrame} durationFrames={4} color={s.flashColor!} peakOpacity={0.22} />
         ))}
-      <OverlayLayer overlays={scene.overlays} />
+      <OverlayLayer overlays={scene.overlays} leftPx={leftPx} rightPx={rightPx} />
     </SceneStage>
   );
 };
 
-export const KineticHindiCaptions: React.FC<{ captions: DarkCaptionChunk[] }> = ({ captions }) => {
+export const KineticHindiCaptions: React.FC<{
+  captions: DarkCaptionChunk[];
+  leftPx?: number;
+  rightPx?: number;
+}> = ({ captions, leftPx = 140, rightPx = 140 }) => {
   const frame = useCurrentFrame();
   const active = [...captions].reverse().find((c) => frame >= c.startFrame && frame <= c.endFrame);
   if (!active) return null;
@@ -613,8 +755,8 @@ export const KineticHindiCaptions: React.FC<{ captions: DarkCaptionChunk[] }> = 
       style={{
         position: "absolute",
         top: "66%",
-        left: 140,
-        right: 140,
+        left: leftPx,
+        right: rightPx,
         transform: `translateY(-50%) scale(${popScale.toFixed(4)})`,
         display: "flex",
         flexWrap: "wrap",
@@ -667,21 +809,25 @@ export const KineticHindiCaptions: React.FC<{ captions: DarkCaptionChunk[] }> = 
 export const DarkPsychologyShort: React.FC<{
   timeline: DarkTimelineSpec;
   overlayOnly?: boolean;
-}> = ({ timeline, overlayOnly = false }) => {
+  customAudio?: React.ReactNode;
+}> = ({ timeline, overlayOnly = false, customAudio }) => {
   const vig = timeline.vignetteOpacity ?? 0.24;
+  const leftPx = timeline.safeZone?.left ?? 140;
+  const rightPx = timeline.safeZone?.right ?? 140;
 
   return (
     <AbsoluteFill style={{ backgroundColor: overlayOnly ? "transparent" : "#040508", overflow: "hidden" }}>
-      {!overlayOnly && (
-        <>
-          <Audio src={staticFile(timeline.audioFile)} volume={1.0} />
-          {(timeline.bgmSwitches ?? []).map((bgm, idx) => (
-            <Sequence key={`bgm-${idx}`} from={bgm.fromFrame} durationInFrames={bgm.durationFrames} layout="none">
-              <Audio src={getBgmSrc(bgm.bgmKey)} startFrom={bgm.startFrom ?? 0} loop volume={bgm.volume ?? 0.26} />
-            </Sequence>
-          ))}
-        </>
-      )}
+      {!overlayOnly &&
+        (customAudio ?? (
+          <>
+            <Audio src={staticFile(timeline.audioFile)} volume={1.0} />
+            {(timeline.bgmSwitches ?? []).map((bgm, idx) => (
+              <Sequence key={`bgm-${idx}`} from={bgm.fromFrame} durationInFrames={bgm.durationFrames} layout="none">
+                <Audio src={getBgmSrc(bgm.bgmKey)} startFrom={bgm.startFrom ?? 0} loop volume={bgm.volume ?? 0.26} />
+              </Sequence>
+            ))}
+          </>
+        ))}
 
       {timeline.scenes.map((scene) => (
         <Sequence
@@ -690,7 +836,7 @@ export const DarkPsychologyShort: React.FC<{
           durationInFrames={scene.durationFrames}
           premountFor={8}
         >
-          <DarkPsychologyScene scene={scene} overlayOnly={overlayOnly} />
+          <DarkPsychologyScene scene={scene} overlayOnly={overlayOnly} leftPx={leftPx} rightPx={rightPx} />
         </Sequence>
       ))}
 
@@ -702,7 +848,7 @@ export const DarkPsychologyShort: React.FC<{
         }}
       />
 
-      <KineticHindiCaptions captions={timeline.captions} />
+      <KineticHindiCaptions captions={timeline.captions} leftPx={leftPx} rightPx={rightPx} />
     </AbsoluteFill>
   );
 };

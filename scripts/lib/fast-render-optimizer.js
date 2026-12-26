@@ -7,6 +7,140 @@ const { bundle } = require("@remotion/bundler");
 const { renderMedia, renderStill } = require("@remotion/renderer");
 const { detectHardwareCapabilities } = require("./media-tools");
 
+function syncBinaryFile(srcPath, dstPath) {
+  const st = fs.statSync(srcPath);
+  if (fs.existsSync(dstPath)) {
+    const dstSt = fs.statSync(dstPath);
+    if (dstSt.size === st.size && Math.trunc(dstSt.mtimeMs) === Math.trunc(st.mtimeMs)) {
+      return;
+    }
+  }
+  fs.copyFileSync(srcPath, dstPath);
+  fs.utimesSync(dstPath, st.atime, st.mtime);
+}
+
+/**
+ * Prepare a hybrid Remotion binaries directory combining Remotion's compositor (`remotion.exe`)
+ * with the host's full local FFmpeg/FFprobe so AMD (`h264_amf`) / Intel (`h264_qsv`) encoding works.
+ */
+function ensureRemotionHwBinariesDir(rootDir, hw) {
+  if (
+    !hw ||
+    !hw.isFullFfmpegBuild ||
+    (hw.preferredEncoder !== "h264_amf" && hw.preferredEncoder !== "h264_qsv")
+  ) {
+    return null;
+  }
+  if (!hw.ffmpegBin || !hw.ffprobeBin || !fs.existsSync(hw.ffmpegBin) || !fs.existsSync(hw.ffprobeBin)) {
+    return null;
+  }
+
+  const ext = process.platform === "win32" ? ".exe" : "";
+  const remotionScope = path.join(rootDir, "node_modules", "@remotion");
+  if (!fs.existsSync(remotionScope)) return null;
+
+  let compDir = null;
+  for (const entry of fs.readdirSync(remotionScope, { withFileTypes: true })) {
+    if (!entry.isDirectory() || !entry.name.startsWith("compositor-")) continue;
+    const candidate = path.join(remotionScope, entry.name);
+    if (fs.existsSync(path.join(candidate, `remotion${ext}`))) {
+      compDir = candidate;
+      break;
+    }
+  }
+  if (!compDir) return null;
+
+  const binDir = path.join(rootDir, ".remotion-tmp", "hw-bin");
+  fs.mkdirSync(binDir, { recursive: true });
+
+  try {
+    for (const name of fs.readdirSync(compDir)) {
+      if (name === `ffmpeg${ext}` || name === `ffprobe${ext}`) continue;
+      const src = path.join(compDir, name);
+      const dst = path.join(binDir, name);
+      const st = fs.statSync(src);
+      if (st.isDirectory()) continue;
+      if (fs.existsSync(dst)) {
+        const dstSt = fs.statSync(dst);
+        if (dstSt.size === st.size && Math.trunc(dstSt.mtimeMs) === Math.trunc(st.mtimeMs)) continue;
+        fs.rmSync(dst, { force: true });
+      }
+      try {
+        fs.linkSync(src, dst);
+      } catch {
+        syncBinaryFile(src, dst);
+      }
+    }
+    syncBinaryFile(hw.ffmpegBin, path.join(binDir, `ffmpeg${ext}`));
+    syncBinaryFile(hw.ffprobeBin, path.join(binDir, `ffprobe${ext}`));
+    return binDir;
+  } catch {
+    return null;
+  }
+}
+
+function buildHardwareFfmpegOverride({ hwEncoder = null, isDraft = false, videoBitrate = "12M", keyframeExpr = null } = {}) {
+  const useCustomEnc = hwEncoder === "h264_amf" || hwEncoder === "h264_qsv";
+  if (!useCustomEnc && !keyframeExpr) return undefined;
+
+  return ({ args }) => {
+    // Guard: only modify the H.264 video encode invocation
+    const isLibx264 = args.includes("libx264");
+    const isH264 = isLibx264 || args.some((a) => /h264/i.test(a));
+    if (!isH264) {
+      return args;
+    }
+
+    const out = [];
+    const lastIdx = args.length - 1;
+    const skipNextFlags = new Set(["-crf", "-preset", "-b:v", "-maxrate", "-bufsize"]);
+    const targetBr = isDraft ? "4M" : (videoBitrate || "12M");
+    const targetMbps = parseFloat(String(targetBr)) || 12;
+    const maxBr = isDraft ? "6M" : `${Math.round(targetMbps * 1.25)}M`;
+    const bufBr = isDraft ? "12M" : `${Math.round(targetMbps * 2)}M`;
+
+    for (let i = 0; i < lastIdx; i++) {
+      const tok = args[i];
+      if (useCustomEnc && tok === "-c:v" && args[i + 1] === "libx264") {
+        if (hwEncoder === "h264_amf") {
+          out.push(
+            "-c:v",
+            "h264_amf",
+            "-usage",
+            "transcoding",
+            "-quality",
+            "speed",
+            "-rc",
+            "vbr_peak",
+            "-b:v",
+            targetBr,
+            "-maxrate",
+            maxBr,
+            "-bufsize",
+            bufBr
+          );
+        } else {
+          out.push("-c:v", "h264_qsv", "-preset", "faster", "-b:v", targetBr, "-maxrate", maxBr);
+        }
+        i += 1;
+        continue;
+      }
+      if (useCustomEnc && skipNextFlags.has(tok)) {
+        i += 1;
+        continue;
+      }
+      out.push(tok);
+    }
+
+    if (keyframeExpr) {
+      if (isLibx264 && !useCustomEnc) out.push("-sc_threshold", "0");
+      out.push("-bf", "0", "-force_key_frames", keyframeExpr);
+    }
+    out.push(args[lastIdx]);
+    return out;
+  };
+}
+
 /**
  * Derive CPU, GPU, RAM, and Chromium settings tuned dynamically for this host PC:
  * - Scales safely from low-core/8GB laptops up to multi-core/GPU workstations
@@ -23,6 +157,9 @@ function computeHardwareRenderProfile({ rootDir = path.resolve(__dirname, "..", 
   const chromiumOptions = { enableMultiProcessOnLinux: true };
   if (gl) chromiumOptions.gl = gl;
 
+  const hwBinDir = swRender ? null : ensureRemotionHwBinariesDir(rootDir, hw);
+  const useCustomHwFfmpeg = Boolean(hwBinDir);
+
   return {
     tier: hw.tier,
     concurrency,
@@ -36,6 +173,8 @@ function computeHardwareRenderProfile({ rootDir = path.resolve(__dirname, "..", 
     x264PresetDraft: hw.x264PresetDraft,
     preferredEncoder: hw.preferredEncoder,
     isFullFfmpegBuild: hw.isFullFfmpegBuild,
+    hwBinDir,
+    useCustomHwFfmpeg,
     glLabel: gl || "default",
   };
 }
@@ -492,6 +631,8 @@ async function renderSinglePartWithProgress({
   serveUrl,
   browser,
   renderOpts,
+  hwOpts = {},
+  singleOverride = null,
   fullSpanAudio = false,
   audioPath,
 }) {
@@ -505,6 +646,7 @@ async function renderSinglePartWithProgress({
   try {
     await renderMedia({
       ...renderOpts,
+      ...hwOpts,
       composition,
       serveUrl,
       puppeteerInstance: browser,
@@ -514,6 +656,7 @@ async function renderSinglePartWithProgress({
       separateAudioTo: fullSpanAudio ? audioPath : undefined,
       forSeamlessAacConcatenation: fullSpanAudio ? true : undefined,
       onProgress: (p) => reporter.onProgress(p),
+      ...(singleOverride ? { ffmpegOverride: singleOverride } : {}),
       overwrite: true,
     });
     ok = true;
@@ -542,16 +685,28 @@ async function renderDirtyBatch({
   browser,
   renderOpts,
   cacheDir,
+  hwEncoder = null,
+  hwBinDir = null,
+  isDraft = false,
+  videoBitrate = "12M",
   disableBatchSplit = false,
   onPartDone,
 }) {
+  const useCustomHwFfmpeg = Boolean(hwBinDir && (hwEncoder === "h264_amf" || hwEncoder === "h264_qsv"));
+  const hwOpts = useCustomHwFfmpeg ? { binariesDirectory: hwBinDir } : {};
+
   // Single isolated part -> direct render into cache segment
   if (batch.length === 1 || disableBatchSplit) {
     let audioDone = false;
+    const singleOverride = buildHardwareFfmpegOverride({
+      hwEncoder: useCustomHwFfmpeg ? hwEncoder : null,
+      isDraft,
+      videoBitrate,
+    });
     for (const item of batch) {
       const pStart = Date.now();
       const fullSpanAudio =
-        needAudio && item.part.start === 0 && item.part.end === totalFrames - 1;
+        needAudio && !useCustomHwFfmpeg && item.part.start === 0 && item.part.end === totalFrames - 1;
       console.log(
         `[RENDER PART] ${item.part.id} (Scene ${item.part.sceneId}: ${item.part.sceneName}, f${item.part.start}..${item.part.end})...`
       );
@@ -562,6 +717,8 @@ async function renderDirtyBatch({
         serveUrl,
         browser,
         renderOpts,
+        hwOpts,
+        singleOverride,
         fullSpanAudio,
         audioPath,
       });
@@ -574,8 +731,9 @@ async function renderDirtyBatch({
 
   const batchStart = batch[0].part.start;
   const batchEnd = batch[batch.length - 1].part.end;
+  // Separate audio.aac avoids libfdk_aac incompatibility when Gyan.FFmpeg handles GPU video encode
   const fullSpanAudio =
-    needAudio && batchStart === 0 && batchEnd === totalFrames - 1;
+    needAudio && !useCustomHwFfmpeg && batchStart === 0 && batchEnd === totalFrames - 1;
   const tmpBatchPath = path.join(cacheDir, `_batch_${batchStart}_${batchEnd}.mp4`);
 
   const relKeyExpr = batch
@@ -597,6 +755,7 @@ async function renderDirtyBatch({
   try {
     await renderMedia({
       ...renderOpts,
+      ...hwOpts,
       composition,
       serveUrl,
       puppeteerInstance: browser,
@@ -606,18 +765,12 @@ async function renderDirtyBatch({
       separateAudioTo: fullSpanAudio ? audioPath : undefined,
       forSeamlessAacConcatenation: fullSpanAudio ? true : undefined,
       onProgress: (p) => batchReporter.onProgress(p),
-      ffmpegOverride: ({ args }) => {
-        // Guard: only modify the H.264 video encode invocation
-        const isLibx264 = args.includes("libx264");
-        const isH264 = isLibx264 || args.some((a) => /h264/i.test(a));
-        if (!isH264) return args;
-        const next = [];
-        for (let i = 0; i < args.length - 1; i++) next.push(args[i]);
-        if (isLibx264) next.push("-sc_threshold", "0");
-        next.push("-bf", "0", "-force_key_frames", `expr:${relKeyExpr}`);
-        next.push(args[args.length - 1]);
-        return next;
-      },
+      ffmpegOverride: buildHardwareFfmpegOverride({
+        hwEncoder: useCustomHwFfmpeg ? hwEncoder : null,
+        isDraft,
+        videoBitrate,
+        keyframeExpr: `expr:${relKeyExpr}`,
+      }),
       overwrite: true,
     });
     batchOk = true;
@@ -665,6 +818,11 @@ async function renderDirtyBatch({
   );
 
   if (fallbackItems.length > 0) {
+    const singleOverride = buildHardwareFfmpegOverride({
+      hwEncoder: useCustomHwFfmpeg ? hwEncoder : null,
+      isDraft,
+      videoBitrate,
+    });
     for (const item of fallbackItems) {
       await renderSinglePartWithProgress({
         item,
@@ -673,6 +831,8 @@ async function renderDirtyBatch({
         serveUrl,
         browser,
         renderOpts,
+        hwOpts,
+        singleOverride,
       });
       onPartDone(item);
     }
