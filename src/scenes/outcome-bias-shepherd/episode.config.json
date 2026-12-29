@@ -1,0 +1,178 @@
+{
+  "slug": "outcome-bias-shepherd",
+  "fps": 30,
+  "totalFrames": 2427,
+  "compositionId": "OutcomeBiasShepherdShort",
+  "thumbId": "OutcomeBiasShepherdThumb",
+  "outFile": "outcome-bias-shepherd-v2.mp4",
+  "scenes": [
+    {
+      "id": 1,
+      "name": "Clip01a",
+      "clip": "outcome-bias-shepherd/clip_01a_wolves_breach.mp4",
+      "start": 0,
+      "end": 105
+    },
+    {
+      "id": 2,
+      "name": "Clip01b",
+      "clip": "outcome-bias-shepherd/clip_01b_shepherd_shock.mp4",
+      "start": 106,
+      "end": 204
+    },
+    {
+      "id": 3,
+      "name": "Clip02",
+      "clip": "outcome-bias-shepherd/clip_02_peaceful_farm.mp4",
+      "start": 205,
+      "end": 299
+    },
+    {
+      "id": 4,
+      "name": "Clip03",
+      "clip": "outcome-bias-shepherd/clip_03_loyal_guard_dog.mp4",
+      "start": 300,
+      "end": 415
+    },
+    {
+      "id": 5,
+      "name": "Clip04",
+      "clip": "outcome-bias-shepherd/clip_04_wolves_flee.mp4",
+      "start": 416,
+      "end": 510
+    },
+    {
+      "id": 6,
+      "name": "Clip05a",
+      "clip": "outcome-bias-shepherd/clip_05a_shepherd_greed.mp4",
+      "start": 511,
+      "end": 601
+    },
+    {
+      "id": 7,
+      "name": "Clip05b",
+      "clip": "outcome-bias-shepherd/clip_05b_empty_pasture.mp4",
+      "start": 602,
+      "end": 689
+    },
+    {
+      "id": 8,
+      "name": "Clip06a",
+      "clip": "outcome-bias-shepherd/clip_06a_half_meat.mp4",
+      "start": 690,
+      "end": 808
+    },
+    {
+      "id": 9,
+      "name": "Clip06b",
+      "clip": "outcome-bias-shepherd/clip_06b_stale_roti.mp4",
+      "start": 809,
+      "end": 875
+    },
+    {
+      "id": 10,
+      "name": "Clip07a",
+      "clip": "outcome-bias-shepherd/clip_07a_thin_dog_ribs.mp4",
+      "start": 876,
+      "end": 925
+    },
+    {
+      "id": 11,
+      "name": "Clip07b",
+      "clip": "outcome-bias-shepherd/clip_07b_bushes_failed_bark.mp4",
+      "start": 926,
+      "end": 1023
+    },
+    {
+      "id": 12,
+      "name": "Clip08",
+      "clip": "outcome-bias-shepherd/clip_08_wolves_watching.mp4",
+      "start": 1024,
+      "end": 1110
+    },
+    {
+      "id": 13,
+      "name": "Clip09a",
+      "clip": "outcome-bias-shepherd/clip_09a_broken_fence_wool.mp4",
+      "start": 1111,
+      "end": 1170
+    },
+    {
+      "id": 14,
+      "name": "Clip09b",
+      "clip": "outcome-bias-shepherd/clip_09b_villagers_blame.mp4",
+      "start": 1171,
+      "end": 1316
+    },
+    {
+      "id": 15,
+      "name": "Clip10",
+      "clip": "outcome-bias-shepherd/clip_10_dog_sold.mp4",
+      "start": 1317,
+      "end": 1409
+    },
+    {
+      "id": 16,
+      "name": "Clip11a",
+      "clip": "outcome-bias-shepherd/clip_11a_pack_leaps_fence.mp4",
+      "start": 1410,
+      "end": 1535
+    },
+    {
+      "id": 17,
+      "name": "Clip11b",
+      "clip": "outcome-bias-shepherd/clip_11b_shepherd_screams.mp4",
+      "start": 1536,
+      "end": 1601
+    },
+    {
+      "id": 18,
+      "name": "Clip12a",
+      "clip": "outcome-bias-shepherd/clip_12a_shield_blocks.mp4",
+      "start": 1602,
+      "end": 1746
+    },
+    {
+      "id": 19,
+      "name": "Clip12b",
+      "clip": "outcome-bias-shepherd/clip_12b_brain_disables_shield.mp4",
+      "start": 1747,
+      "end": 1899
+    },
+    {
+      "id": 20,
+      "name": "Clip13a",
+      "clip": "outcome-bias-shepherd/clip_13a_security_turned_off.mp4",
+      "start": 1900,
+      "end": 2006
+    },
+    {
+      "id": 21,
+      "name": "Clip13b",
+      "clip": "outcome-bias-shepherd/clip_13b_servers_breached.mp4",
+      "start": 2007,
+      "end": 2066
+    },
+    {
+      "id": 22,
+      "name": "Clip14a",
+      "clip": "outcome-bias-shepherd/clip_14a_umbrella_wide.mp4",
+      "start": 2067,
+      "end": 2152
+    },
+    {
+      "id": 23,
+      "name": "Clip14b",
+      "clip": "outcome-bias-shepherd/clip_14b_soaked_shoulder_closeup.mp4",
+      "start": 2153,
+      "end": 2244
+    },
+    {
+      "id": 24,
+      "name": "Clip15",
+      "clip": "outcome-bias-shepherd/clip_15_empty_collar_outro.mp4",
+      "start": 2245,
+      "end": 2426
+    }
+  ]
+}

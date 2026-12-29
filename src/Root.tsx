@@ -90,6 +90,9 @@ import psychologicalReactanceTimeline from "./data/psychological_reactance_timel
 import { ParkedCarACShort } from "./scenes/sleep-in-car/ParkedCarACShort";
 import { ParkedCarACThumb } from "./scenes/sleep-in-car/ParkedCarACThumb";
 import { SLEEP_IN_CAR_FPS, SLEEP_IN_CAR_TOTAL_FRAMES } from "./config/timeline";
+import { OutcomeBiasShepherdShort } from "./scenes/outcome-bias-shepherd/OutcomeBiasShepherdShort";
+import { OutcomeBiasShepherdThumb } from "./scenes/outcome-bias-shepherd/OutcomeBiasShepherdThumb";
+import outcomeBiasShepherdTimeline from "./data/outcome_bias_shepherd_timeline.json";
 // __AUTO_EPISODE_IMPORTS__
 
 export const RemotionRoot: React.FC = () => {
@@ -102,6 +105,21 @@ export const RemotionRoot: React.FC = () => {
   return (
     <>
       {/* __AUTO_EPISODES__ */}
+      {/* --- Storybook 3D: Outcome Bias / Shepherd & Guard Dog (1080x1920, 30fps) --- */}
+      <Composition
+        id="OutcomeBiasShepherdShort"
+        component={OutcomeBiasShepherdShort}
+        durationInFrames={outcomeBiasShepherdTimeline.totalFrames}
+        fps={outcomeBiasShepherdTimeline.fps}
+        width={1080}
+        height={1920}
+      />
+      <Still
+        id="OutcomeBiasShepherdThumb"
+        component={OutcomeBiasShepherdThumb}
+        width={1080}
+        height={1920}
+      />
       {/* --- Documentary Short: Parked Car AC / Carbon Monoxide Safety (1080x1920, 30fps, Zero Subtitles) --- */}
       <Composition
         id="ParkedCarACShort"
