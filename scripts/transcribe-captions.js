@@ -9,7 +9,7 @@
  *   1. Automatic speech-burst skeleton (zero API keys needed):
  *      npm run transcribe public/doom-mask/voiceover.mp3
  *   2. Script-aligned exact word timings:
- *      node scripts/transcribe-captions.js public/my-ep/voiceover.mp3 --script=script.txt --fps=60
+ *      node scripts/transcribe-captions.js public/my-ep/voiceover.mp3 --script=script.txt --fps=30
  *   3. Gemini Audio Transcription + Translation (if GEMINI_API_KEY env var is set):
  *      node scripts/transcribe-captions.js public/my-ep/voiceover.mp3 --gemini
  */
@@ -29,7 +29,7 @@ function parseArgs() {
   };
   return {
     audioInput: audioArg || "public/doom-mask/voiceover.mp3",
-    fps: Number(getVal("--fps=", "60")),
+    fps: Number(getVal("--fps=", "30")),
     playbackRate: Number(getVal("--rate=", "1.2")),
     scriptPath: getVal("--script=", null),
     outPath: getVal("--out=", null),

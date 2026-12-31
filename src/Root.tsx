@@ -6,6 +6,17 @@ import {
   YouTubeExplainer,
 } from "./compositions/YouTubeExplainer";
 import { YouTubeShort } from "./compositions/YouTubeShort";
+import {
+  calculateScenePreviewMetadata,
+  ScenePreviewComposition,
+  type ScenePreviewProps,
+} from "./compositions/ScenePreviewComposition";
+import {
+  COOKER_SAFETY_PLUG_FPS,
+  COOKER_SAFETY_PLUG_TOTAL_FRAMES,
+  CookerSafetyPlugShort,
+} from "./compositions/cooker-safety-plug/CookerSafetyPlugShort";
+import { CookerSafetyPlugThumb } from "./scenes/cooker-safety-plug/CookerSafetyPlugThumb";
 import { ShortThumbnail } from "./components/ShortThumbnail";
 import { LastGtaShort, LAST_GTA_TOTAL_FRAMES } from "./compositions/LastGtaShort";
 import { LastGtaThumb } from "./compositions/LastGtaThumb";
@@ -87,6 +98,7 @@ import intermittentReinforcementTimeline from "./data/intermittent_reinforcement
 import { PsychologicalReactanceShort } from "./scenes/psychological-reactance/PsychologicalReactanceShort";
 import { PsychologicalReactanceThumb } from "./scenes/psychological-reactance/PsychologicalReactanceThumb";
 import psychologicalReactanceTimeline from "./data/psychological_reactance_timeline.json";
+<<<<<<< HEAD
 import { ParkedCarACShort } from "./scenes/sleep-in-car/ParkedCarACShort";
 import { ParkedCarACThumb } from "./scenes/sleep-in-car/ParkedCarACThumb";
 import { SLEEP_IN_CAR_FPS, SLEEP_IN_CAR_TOTAL_FRAMES } from "./config/timeline";
@@ -96,10 +108,15 @@ import outcomeBiasShepherdTimeline from "./data/outcome_bias_shepherd_timeline.j
 import { ImmunePrivilegeEyes } from "./scenes/immune-privilege-eyes/ImmunePrivilegeEyes";
 import { ImmunePrivilegeEyesThumb } from "./scenes/immune-privilege-eyes/ImmunePrivilegeEyesThumb";
 import immunePrivilegeEyesTimeline from "./data/immune_privilege_eyes_timeline.json";
+=======
+import { LeavePeoplePsycologyShort } from "./scenes/leave-people-psycology/LeavePeoplePsycologyShort";
+import { LeavePeoplePsycologyThumb } from "./scenes/leave-people-psycology/LeavePeoplePsycologyThumb";
+import leavePeopleTimeline from "./data/leave_people_psycology_timeline.json";
+>>>>>>> 3a8c9ac5691646b8fb375fda16290d209d260d37
 // __AUTO_EPISODE_IMPORTS__
 
 export const RemotionRoot: React.FC = () => {
-  const fps = defaultProjectConfig.fps || 60;
+  const fps = defaultProjectConfig.fps || 30;
   const totalDuration = calculateTotalFrames(
     defaultProjectConfig.scenes,
     fps
@@ -108,16 +125,26 @@ export const RemotionRoot: React.FC = () => {
   return (
     <>
       {/* __AUTO_EPISODES__ */}
+<<<<<<< HEAD
       {/* --- Seinen Anime Science-Thriller: Immune Privilege Eyes (1080x1920, 30fps) --- */}
       <Composition
         id="ImmunePrivilegeEyes"
         component={ImmunePrivilegeEyes}
         durationInFrames={immunePrivilegeEyesTimeline.totalFrames}
         fps={immunePrivilegeEyesTimeline.fps}
+=======
+      {/* --- 2.5D Living Diorama: Cooker Safety Plug (1080x1920, 30fps, 92.02s) --- */}
+      <Composition
+        id="CookerSafetyPlugShort"
+        component={CookerSafetyPlugShort}
+        durationInFrames={COOKER_SAFETY_PLUG_TOTAL_FRAMES}
+        fps={COOKER_SAFETY_PLUG_FPS}
+>>>>>>> 3a8c9ac5691646b8fb375fda16290d209d260d37
         width={1080}
         height={1920}
       />
       <Still
+<<<<<<< HEAD
         id="ImmunePrivilegeEyesThumb"
         component={ImmunePrivilegeEyesThumb}
         width={1080}
@@ -129,10 +156,25 @@ export const RemotionRoot: React.FC = () => {
         component={OutcomeBiasShepherdShort}
         durationInFrames={outcomeBiasShepherdTimeline.totalFrames}
         fps={outcomeBiasShepherdTimeline.fps}
+=======
+        id="CookerSafetyPlugThumb"
+        component={CookerSafetyPlugThumb}
+        width={1080}
+        height={1920}
+      />
+
+      {/* --- Dark Psychology: Short #3 Sunk Cost Fallacy (1080x1920, 30fps) --- */}
+      <Composition
+        id="LeavePeoplePsycologyShort"
+        component={LeavePeoplePsycologyShort}
+        durationInFrames={leavePeopleTimeline.totalFrames}
+        fps={leavePeopleTimeline.fps}
+>>>>>>> 3a8c9ac5691646b8fb375fda16290d209d260d37
         width={1080}
         height={1920}
       />
       <Still
+<<<<<<< HEAD
         id="OutcomeBiasShepherdThumb"
         component={OutcomeBiasShepherdThumb}
         width={1080}
@@ -150,6 +192,10 @@ export const RemotionRoot: React.FC = () => {
       <Still
         id="ParkedCarACThumb"
         component={ParkedCarACThumb}
+=======
+        id="LeavePeoplePsycologyThumb"
+        component={LeavePeoplePsycologyThumb}
+>>>>>>> 3a8c9ac5691646b8fb375fda16290d209d260d37
         width={1080}
         height={1920}
       />
@@ -498,7 +544,7 @@ export const RemotionRoot: React.FC = () => {
         height={1920}
         defaultProps={defaultProjectConfig}
         calculateMetadata={({ props }) => {
-          const currentFps = props.fps || 60;
+          const currentFps = props.fps || 30;
           return {
             durationInFrames: calculateTotalFrames(props.scenes, currentFps),
             fps: currentFps,
@@ -514,6 +560,20 @@ export const RemotionRoot: React.FC = () => {
         defaultProps={defaultProjectConfig}
       />
 
+      <Composition<any, ScenePreviewProps>
+        id="ScenePreview"
+        component={ScenePreviewComposition}
+        durationInFrames={90}
+        fps={30}
+        width={1080}
+        height={1920}
+        defaultProps={{
+          videoName: "placeholder",
+          sceneId: "00_hook",
+        }}
+        calculateMetadata={calculateScenePreviewMetadata}
+      />
+
       <Composition<any, VideoProjectConfig>
         id="YouTubeExplainer"
         component={YouTubeExplainer}
@@ -523,7 +583,7 @@ export const RemotionRoot: React.FC = () => {
         height={1080}
         defaultProps={defaultProjectConfig}
         calculateMetadata={({ props }) => {
-          const currentFps = props.fps || 60;
+          const currentFps = props.fps || 30;
           return {
             durationInFrames: calculateTotalFrames(props.scenes, currentFps),
             fps: currentFps,

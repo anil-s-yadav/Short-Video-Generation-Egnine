@@ -1,0 +1,362 @@
+{
+  "videoName": "cooker-safety-plug",
+  "compositionId": "CookerSafetyPlugShort",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "timingLocked": true,
+  "textMode": "mayank_headlines",
+  "totalDurationSec": 92.02,
+  "totalFrames": 2761,
+  "audio": {
+    "voiceFile": "cooker-safety-plug/voice_tight.wav",
+    "wordsSrt": "cooker-safety-plug/words.srt",
+    "bgmActs": [
+      { "act": 1, "startSec": 0.0, "endSec": 48.39, "file": "bgm/investigative-pulse.mp3", "volume": 0.11, "startOffsetSec": 2.0 },
+      { "act": 2, "startSec": 48.39, "endSec": 61.84, "file": "bgm/suspense-mystery.mp3", "volume": 0.12, "startOffsetSec": 0.5 },
+      { "act": 3, "startSec": 61.84, "endSec": 92.02, "file": "bgm/Reroqui - Suing.mp3", "volume": 0.11, "startOffsetSec": 0.0 }
+    ]
+  },
+  "shots": [
+    {
+      "shotId": 0,
+      "sceneId": "00_hook",
+      "startSec": 0.0,
+      "endSec": 10.04,
+      "startFrame": 0,
+      "endFrame": 301,
+      "spokenText": "प्रेशर कुकर को बम बनने से उसकी सीटी नहीं, ढक्कन पर लगा ये एक छोटा सा पुर्जा बचाता है। पर बीस रुपये की एक गलती इस पूरी सुरक्षा को बेकार कर देती है।",
+      "colorWorld": 1,
+      "worldKey": "reality",
+      "textMode": "mayank_headlines",
+      "headlineTop": "NOT THE WHISTLE",
+      "headlineBottom": "THIS PLUG SAVES YOU",
+      "headlineAccent": "orange",
+      "secondaryBeat": {
+        "atSec": 5.6,
+        "atFrame": 168,
+        "worldKey": "mustard",
+        "headlineTop": "₹20 MISTAKE",
+        "headlineBottom": "ZERO SAFETY",
+        "headlineAccent": "red"
+      },
+      "cameraMotion": "Beat 1: warm kitchen push-in toward brass safety plug under handle; Beat 2: hard cut to mustard tabletop with spring-dropped ₹20 note & fake plug.",
+      "layers": {
+        "bg": "bg_kitchen_stove.png",
+        "secondaryBg": "bg_mustard_table.png",
+        "props": ["prop_cooker_hero.png", "prop_20_rupee.png", "prop_fake_plug.png"],
+        "overlays": ["KineticHeadline", "whistle_red_cross", "plug_gold_spotlight", "shield_crack_pulse"]
+      },
+      "causeAndEffect": "Cooker trembles on lit gas burner -> whistle flashes red X on 'सीटी नहीं' -> push-in lights brass safety plug with gold spotlight ring; Beat 2 drops ₹20 note & fake plug -> contact shadows snap + red shield crack flashes.",
+      "bgmAct": 1,
+      "sfxCues": [
+        { "atSec": 0.08, "file": "sfx/air-hiss.mp3", "volume": 0.14, "note": "subtle cooker steam bed on frame 0" },
+        { "atSec": 1.84, "file": "sfx/stamp.wav", "volume": 0.16, "note": "red cross on whistle ('सीटी नहीं')" },
+        { "atSec": 3.45, "file": "sfx/gold_swipe.wav", "volume": 0.15, "note": "gold spotlight lock on safety plug" },
+        { "atSec": 5.62, "file": "sfx/flip-click.mp3", "volume": 0.16, "note": "crisp cut to mustard tabletop" },
+        { "atSec": 6.18, "file": "sfx/chess_clack.wav", "volume": 0.20, "note": "heavy fake plug landing on wood" },
+        { "atSec": 8.45, "file": "sfx/glass-crack.mp3", "volume": 0.18, "note": "red shield crack on 'बेकार कर देती है'" }
+      ]
+    },
+    {
+      "shotId": 1,
+      "sceneId": "01_scene",
+      "startSec": 10.04,
+      "endSec": 13.25,
+      "startFrame": 301,
+      "endFrame": 398,
+      "spokenText": "सबको लगता है कि भाप ज्यादा हुई तो सीटी अपने आप उठ जाएगी।",
+      "colorWorld": 2,
+      "worldKey": "mustard",
+      "textMode": "mayank_headlines",
+      "headlineTop": "COMMON MYTH",
+      "headlineBottom": "WHISTLE LIFTS",
+      "headlineAccent": "orange",
+      "cameraMotion": "subtle push-in 1.00 -> 1.05 on floating brass/steel whistle",
+      "layers": {
+        "bg": "bg_mustard_table.png",
+        "props": ["prop_whistle.png"],
+        "overlays": ["KineticHeadline", "FlowArrowTrack"]
+      },
+      "causeAndEffect": "Steam flow arrows rise under whistle -> whistle hops up slightly -> contact shadow widens & softens.",
+      "bgmAct": 1,
+      "sfxCues": [
+        { "atSec": 10.2, "file": "sfx/air-hiss.mp3", "volume": 0.15, "note": "steam hiss lifting whistle" },
+        { "atSec": 12.15, "file": "sfx/pin-click.mp3", "volume": 0.16, "note": "whistle valve clink" }
+      ]
+    },
+    {
+      "shotId": 2,
+      "sceneId": "02_scene",
+      "startSec": 13.25,
+      "endSec": 18.63,
+      "startFrame": 398,
+      "endFrame": 559,
+      "spokenText": "लेकिन जब दाल या चावल का झाग पतली नली जाम कर देता है, तो अंदर का खेल बदल जाता है।",
+      "colorWorld": 3,
+      "worldKey": "micro",
+      "textMode": "mayank_headlines",
+      "headlineTop": "HIDDEN CLOG",
+      "headlineBottom": "DAL FOAM TRAP",
+      "headlineAccent": "red",
+      "cameraMotion": "scale 1.08 crop on clip_01_dal_foam_clog.mp4 with subtle dread zoom",
+      "layers": {
+        "bg": "bg_dark_micro_stage.png",
+        "props": [],
+        "clips": ["clip_01_dal_foam_clog.mp4"],
+        "overlays": ["KineticHeadline", "FlowArrowTrack"]
+      },
+      "causeAndEffect": "Frothy dal foam seals steam nozzle (muted Flow clip) -> upward flow arrows stall & turn red + dark vignette tightens.",
+      "bgmAct": 1,
+      "sfxCues": [
+        { "atSec": 15.2, "file": "sfx/thermal-rumble.mp3", "volume": 0.16, "note": "clogged boil rumble" },
+        { "atSec": 17.0, "file": "sfx/tension_pulse.wav", "volume": 0.15, "note": "danger shift" }
+      ]
+    },
+    {
+      "shotId": 3,
+      "sceneId": "03_scene",
+      "startSec": 18.63,
+      "endSec": 22.57,
+      "startFrame": 559,
+      "endFrame": 677,
+      "spokenText": "आम कुकिंग में कुकर के अंदर पानी करीब 120 डिग्री पर उबलता है।",
+      "colorWorld": 3,
+      "worldKey": "micro",
+      "textMode": "mayank_headlines",
+      "headlineTop": "NORMAL COOKING",
+      "headlineBottom": "120°C BOIL",
+      "headlineAccent": "cyan",
+      "cameraMotion": "gentle push-in 1.00 -> 1.05 on glass cutaway cooker",
+      "layers": {
+        "bg": "bg_dark_micro_stage.png",
+        "props": ["prop_glass_cooker.png"],
+        "overlays": ["KineticHeadline", "MechanicalFlipCounter", "LiquidBeakerMeter"]
+      },
+      "causeAndEffect": "Boiling liquid rises slightly inside glass cooker -> brass flip-counter ticks to 120°C -> cool cyan rim glow holds steady.",
+      "bgmAct": 1,
+      "sfxCues": [
+        { "atSec": 20.85, "file": "sfx/flip-click.mp3", "volume": 0.16, "note": "split-flap hits 120°C" }
+      ]
+    },
+    {
+      "shotId": 4,
+      "sceneId": "04_scene",
+      "startSec": 22.57,
+      "endSec": 29.46,
+      "startFrame": 677,
+      "endFrame": 884,
+      "spokenText": "पर नली बंद होते ही भाप फंस जाती है, और अंदर दबाव और तापमान तेजी से बढ़ने लगते हैं। फिर हर कुकर फटता क्यों नहीं?",
+      "colorWorld": 3,
+      "worldKey": "micro",
+      "textMode": "mayank_headlines",
+      "headlineTop": "TRAPPED STEAM",
+      "headlineBottom": "PRESSURE SPIKE",
+      "headlineAccent": "red",
+      "cameraMotion": "push-in toward red danger zone on pressure gauge with slight tremble",
+      "layers": {
+        "bg": "bg_dark_micro_stage.png",
+        "props": ["prop_pressure_gauge.png", "prop_gauge_needle.png"],
+        "overlays": ["KineticHeadline", "OpenLoopPill"]
+      },
+      "causeAndEffect": "Needle sweeps fast into red arc while trembling -> warning vignette pulses + subtle micro camera shake on peak.",
+      "bgmAct": 1,
+      "sfxCues": [
+        { "atSec": 24.4, "file": "sfx/tick.wav", "volume": 0.16, "note": "rapid needle tension" },
+        { "atSec": 26.8, "file": "sfx/heartbeat-low.mp3", "volume": 0.18, "note": "critical red-zone throb" }
+      ]
+    },
+    {
+      "shotId": 5,
+      "sceneId": "05_scene",
+      "startSec": 29.46,
+      "endSec": 36.16,
+      "startFrame": 884,
+      "endFrame": 1085,
+      "spokenText": "यहीं काम आता है हैंडल के नीचे लगा मेटैलिक सेफ्टी प्लग। इसके अंदर एक खास लो मेल्टिंग मेटल एलॉय होता है।",
+      "colorWorld": 1,
+      "worldKey": "reality",
+      "textMode": "mayank_headlines",
+      "headlineTop": "SECRET HERO",
+      "headlineBottom": "SAFETY PLUG",
+      "headlineAccent": "cyan",
+      "cameraMotion": "push-in under handle then reveal macro cutaway cross-section",
+      "layers": {
+        "bg": "bg_handle_underside.png",
+        "props": ["prop_plug_cutaway.png"],
+        "overlays": ["KineticHeadline", "OpenLoopPill"]
+      },
+      "causeAndEffect": "Spotlight sweeps underside safety plug -> cutaway cross-section pops in with spring shadow -> alloy core highlights cyan.",
+      "bgmAct": 1,
+      "sfxCues": [
+        { "atSec": 31.6, "file": "sfx/gold_swipe.wav", "volume": 0.15, "note": "safety plug reveal" },
+        { "atSec": 33.4, "file": "sfx/ui-pop.mp3", "volume": 0.15, "note": "cutaway pop" }
+      ]
+    },
+    {
+      "shotId": 6,
+      "sceneId": "06_scene",
+      "startSec": 36.16,
+      "endSec": 43.76,
+      "startFrame": 1085,
+      "endFrame": 1313,
+      "spokenText": "जैसे ही गर्मी या दबाव सुरक्षित सीमा पार करता है, ये एलॉय खुद पिघलकर बाहर निकल जाता है, और सारी भाप सुरक्षित बाहर बह जाती है।",
+      "colorWorld": 3,
+      "worldKey": "micro",
+      "textMode": "mayank_headlines",
+      "headlineTop": "FAIL-SAFE",
+      "headlineBottom": "MELTS TO SAVE",
+      "headlineAccent": "green",
+      "cameraMotion": "scale 1.08 crop on clip_02_plug_melt_steam.mp4 with smooth relief brighten",
+      "layers": {
+        "bg": "bg_dark_micro_stage.png",
+        "props": [],
+        "clips": ["clip_02_plug_melt_steam.mp4"],
+        "overlays": ["KineticHeadline", "FlowArrowTrack"]
+      },
+      "causeAndEffect": "Alloy melts out and steam vents upward (muted Flow clip) -> green relief arrows show pressure dropping safely.",
+      "bgmAct": 1,
+      "sfxCues": [
+        { "atSec": 39.2, "file": "sfx/air-hiss.mp3", "volume": 0.18, "note": "controlled steam release" },
+        { "atSec": 42.1, "file": "sfx/success-ding.mp3", "volume": 0.14, "note": "safe venting confirmation" }
+      ]
+    },
+    {
+      "shotId": 7,
+      "sceneId": "07_scene",
+      "startSec": 43.76,
+      "endSec": 48.39,
+      "startFrame": 1313,
+      "endFrame": 1452,
+      "spokenText": "कई नए कुकर में ढक्कन के कट से रबर गैस्केट भी बाहर खिसककर बैकअप देती है।",
+      "colorWorld": 1,
+      "worldKey": "reality",
+      "textMode": "mayank_headlines",
+      "headlineTop": "SECOND BACKUP",
+      "headlineBottom": "GASKET RELEASE",
+      "headlineAccent": "green",
+      "cameraMotion": "locked macro crossfade swap normal -> bulged gasket rim",
+      "layers": {
+        "bg": "bg_rim_gasket_normal.png",
+        "props": ["bg_rim_gasket_bulged.png"],
+        "overlays": ["KineticHeadline", "FlowArrowTrack"]
+      },
+      "causeAndEffect": "Locked Layer C state swap pushes black rubber gasket outward from lid notch -> cyan/green airflow arrows vent cleanly.",
+      "bgmAct": 1,
+      "sfxCues": [
+        { "atSec": 46.6, "file": "sfx/relay-snap.mp3", "volume": 0.16, "note": "rubber gasket pop-out" },
+        { "atSec": 47.0, "file": "sfx/air-hiss.mp3", "volume": 0.14, "note": "secondary steam hiss" }
+      ]
+    },
+    {
+      "shotId": 8,
+      "sceneId": "08_scene",
+      "startSec": 48.39,
+      "endSec": 56.01,
+      "startFrame": 1452,
+      "endFrame": 1680,
+      "spokenText": "लेकिन असली खतरा तब होता है, जब प्लग पिघलने पर लोग लोकल दुकान से बीस तीस रुपये वाला नकली प्लग लगवा लेते हैं।",
+      "colorWorld": 2,
+      "worldKey": "mustard",
+      "textMode": "mayank_headlines",
+      "headlineTop": "REAL DANGER",
+      "headlineBottom": "FAKE ₹20 PLUG",
+      "headlineAccent": "red",
+      "cameraMotion": "dramatic push-in to ₹20-30 fake plug on dark-lit mustard studio table",
+      "layers": {
+        "bg": "bg_mustard_table.png",
+        "props": ["prop_20_rupee.png", "prop_fake_plug.png"],
+        "overlays": ["KineticHeadline", "PaperProofCard"]
+      },
+      "causeAndEffect": "Act 2 suspense music enters -> ₹20 note & rough fake plug slam onto tabletop -> dust pulse + warning card highlight.",
+      "bgmAct": 2,
+      "sfxCues": [
+        { "atSec": 48.42, "file": "sfx/sub_boom.wav", "volume": 0.18, "note": "Act 2 tension turn" },
+        { "atSec": 54.62, "file": "sfx/fail_slam.wav", "volume": 0.17, "note": "fake plug emphasis" }
+      ]
+    },
+    {
+      "shotId": 9,
+      "sceneId": "09_scene",
+      "startSec": 56.01,
+      "endSec": 61.84,
+      "startFrame": 1680,
+      "endFrame": 1855,
+      "spokenText": "नकली मेटल सही तापमान पर पिघलता ही नहीं, और सेफ्टी वॉल्व बस एक ठोस ढक्कन बन जाता है।",
+      "colorWorld": 3,
+      "worldKey": "micro",
+      "textMode": "mayank_headlines",
+      "headlineTop": "NEVER MELTS",
+      "headlineBottom": "SEALED BOMB",
+      "headlineAccent": "red",
+      "cameraMotion": "tight zoom into solid fake plug morphing to heavy iron lock",
+      "layers": {
+        "bg": "bg_dark_micro_stage.png",
+        "props": ["prop_fake_plug.png", "prop_red_iron_lock.png"],
+        "overlays": ["KineticHeadline"]
+      },
+      "causeAndEffect": "Heavy red iron lock clamps onto fake plug -> metallic shudder + red danger vignette throb.",
+      "bgmAct": 2,
+      "sfxCues": [
+        { "atSec": 59.8, "file": "sfx/door-lock.mp3", "volume": 0.19, "note": "heavy iron seal lock" },
+        { "atSec": 60.5, "file": "sfx/thermal-rumble.mp3", "volume": 0.16, "note": "trapped heat rumble" }
+      ]
+    },
+    {
+      "shotId": 10,
+      "sceneId": "10_scene",
+      "startSec": 61.84,
+      "endSec": 82.2,
+      "startFrame": 1855,
+      "endFrame": 2466,
+      "spokenText": "इसलिए आज से बस तीन काम याद रखिए। पहला, ढक्कन बंद करने से पहले सीटी की नली रोशनी के सामने रखकर आर पार देखिए। दूसरा, कुकर दो तिहाई से ज्यादा न भरें, दाल चावल में आधा ही रखें। तीसरा, सेफ्टी प्लग पिघले तो समझिए उसने जान बचाई है, हमेशा असली आई एस आई मार्क वाला प्लग ही लगवाइए।",
+      "colorWorld": 4,
+      "worldKey": "proof",
+      "textMode": "mayank_headlines",
+      "headlineTop": "3 SAFETY RULES",
+      "headlineBottom": "CHECK BEFORE USE",
+      "headlineAccent": "green",
+      "cameraMotion": "3 crisp rule beats: window light check -> 2/3 & 1/2 fill gauge -> genuine ISI pack + plug",
+      "layers": {
+        "bg": "bg_sunlit_window.png",
+        "secondaryBg": "bg_mustard_table.png",
+        "props": ["prop_lid_light_check.png", "prop_glass_cooker.png", "prop_isi_plug_pack.png", "prop_isi_plug.png"],
+        "overlays": ["KineticHeadline", "TapedChecklist", "LiquidBeakerMeter"]
+      },
+      "causeAndEffect": "Act 3 hopeful relief enters -> daylight beams through clear steam vent -> fill meter clamps to 2/3 & 1/2 -> ISI plug shines emerald green.",
+      "bgmAct": 3,
+      "sfxCues": [
+        { "atSec": 64.7, "file": "sfx/page-flip.mp3", "volume": 0.16, "note": "rule 1 card" },
+        { "atSec": 70.35, "file": "sfx/pop.mp3", "volume": 0.16, "note": "rule 2 fill line" },
+        { "atSec": 75.3, "file": "sfx/chime.mp3", "volume": 0.16, "note": "rule 3 genuine ISI plug" }
+      ]
+    },
+    {
+      "shotId": 11,
+      "sceneId": "99_outro",
+      "startSec": 82.2,
+      "endSec": 92.02,
+      "startFrame": 2466,
+      "endFrame": 2761,
+      "spokenText": "अभी किचन में जाकर ये छोटा पुर्जा चेक कीजिए, और ये वीडियो परिवार के ग्रुप में अभी भेजिए, आपका एक शेयर किसी के किचन को बड़े हादसे से बचा सकता है।",
+      "colorWorld": 1,
+      "worldKey": "reality",
+      "textMode": "mayank_headlines",
+      "headlineTop": "CHECK TODAY",
+      "headlineBottom": "WARN FAMILY",
+      "headlineAccent": "orange",
+      "cameraMotion": "looping symmetry return to Frame-0 sunlit kitchen cooker -> FAMILY chat share card",
+      "layers": {
+        "bg": "bg_kitchen_stove.png",
+        "props": ["prop_cooker_hero.png"],
+        "overlays": ["KineticHeadline", "ShareOutroStage"]
+      },
+      "causeAndEffect": "Return to Frame-0 bright kitchen -> soft push-in blurs slightly behind dark-mode FAMILY chat sending cooker Frame-0 visual -> blue double-tick lights up.",
+      "bgmAct": 3,
+      "sfxCues": [
+        { "atSec": 84.8, "file": "sfx/notif-pop.mp3", "volume": 0.16, "note": "family chat send pop" },
+        { "atSec": 86.2, "file": "sfx/mouse-click.mp3", "volume": 0.14, "note": "blue double-tick chime" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "videoName": "cooker-safety-plug",
+  "currentSceneId": null,
+  "finalRenderUnlocked": true,
+  "scenes": [
+    {
+      "id": "00_hook",
+      "label": "Hook",
+      "file": "Hook.tsx",
+      "startFrame": 0,
+      "endFrame": 301,
+      "status": "approved",
+      "revisions": 2
+    },
+    {
+      "id": "01_scene",
+      "label": "Scene 1 — Common Myth",
+      "file": "Scene01.tsx",
+      "startFrame": 301,
+      "endFrame": 398,
+      "status": "approved",
+      "revisions": 1
+    },
+    {
+      "id": "02_scene",
+      "label": "Scene 2 — Dal Foam Clog",
+      "file": "Scene02.tsx",
+      "startFrame": 398,
+      "endFrame": 559,
+      "status": "approved",
+      "revisions": 1
+    },
+    {
+      "id": "03_scene",
+      "label": "Scene 3 — 120°C Boil",
+      "file": "Scene03.tsx",
+      "startFrame": 559,
+      "endFrame": 677,
+      "status": "approved",
+      "revisions": 2
+    },
+    {
+      "id": "04_scene",
+      "label": "Scene 4 — Pressure Spike",
+      "file": "Scene04.tsx",
+      "startFrame": 677,
+      "endFrame": 884,
+      "status": "approved",
+      "revisions": 1
+    },
+    {
+      "id": "05_scene",
+      "label": "Scene 5 — Safety Plug Reveal",
+      "file": "Scene05.tsx",
+      "startFrame": 884,
+      "endFrame": 1085,
+      "status": "approved",
+      "revisions": 2
+    },
+    {
+      "id": "06_scene",
+      "label": "Scene 6 — Melt & Steam Release",
+      "file": "Scene06.tsx",
+      "startFrame": 1085,
+      "endFrame": 1313,
+      "status": "approved",
+      "revisions": 2
+    },
+    {
+      "id": "07_scene",
+      "label": "Scene 7 — Rubber Gasket Backup",
+      "file": "Scene07.tsx",
+      "startFrame": 1313,
+      "endFrame": 1452,
+      "status": "approved",
+      "revisions": 1
+    },
+    {
+      "id": "08_scene",
+      "label": "Scene 8 — Fake ₹20 Plug Danger",
+      "file": "Scene08.tsx",
+      "startFrame": 1452,
+      "endFrame": 1680,
+      "status": "approved",
+      "revisions": 2
+    },
+    {
+      "id": "09_scene",
+      "label": "Scene 9 — Solid Sealed Bomb",
+      "file": "Scene09.tsx",
+      "startFrame": 1680,
+      "endFrame": 1855,
+      "status": "approved",
+      "revisions": 1
+    },
+    {
+      "id": "10_scene",
+      "label": "Scene 10 — 3 Safety Rules",
+      "file": "Scene10.tsx",
+      "startFrame": 1855,
+      "endFrame": 2466,
+      "status": "approved",
+      "revisions": 2
+    },
+    {
+      "id": "99_outro",
+      "label": "Outro — Family Share Loop",
+      "file": "Outro.tsx",
+      "startFrame": 2466,
+      "endFrame": 2761,
+      "status": "approved",
+      "revisions": 1
+    }
+  ]
+}

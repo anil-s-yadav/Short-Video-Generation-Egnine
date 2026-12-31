@@ -18,12 +18,10 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const { execFileSync, spawnSync } = require("node:child_process");
+const { findSystemFfmpegBinaries } = require("./lib/media-tools");
 
 const ROOT = path.resolve(__dirname, "..");
-const FFMPEG = path.join(ROOT, "node_modules", "@remotion", "compositor-win32-x64-msvc", "ffmpeg.exe");
-const FFPROBE = path.join(ROOT, "node_modules", "@remotion", "compositor-win32-x64-msvc", "ffprobe.exe");
-const ffmpegBin = fs.existsSync(FFMPEG) ? FFMPEG : "ffmpeg";
-const ffprobeBin = fs.existsSync(FFPROBE) ? FFPROBE : "ffprobe";
+const { ffmpegBin, ffprobeBin } = findSystemFfmpegBinaries(ROOT);
 
 const args = process.argv.slice(2);
 const targetArg = args.find((a) => !a.startsWith("--"));
@@ -45,7 +43,7 @@ const maxPauseSec = getNum("--max-pause=", 0.1);
 const targetPauseSec = Math.min(maxPauseSec, Math.max(0.02, getNum("--target-pause=", 0.08)));
 const noiseDb = getNum("--noise=", -34);
 const rate = Math.min(1.35, Math.max(0.8, getNum("--rate=", 1.2)));
-const fps = getNum("--fps=", 60);
+const fps = getNum("--fps=", 30);
 const safetyPadSec = getNum("--pad=", 0.09);
 const dryRun = args.includes("--dry-run");
 const noMp3 = args.includes("--no-mp3");

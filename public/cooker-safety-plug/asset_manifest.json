@@ -1,0 +1,260 @@
+{
+  "videoName": "cooker-safety-plug",
+  "requiredChecked": 0,
+  "processedRawProps": 12,
+  "assetCount": 23,
+  "assets": {
+    "bg_dark_micro_stage.png": {
+      "type": "plate",
+      "width": 1530,
+      "height": 2720,
+      "aspectRatio": 0.5625,
+      "fileSizeBytes": 7056973,
+      "sha1": "a4363817391f"
+    },
+    "bg_handle_underside.png": {
+      "type": "plate",
+      "width": 1530,
+      "height": 2720,
+      "aspectRatio": 0.5625,
+      "fileSizeBytes": 8174826,
+      "sha1": "7aaf64b3e487"
+    },
+    "bg_kitchen_stove.png": {
+      "type": "plate",
+      "width": 1530,
+      "height": 2720,
+      "aspectRatio": 0.5625,
+      "fileSizeBytes": 7171318,
+      "sha1": "ecf252f5a636"
+    },
+    "bg_mustard_table.png": {
+      "type": "plate",
+      "width": 1530,
+      "height": 2720,
+      "aspectRatio": 0.5625,
+      "fileSizeBytes": 8364578,
+      "sha1": "e5554a1f0aca"
+    },
+    "bg_rim_gasket_bulged.png": {
+      "type": "plate",
+      "width": 1530,
+      "height": 2720,
+      "aspectRatio": 0.5625,
+      "fileSizeBytes": 6800164,
+      "sha1": "d97e664fd1cb"
+    },
+    "bg_rim_gasket_normal.png": {
+      "type": "plate",
+      "width": 1530,
+      "height": 2720,
+      "aspectRatio": 0.5625,
+      "fileSizeBytes": 7077334,
+      "sha1": "eb8d23c922ba"
+    },
+    "bg_sunlit_window.png": {
+      "type": "plate",
+      "width": 1530,
+      "height": 2720,
+      "aspectRatio": 0.5625,
+      "fileSizeBytes": 7954599,
+      "sha1": "e969b6351e21"
+    },
+    "clip_01_dal_foam_clog.mp4": {
+      "type": "clip",
+      "width": 1080,
+      "height": 1920,
+      "aspectRatio": 0.5625,
+      "durationSec": 8.0,
+      "fileSizeBytes": 11258919,
+      "sha1": "d89b902e7506"
+    },
+    "clip_02_plug_melt_steam.mp4": {
+      "type": "clip",
+      "width": 1080,
+      "height": 1920,
+      "aspectRatio": 0.5625,
+      "durationSec": 8.0,
+      "fileSizeBytes": 3369121,
+      "sha1": "0b636ea70768"
+    },
+    "prop_20_rupee.png": {
+      "type": "prop",
+      "width": 500,
+      "height": 218,
+      "aspectRatio": 2.2936,
+      "fileSizeBytes": 287387,
+      "sha1": "9232ab5c4144",
+      "trimOffset": {
+        "left": 0,
+        "top": 0,
+        "origWidth": 500,
+        "origHeight": 218
+      }
+    },
+    "prop_cooker_hero.png": {
+      "type": "prop",
+      "width": 1721,
+      "height": 1322,
+      "aspectRatio": 1.3018,
+      "fileSizeBytes": 2237704,
+      "sha1": "89c3cdd19fb8",
+      "trimOffset": {
+        "left": 164,
+        "top": 378,
+        "origWidth": 2048,
+        "origHeight": 2048
+      }
+    },
+    "prop_fake_plug.png": {
+      "type": "prop",
+      "width": 1242,
+      "height": 1184,
+      "aspectRatio": 1.049,
+      "fileSizeBytes": 2468110,
+      "sha1": "61c5cce7e90a",
+      "trimOffset": {
+        "left": 402,
+        "top": 443,
+        "origWidth": 2048,
+        "origHeight": 2048
+      }
+    },
+    "prop_gauge_needle.png": {
+      "type": "prop",
+      "width": 296,
+      "height": 1733,
+      "aspectRatio": 0.1708,
+      "fileSizeBytes": 511436,
+      "sha1": "80aaf5ac2beb",
+      "trimOffset": {
+        "left": 876,
+        "top": 162,
+        "origWidth": 2048,
+        "origHeight": 2048
+      }
+    },
+    "prop_glass_cooker.png": {
+      "type": "prop",
+      "width": 1651,
+      "height": 1027,
+      "aspectRatio": 1.6076,
+      "fileSizeBytes": 1354599,
+      "sha1": "4d8637f5bd26",
+      "trimOffset": {
+        "left": 251,
+        "top": 591,
+        "origWidth": 2048,
+        "origHeight": 2048
+      }
+    },
+    "prop_isi_plug.png": {
+      "type": "prop",
+      "width": 1344,
+      "height": 1486,
+      "aspectRatio": 0.9044,
+      "fileSizeBytes": 2982165,
+      "sha1": "4512c0b3c31e",
+      "trimOffset": {
+        "left": 352,
+        "top": 290,
+        "origWidth": 2048,
+        "origHeight": 2048
+      }
+    },
+    "prop_isi_plug_pack.png": {
+      "type": "prop",
+      "width": 845,
+      "height": 1420,
+      "aspectRatio": 0.5951,
+      "fileSizeBytes": 1577562,
+      "sha1": "f7235028cc31",
+      "trimOffset": {
+        "left": 602,
+        "top": 314,
+        "origWidth": 2048,
+        "origHeight": 2048
+      }
+    },
+    "prop_lid_light_check.png": {
+      "type": "prop",
+      "width": 1915,
+      "height": 1682,
+      "aspectRatio": 1.1385,
+      "fileSizeBytes": 3833535,
+      "sha1": "44f64d7f70ef",
+      "trimOffset": {
+        "left": 133,
+        "top": 366,
+        "origWidth": 2048,
+        "origHeight": 2048
+      }
+    },
+    "prop_plug_cutaway.png": {
+      "type": "prop",
+      "width": 1338,
+      "height": 1418,
+      "aspectRatio": 0.9436,
+      "fileSizeBytes": 2928672,
+      "sha1": "727a2c94e666",
+      "trimOffset": {
+        "left": 355,
+        "top": 336,
+        "origWidth": 2048,
+        "origHeight": 2048
+      }
+    },
+    "prop_pressure_gauge.png": {
+      "type": "prop",
+      "width": 1704,
+      "height": 1715,
+      "aspectRatio": 0.9936,
+      "fileSizeBytes": 4267442,
+      "sha1": "e90828c70114",
+      "trimOffset": {
+        "left": 172,
+        "top": 170,
+        "origWidth": 2048,
+        "origHeight": 2048
+      }
+    },
+    "prop_red_iron_lock.png": {
+      "type": "prop",
+      "width": 1603,
+      "height": 1666,
+      "aspectRatio": 0.9622,
+      "fileSizeBytes": 4091997,
+      "sha1": "c79510f9b4cc",
+      "trimOffset": {
+        "left": 244,
+        "top": 223,
+        "origWidth": 2048,
+        "origHeight": 2048
+      }
+    },
+    "prop_whistle.png": {
+      "type": "prop",
+      "width": 844,
+      "height": 1240,
+      "aspectRatio": 0.6806,
+      "fileSizeBytes": 1335546,
+      "sha1": "c703b7637863",
+      "trimOffset": {
+        "left": 602,
+        "top": 404,
+        "origWidth": 2048,
+        "origHeight": 2048
+      }
+    },
+    "voice.wav": {
+      "type": "audio",
+      "fileSizeBytes": 4912844,
+      "sha1": "1b63c5663aa7"
+    },
+    "voice_tight.wav": {
+      "type": "audio",
+      "fileSizeBytes": 8833822,
+      "sha1": "a17d43ca0141"
+    }
+  }
+}

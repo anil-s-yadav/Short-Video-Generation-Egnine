@@ -145,7 +145,7 @@ def detect_encoder(ffmpeg_bin: str | None) -> tuple[str, list[str], bool]:
                 if enc == "h264_qsv":
                     return enc, ["-c:v", "h264_qsv", "-preset", "faster", "-global_quality", "24", "-pix_fmt", "nv12"], True
                 if enc == "h264_amf":
-                    return enc, ["-c:v", "h264_amf", "-quality", "balanced", "-qp_i", "23", "-qp_p", "23", "-pix_fmt", "yuv420p"], True
+                    return enc, ["-c:v", "h264_amf", "-usage", "transcoding", "-quality", "speed", "-rc", "cqp", "-qp_i", "23", "-qp_p", "23", "-pix_fmt", "yuv420p"], True
                 if enc == "h264_videotoolbox":
                     return enc, ["-c:v", "h264_videotoolbox", "-q:v", "60", "-pix_fmt", "yuv420p"], True
 
@@ -361,7 +361,7 @@ def build_ffmpeg_filter(job: ClipJob, w: int, h: int, dur: float) -> str:
     if cf:
         parts.append(cf)
 
-    parts.append(f"scale={W}:{H}:flags=bilinear")
+    parts.append(f"scale={W}:{H}:flags=lanczos")
     parts.append(f"fps={job.fps}")
     return ",".join(parts)
 
@@ -392,7 +392,7 @@ def process_one_ffmpeg(job: ClipJob, ffmpeg_bin: str, ffprobe_bin: str, enc_args
             f"trim=start={job.trim_start:.3f}:end={end_sec:.3f},setpts=PTS-STARTPTS,"
             + delogo
             + crop
-            + f"scale={W}:{H}:flags=bilinear,loop=loop=1:size={seg_frames}:start=0,"
+            + f"scale={W}:{H}:flags=lanczos,loop=loop=1:size={seg_frames}:start=0,"
             + f"setpts=(N/({src_fps:.4f}*{job.speed:.4f})/TB),"
             + f"fps={job.fps},trim=duration={job.min_out_sec:.3f}"
         )
@@ -409,7 +409,7 @@ def process_one_ffmpeg(job: ClipJob, ffmpeg_bin: str, ffprobe_bin: str, enc_args
         "-an",
         *enc_args,
         "-g",
-        str(job.fps),
+        str(max(12, job.fps // 2)),
         "-bf",
         "0",
         "-movflags",

@@ -194,10 +194,12 @@ export const ImpactFlash: React.FC<ImpactFlashProps> = ({
   peakOpacity = 0.55,
 }) => {
   const frame = useCurrentFrame();
+  const dur = Math.max(3, durationFrames);
   const rel = frame - atFrame;
-  if (rel < 0 || rel > durationFrames) return null;
+  if (rel < 0 || rel > dur) return null;
 
-  const opacity = interpolate(rel, [0, 2, durationFrames], [0, peakOpacity, 0], {
+  const peakAt = Math.min(2, dur - 1);
+  const opacity = interpolate(rel, [0, peakAt, dur], [0, peakOpacity, 0], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });

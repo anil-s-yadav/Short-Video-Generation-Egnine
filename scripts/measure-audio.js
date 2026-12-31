@@ -1,6 +1,7 @@
-const { execSync, spawnSync } = require("child_process");
+const { execFileSync, spawnSync } = require("child_process");
 const fs = require("fs");
 const path = require("path");
+const { findSystemFfmpegBinaries } = require("./lib/media-tools");
 
 const DEFAULT_MAX_PAUSE_SEC = 0.1;
 
@@ -9,9 +10,13 @@ function measureAudio(audioPath, { maxPauseSec = DEFAULT_MAX_PAUSE_SEC, noiseDb 
     throw new Error(`Audio file not found: ${audioPath}`);
   }
 
+  const rootDir = path.resolve(__dirname, "..");
+  const { ffmpegBin, ffprobeBin } = findSystemFfmpegBinaries(rootDir);
+
   // 1. Exact duration via ffprobe
-  const probeOutput = execSync(
-    `npx remotion ffprobe -v quiet -print_format json -show_format "${audioPath}"`,
+  const probeOutput = execFileSync(
+    ffprobeBin,
+    ["-v", "quiet", "-print_format", "json", "-show_format", audioPath],
     { encoding: "utf-8" }
   );
   const probeData = JSON.parse(probeOutput);
@@ -19,10 +24,8 @@ function measureAudio(audioPath, { maxPauseSec = DEFAULT_MAX_PAUSE_SEC, noiseDb 
 
   // 2. Detect any pause > maxPauseSec (0.10s default) so zero dead air slips through
   const silRes = spawnSync(
-    "npx",
+    ffmpegBin,
     [
-      "remotion",
-      "ffmpeg",
       "-i",
       audioPath,
       "-af",
@@ -31,7 +34,7 @@ function measureAudio(audioPath, { maxPauseSec = DEFAULT_MAX_PAUSE_SEC, noiseDb 
       "null",
       "-",
     ],
-    { encoding: "utf-8", shell: true }
+    { encoding: "utf-8" }
   );
   const silenceLogs = `${silRes.stdout || ""}\n${silRes.stderr || ""}`;
 

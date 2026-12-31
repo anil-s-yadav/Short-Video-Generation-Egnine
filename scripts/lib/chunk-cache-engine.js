@@ -711,8 +711,10 @@ async function runChunkedRender({ root, epConfig, isDraft: forcedDraft = false, 
     customGl: flags.customGl,
     swRender: flags.swRender,
   });
-  const crf = profile.hardwareAcceleration === "disable" ? (isDraft ? 24 : 19) : undefined;
-  const videoBitrate = profile.hardwareAcceleration === "disable" ? undefined : isDraft ? "4M" : "12M";
+  const useCpuX264 = profile.hardwareAcceleration === "disable" && !profile.useCustomHwFfmpeg;
+  const targetBitrate = epConfig.videoBitrate || "12M";
+  const crf = useCpuX264 ? (isDraft ? 24 : 19) : undefined;
+  const videoBitrate = useCpuX264 ? undefined : isDraft ? "4M" : targetBitrate;
   const jpegQuality = isDraft ? 78 : 90;
   const x264Preset = flags.preset || (isDraft ? profile.x264PresetDraft : profile.x264PresetFinal);
 
@@ -804,6 +806,7 @@ async function runChunkedRender({ root, epConfig, isDraft: forcedDraft = false, 
         jpegQuality,
         x264Preset,
         hardwareAcceleration: profile.hardwareAcceleration,
+        videoEncoder: profile.useCustomHwFfmpeg ? profile.preferredEncoder : "bundled",
         sceneId: part.sceneId,
         name: part.sceneName,
         start: part.start,
@@ -928,7 +931,7 @@ async function runChunkedRender({ root, epConfig, isDraft: forcedDraft = false, 
   // Only stage, resolve persistent bundle, & launch Chromium if work needs Chromium
   if (needChromium) {
     console.log(
-      `\n[STAGE] Preparing multi-PC pipeline [tier=${profile.tier}, enc=${profile.preferredEncoder}, hw=${profile.hardwareAcceleration}, preset=${x264Preset}] (${runVideoParts.length} dirty parts, audio=${runAudio}, concurrency=${profile.concurrency}, gl=${profile.glLabel}, ovt=${profile.offthreadVideoThreads})...`
+      `\n[STAGE] Preparing multi-PC pipeline [tier=${profile.tier}, enc=${profile.preferredEncoder}, hw=${profile.hardwareAcceleration}, ffmpeg=${profile.useCustomHwFfmpeg ? "local-gpu" : "bundled"}, preset=${x264Preset}] (${runVideoParts.length} dirty parts, audio=${runAudio}, concurrency=${profile.concurrency}, gl=${profile.glLabel}, ovt=${profile.offthreadVideoThreads})...`
     );
     const stageDir = buildEpisodePublicStage({
       rootDir: root,
@@ -963,7 +966,7 @@ async function runChunkedRender({ root, epConfig, isDraft: forcedDraft = false, 
         jpegQuality,
         pixelFormat: "yuv420p",
         ...(crf !== undefined ? { crf } : { videoBitrate }),
-        ...(profile.hardwareAcceleration === "disable" ? { x264Preset } : {}),
+        ...(useCpuX264 ? { x264Preset } : {}),
         scale: isDraft ? 0.5 : 1,
         concurrency: profile.concurrency,
         chromiumOptions: profile.chromiumOptions,
@@ -991,6 +994,10 @@ async function runChunkedRender({ root, epConfig, isDraft: forcedDraft = false, 
           browser,
           renderOpts,
           cacheDir: CACHE_DIR,
+          hwEncoder: profile.preferredEncoder,
+          hwBinDir: profile.hwBinDir,
+          isDraft,
+          videoBitrate: targetBitrate,
           disableBatchSplit: flags.noBatchSplit,
           onPartDone: (item) => {
             manifest.parts[item.part.id] = {

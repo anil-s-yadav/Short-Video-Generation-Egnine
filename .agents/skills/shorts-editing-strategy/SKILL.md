@@ -16,7 +16,8 @@ Apply these mandatory rules whenever building or editing any Remotion episode in
    - Place ALL critical HUD callouts, badges, counters, and focus props cleanly between **`18%` from top (`y >= 346px`)** and **`28%` from bottom (`y <= 1382px`)**.
    - Keep at least **`12%` margin from the right edge (`right >= 136px`)** so YouTube's Like/Comment/Share buttons never cover text or numbers.
 
-3. **Fast `2–3s` Grounded Cuts & Zero Visual Repetition:**
+3. **Fast `2–3s` Grounded Cuts, Start-With-Motion Hook & Zero Visual Repetition:**
+   - **Start with Motion (`0.0s–2.0s`):** Never open on a static wide establishing shot for `0–2s`. Trigger a quick dynamic zoom (`>= 18–25%` delta), pan, or snappy cut to a tight close-up angle (e.g., steam, spark, key prop) within the first **`0.8–1.2s`** to hook viewers immediately.
    - Never spoil later character poses/assets in the opening `0–2.5s` hook.
    - Cut cleanly every `2–3s` across varied visual subjects (live `clips/*.mp4` B-roll, SVG diagrams, grounded character actions) using hard cuts or brisk `8–10f` `<WhipCut />`, `<GlitchSplit />`, `<ImpactFlash />`, and `<PunchZoom />` (`scale 1.0 → 1.15` push-ins or `1.18 → 1.05` pull-outs).
    - **Grounded Cutout Rule:** Remove artificial neon outer glows (`drop-shadow(0 0 ... red)`) from floor/road cutouts; seat shoes directly onto the road horizon using `<ContactShadow />` + gentle parallax + atmospheric particles/rain in front (`zIndex > cutout`).
