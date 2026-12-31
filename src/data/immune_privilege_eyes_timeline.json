@@ -1,0 +1,2362 @@
+{
+  "slug": "immune-privilege-eyes",
+  "fps": 30,
+  "audioFile": "immune-privilege-eyes/voice_tight.wav",
+  "rawDurationSec": 82.8343,
+  "tightenedUnspedSec": 71.51,
+  "atempo": 1.22,
+  "totalDurationSec": 58.6243,
+  "totalFrames": 1759,
+  "scenes": [
+    {
+      "index": 1,
+      "slug": "clip_01_hook_two_eyes",
+      "mediaType": "video",
+      "mediaPath": "immune-privilege-eyes/processed/clip_01_hook_two_eyes.mp4",
+      "startSec": 0.0,
+      "endSec": 3.6,
+      "durationSec": 3.6,
+      "startFrame": 0,
+      "endFrame": 107,
+      "durationFrames": 108,
+      "text": "चोट सिर्फ एक आंख में लगती है पर इंसान दोनों आंखों से अंधा हो सकता है।"
+    },
+    {
+      "index": 2,
+      "slug": "clip_02_unscratched_eye",
+      "mediaType": "image",
+      "mediaPath": "immune-privilege-eyes/clip_02_unscratched_eye.png",
+      "startSec": 3.6,
+      "endSec": 7.0667,
+      "durationSec": 3.4667,
+      "startFrame": 108,
+      "endFrame": 211,
+      "durationFrames": 104,
+      "text": "दूसरी आंख पर खरोंच तक नहीं, ना कोई इन्फेक्शन—तो उसे अंधा किया किसने?"
+    },
+    {
+      "index": 3,
+      "slug": "clip_03_bodyguard_reveal",
+      "mediaType": "image",
+      "mediaPath": "immune-privilege-eyes/clip_03_bodyguard_reveal.png",
+      "startSec": 7.0667,
+      "endSec": 8.4333,
+      "durationSec": 1.3667,
+      "startFrame": 212,
+      "endFrame": 252,
+      "durationFrames": 41,
+      "text": "आपके अपने ही बॉडीगार्ड ने।"
+    },
+    {
+      "index": 4,
+      "slug": "clip_04_blind_immune_system",
+      "mediaType": "image",
+      "mediaPath": "immune-privilege-eyes/clip_04_blind_immune_system.png",
+      "startSec": 8.4333,
+      "endSec": 11.3333,
+      "durationSec": 2.9,
+      "startFrame": 253,
+      "endFrame": 339,
+      "durationFrames": 87,
+      "text": "क्योंकि आपके इम्यून सिस्टम को पता ही नहीं कि आपकी आंखें मौजूद हैं।"
+    },
+    {
+      "index": 5,
+      "slug": "clip_05_why_hide_eyes",
+      "mediaType": "image",
+      "mediaPath": "immune-privilege-eyes/clip_05_why_hide_eyes.png",
+      "startSec": 11.3333,
+      "endSec": 13.1333,
+      "durationSec": 1.8,
+      "startFrame": 340,
+      "endFrame": 393,
+      "durationFrames": 54,
+      "text": "पर शरीर खुद से अपनी आंखें क्यों छिपाएगा?"
+    },
+    {
+      "index": 6,
+      "slug": "clip_06_heat_swelling_attack",
+      "mediaType": "video",
+      "mediaPath": "immune-privilege-eyes/processed/clip_06_heat_swelling_attack.mp4",
+      "startSec": 13.1333,
+      "endSec": 16.2,
+      "durationSec": 3.0667,
+      "startFrame": 394,
+      "endFrame": 485,
+      "durationFrames": 92,
+      "text": "क्योंकि आपका इम्यून सिस्टम दुश्मन को सूजन और गर्मी से मारता है।"
+    },
+    {
+      "index": 7,
+      "slug": "clip_07_hand_cut_fire",
+      "mediaType": "image",
+      "mediaPath": "immune-privilege-eyes/clip_07_hand_cut_fire.png",
+      "startSec": 16.2,
+      "endSec": 19.0,
+      "durationSec": 2.8,
+      "startFrame": 486,
+      "endFrame": 569,
+      "durationFrames": 84,
+      "text": "हाथ में चोट लगे तो यह सूजन बचा लेती है, जैसे आग पर पानी।"
+    },
+    {
+      "index": 8,
+      "slug": "clip_08_laptop_water",
+      "mediaType": "video",
+      "mediaPath": "immune-privilege-eyes/processed/clip_08_laptop_water.mp4",
+      "startSec": 19.0,
+      "endSec": 22.2,
+      "durationSec": 3.2,
+      "startFrame": 570,
+      "endFrame": 665,
+      "durationFrames": 96,
+      "text": "पर वही पानी चलते लैपटॉप पर डाल दो, तो मशीन हमेशा के लिए खत्म।"
+    },
+    {
+      "index": 9,
+      "slug": "clip_09_retina_damage",
+      "mediaType": "video",
+      "mediaPath": "immune-privilege-eyes/processed/clip_09_retina_damage.mp4",
+      "startSec": 22.2,
+      "endSec": 25.1333,
+      "durationSec": 2.9333,
+      "startFrame": 666,
+      "endFrame": 753,
+      "durationFrames": 88,
+      "text": "आंख का नाजुक पर्दा भी वैसा ही है। सूजन आई, तो रोशनी गई।"
+    },
+    {
+      "index": 10,
+      "slug": "clip_10_thin_wall_privilege",
+      "mediaType": "image",
+      "mediaPath": "immune-privilege-eyes/clip_10_thin_wall_privilege.png",
+      "startSec": 25.1333,
+      "endSec": 31.7333,
+      "durationSec": 6.6,
+      "startFrame": 754,
+      "endFrame": 951,
+      "durationFrames": 198,
+      "text": "इसीलिए शरीर ने आंखों के चारों तरफ एक पतली दीवार बना दी, जहां इम्यून सेल्स की एंट्री ही बंद है। साइंस में इसे इम्यून प्रिविलेज कहते हैं।"
+    },
+    {
+      "index": 11,
+      "slug": "clip_11_wall_shatters",
+      "mediaType": "video",
+      "mediaPath": "immune-privilege-eyes/processed/clip_11_wall_shatters.mp4",
+      "startSec": 31.7333,
+      "endSec": 34.4333,
+      "durationSec": 2.7,
+      "startFrame": 952,
+      "endFrame": 1032,
+      "durationFrames": 81,
+      "text": "पर एक आंख में गहरी चोट लगते ही यह दीवार टूट जाती है।"
+    },
+    {
+      "index": 12,
+      "slug": "clip_12_proteins_leak",
+      "mediaType": "video",
+      "mediaPath": "immune-privilege-eyes/processed/clip_12_proteins_leak.mp4",
+      "startSec": 34.4333,
+      "endSec": 39.6333,
+      "durationSec": 5.2,
+      "startFrame": 1033,
+      "endFrame": 1188,
+      "durationFrames": 156,
+      "text": "आंख के अंदर के प्रोटीन खून में मिल जाते हैं। इम्यून सेल्स ने इन्हें पहले कभी नहीं देखा, तो वह इन्हें खतरनाक दुश्मन समझ लेते हैं।"
+    },
+    {
+      "index": 13,
+      "slug": "clip_13_second_eye_attack",
+      "mediaType": "image",
+      "mediaPath": "immune-privilege-eyes/clip_13_second_eye_attack.png",
+      "startSec": 39.6333,
+      "endSec": 44.1667,
+      "durationSec": 4.5333,
+      "startFrame": 1189,
+      "endFrame": 1324,
+      "durationFrames": 136,
+      "text": "अब वही सेम प्रोटीन आपकी दूसरी स्वस्थ आंख में भी हैं, तो यह सेल्स उसे भी खत्म करने निकल पड़ते हैं।"
+    },
+    {
+      "index": 14,
+      "slug": "clip_14_scariest_twist",
+      "mediaType": "image",
+      "mediaPath": "immune-privilege-eyes/clip_14_scariest_twist.png",
+      "startSec": 44.1667,
+      "endSec": 48.5,
+      "durationSec": 4.3333,
+      "startFrame": 1325,
+      "endFrame": 1454,
+      "durationFrames": 130,
+      "text": "पर सबसे खौफनाक बात? सिम्पैथेटिक ऑप्थैल्मिया का यह दुर्लभ हमला हमेशा तुरंत नहीं होता।"
+    },
+    {
+      "index": 15,
+      "slug": "clip_15_30_years_sleeper",
+      "mediaType": "image",
+      "mediaPath": "immune-privilege-eyes/clip_15_30_years_sleeper.png",
+      "startSec": 48.5,
+      "endSec": 51.6667,
+      "durationSec": 3.1667,
+      "startFrame": 1455,
+      "endFrame": 1549,
+      "durationFrames": 95,
+      "text": "यह दो हफ्ते बाद या तीस साल बाद भी अचानक शुरू हो सकता है।"
+    },
+    {
+      "index": 16,
+      "slug": "clip_16_medicines_ending",
+      "mediaType": "video",
+      "mediaPath": "immune-privilege-eyes/processed/clip_16_medicines_ending.mp4",
+      "startSec": 51.6667,
+      "endSec": 58.6333,
+      "durationSec": 6.9667,
+      "startFrame": 1550,
+      "endFrame": 1758,
+      "durationFrames": 209,
+      "text": "आज दवाइयां इसे रोक सकती हैं। पर जरा सोचिए, आप यह दुनिया सिर्फ इसलिए देख रहे हैं, क्योंकि आपके इम्यून सिस्टम को आज तक आपकी आंखों का पता नहीं चला।"
+    }
+  ],
+  "captions": [
+    {
+      "id": 1,
+      "sceneIndex": 1,
+      "slug": "clip_01_hook_two_eyes",
+      "text": "चोट सिर्फ एक",
+      "startFrame": 0,
+      "endFrame": 28,
+      "words": [
+        {
+          "word": "चोट",
+          "startFrame": 0,
+          "endFrame": 10
+        },
+        {
+          "word": "सिर्फ",
+          "startFrame": 10,
+          "endFrame": 19
+        },
+        {
+          "word": "एक",
+          "startFrame": 19,
+          "endFrame": 28
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "sceneIndex": 1,
+      "slug": "clip_01_hook_two_eyes",
+      "text": "आंख में लगती है",
+      "startFrame": 28,
+      "endFrame": 49,
+      "words": [
+        {
+          "word": "आंख",
+          "startFrame": 28,
+          "endFrame": 33
+        },
+        {
+          "word": "में",
+          "startFrame": 33,
+          "endFrame": 37
+        },
+        {
+          "word": "लगती",
+          "startFrame": 37,
+          "endFrame": 44
+        },
+        {
+          "word": "है",
+          "startFrame": 44,
+          "endFrame": 49
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "sceneIndex": 1,
+      "slug": "clip_01_hook_two_eyes",
+      "text": "पर इंसान",
+      "startFrame": 50,
+      "endFrame": 64,
+      "words": [
+        {
+          "word": "पर",
+          "startFrame": 50,
+          "endFrame": 53
+        },
+        {
+          "word": "इंसान",
+          "startFrame": 53,
+          "endFrame": 64
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "sceneIndex": 1,
+      "slug": "clip_01_hook_two_eyes",
+      "text": "दोनों आंखों से",
+      "startFrame": 64,
+      "endFrame": 88,
+      "words": [
+        {
+          "word": "दोनों",
+          "startFrame": 64,
+          "endFrame": 76
+        },
+        {
+          "word": "आंखों",
+          "startFrame": 76,
+          "endFrame": 83
+        },
+        {
+          "word": "से",
+          "startFrame": 83,
+          "endFrame": 88
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "sceneIndex": 1,
+      "slug": "clip_01_hook_two_eyes",
+      "text": "अंधा हो सकता है।",
+      "startFrame": 88,
+      "endFrame": 106,
+      "words": [
+        {
+          "word": "अंधा",
+          "startFrame": 88,
+          "endFrame": 93
+        },
+        {
+          "word": "हो",
+          "startFrame": 93,
+          "endFrame": 96
+        },
+        {
+          "word": "सकता",
+          "startFrame": 96,
+          "endFrame": 104
+        },
+        {
+          "word": "है।",
+          "startFrame": 104,
+          "endFrame": 106
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "sceneIndex": 2,
+      "slug": "clip_02_unscratched_eye",
+      "text": "दूसरी आंख पर",
+      "startFrame": 110,
+      "endFrame": 128,
+      "words": [
+        {
+          "word": "दूसरी",
+          "startFrame": 110,
+          "endFrame": 118
+        },
+        {
+          "word": "आंख",
+          "startFrame": 118,
+          "endFrame": 123
+        },
+        {
+          "word": "पर",
+          "startFrame": 123,
+          "endFrame": 128
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "sceneIndex": 2,
+      "slug": "clip_02_unscratched_eye",
+      "text": "खरोंच तक नहीं,",
+      "startFrame": 128,
+      "endFrame": 151,
+      "words": [
+        {
+          "word": "खरोंच",
+          "startFrame": 128,
+          "endFrame": 139
+        },
+        {
+          "word": "तक",
+          "startFrame": 139,
+          "endFrame": 142
+        },
+        {
+          "word": "नहीं,",
+          "startFrame": 142,
+          "endFrame": 149
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "sceneIndex": 2,
+      "slug": "clip_02_unscratched_eye",
+      "text": "ना कोई इन्फेक्शन—",
+      "startFrame": 152,
+      "endFrame": 175,
+      "words": [
+        {
+          "word": "ना",
+          "startFrame": 152,
+          "endFrame": 156
+        },
+        {
+          "word": "कोई",
+          "startFrame": 156,
+          "endFrame": 160
+        },
+        {
+          "word": "इन्फेक्शन—",
+          "startFrame": 160,
+          "endFrame": 172
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "sceneIndex": 2,
+      "slug": "clip_02_unscratched_eye",
+      "text": "तो उसे अंधा",
+      "startFrame": 176,
+      "endFrame": 190,
+      "words": [
+        {
+          "word": "तो",
+          "startFrame": 176,
+          "endFrame": 179
+        },
+        {
+          "word": "उसे",
+          "startFrame": 179,
+          "endFrame": 184
+        },
+        {
+          "word": "अंधा",
+          "startFrame": 184,
+          "endFrame": 190
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "sceneIndex": 2,
+      "slug": "clip_02_unscratched_eye",
+      "text": "किया किसने?",
+      "startFrame": 190,
+      "endFrame": 208,
+      "words": [
+        {
+          "word": "किया",
+          "startFrame": 190,
+          "endFrame": 198
+        },
+        {
+          "word": "किसने?",
+          "startFrame": 198,
+          "endFrame": 208
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "sceneIndex": 3,
+      "slug": "clip_03_bodyguard_reveal",
+      "text": "आपके अपने ही",
+      "startFrame": 215,
+      "endFrame": 237,
+      "words": [
+        {
+          "word": "आपके",
+          "startFrame": 215,
+          "endFrame": 225
+        },
+        {
+          "word": "अपने",
+          "startFrame": 225,
+          "endFrame": 233
+        },
+        {
+          "word": "ही",
+          "startFrame": 233,
+          "endFrame": 237
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "sceneIndex": 3,
+      "slug": "clip_03_bodyguard_reveal",
+      "text": "बॉडीगार्ड ने।",
+      "startFrame": 237,
+      "endFrame": 252,
+      "words": [
+        {
+          "word": "बॉडीगार्ड",
+          "startFrame": 237,
+          "endFrame": 241
+        },
+        {
+          "word": "ने।",
+          "startFrame": 238,
+          "endFrame": 252
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "sceneIndex": 4,
+      "slug": "clip_04_blind_immune_system",
+      "text": "क्योंकि आपके इम्यून",
+      "startFrame": 253,
+      "endFrame": 277,
+      "words": [
+        {
+          "word": "क्योंकि",
+          "startFrame": 253,
+          "endFrame": 261
+        },
+        {
+          "word": "आपके",
+          "startFrame": 261,
+          "endFrame": 269
+        },
+        {
+          "word": "इम्यून",
+          "startFrame": 269,
+          "endFrame": 277
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "sceneIndex": 4,
+      "slug": "clip_04_blind_immune_system",
+      "text": "सिस्टम को पता",
+      "startFrame": 277,
+      "endFrame": 296,
+      "words": [
+        {
+          "word": "सिस्टम",
+          "startFrame": 277,
+          "endFrame": 285
+        },
+        {
+          "word": "को",
+          "startFrame": 285,
+          "endFrame": 289
+        },
+        {
+          "word": "पता",
+          "startFrame": 289,
+          "endFrame": 296
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "sceneIndex": 4,
+      "slug": "clip_04_blind_immune_system",
+      "text": "ही नहीं कि",
+      "startFrame": 296,
+      "endFrame": 309,
+      "words": [
+        {
+          "word": "ही",
+          "startFrame": 296,
+          "endFrame": 299
+        },
+        {
+          "word": "नहीं",
+          "startFrame": 299,
+          "endFrame": 305
+        },
+        {
+          "word": "कि",
+          "startFrame": 305,
+          "endFrame": 309
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "sceneIndex": 4,
+      "slug": "clip_04_blind_immune_system",
+      "text": "आपकी आंखें मौजूद हैं।",
+      "startFrame": 309,
+      "endFrame": 339,
+      "words": [
+        {
+          "word": "आपकी",
+          "startFrame": 309,
+          "endFrame": 313
+        },
+        {
+          "word": "आंखें",
+          "startFrame": 310,
+          "endFrame": 325
+        },
+        {
+          "word": "मौजूद",
+          "startFrame": 325,
+          "endFrame": 335
+        },
+        {
+          "word": "हैं।",
+          "startFrame": 335,
+          "endFrame": 339
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "sceneIndex": 5,
+      "slug": "clip_05_why_hide_eyes",
+      "text": "पर शरीर खुद",
+      "startFrame": 341,
+      "endFrame": 361,
+      "words": [
+        {
+          "word": "पर",
+          "startFrame": 341,
+          "endFrame": 345
+        },
+        {
+          "word": "शरीर",
+          "startFrame": 345,
+          "endFrame": 353
+        },
+        {
+          "word": "खुद",
+          "startFrame": 353,
+          "endFrame": 361
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "sceneIndex": 5,
+      "slug": "clip_05_why_hide_eyes",
+      "text": "से अपनी आंखें",
+      "startFrame": 361,
+      "endFrame": 379,
+      "words": [
+        {
+          "word": "से",
+          "startFrame": 361,
+          "endFrame": 367
+        },
+        {
+          "word": "अपनी",
+          "startFrame": 367,
+          "endFrame": 371
+        },
+        {
+          "word": "आंखें",
+          "startFrame": 371,
+          "endFrame": 379
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "sceneIndex": 5,
+      "slug": "clip_05_why_hide_eyes",
+      "text": "क्यों छिपाएगा?",
+      "startFrame": 379,
+      "endFrame": 393,
+      "words": [
+        {
+          "word": "क्यों",
+          "startFrame": 379,
+          "endFrame": 382
+        },
+        {
+          "word": "छिपाएगा?",
+          "startFrame": 382,
+          "endFrame": 393
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "sceneIndex": 6,
+      "slug": "clip_06_heat_swelling_attack",
+      "text": "क्योंकि आपका इम्यून",
+      "startFrame": 396,
+      "endFrame": 419,
+      "words": [
+        {
+          "word": "क्योंकि",
+          "startFrame": 396,
+          "endFrame": 403
+        },
+        {
+          "word": "आपका",
+          "startFrame": 403,
+          "endFrame": 411
+        },
+        {
+          "word": "इम्यून",
+          "startFrame": 411,
+          "endFrame": 419
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "sceneIndex": 6,
+      "slug": "clip_06_heat_swelling_attack",
+      "text": "सिस्टम दुश्मन को",
+      "startFrame": 419,
+      "endFrame": 445,
+      "words": [
+        {
+          "word": "सिस्टम",
+          "startFrame": 419,
+          "endFrame": 428
+        },
+        {
+          "word": "दुश्मन",
+          "startFrame": 428,
+          "endFrame": 440
+        },
+        {
+          "word": "को",
+          "startFrame": 440,
+          "endFrame": 445
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "sceneIndex": 6,
+      "slug": "clip_06_heat_swelling_attack",
+      "text": "सूजन और गर्मी",
+      "startFrame": 445,
+      "endFrame": 472,
+      "words": [
+        {
+          "word": "सूजन",
+          "startFrame": 445,
+          "endFrame": 457
+        },
+        {
+          "word": "और",
+          "startFrame": 457,
+          "endFrame": 463
+        },
+        {
+          "word": "गर्मी",
+          "startFrame": 463,
+          "endFrame": 472
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "sceneIndex": 6,
+      "slug": "clip_06_heat_swelling_attack",
+      "text": "से मारता है।",
+      "startFrame": 472,
+      "endFrame": 485,
+      "words": [
+        {
+          "word": "से",
+          "startFrame": 472,
+          "endFrame": 475
+        },
+        {
+          "word": "मारता",
+          "startFrame": 475,
+          "endFrame": 484
+        },
+        {
+          "word": "है।",
+          "startFrame": 484,
+          "endFrame": 485
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "sceneIndex": 7,
+      "slug": "clip_07_hand_cut_fire",
+      "text": "हाथ में चोट",
+      "startFrame": 487,
+      "endFrame": 501,
+      "words": [
+        {
+          "word": "हाथ",
+          "startFrame": 487,
+          "endFrame": 494
+        },
+        {
+          "word": "में",
+          "startFrame": 494,
+          "endFrame": 497
+        },
+        {
+          "word": "चोट",
+          "startFrame": 497,
+          "endFrame": 501
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "sceneIndex": 7,
+      "slug": "clip_07_hand_cut_fire",
+      "text": "लगे तो यह",
+      "startFrame": 501,
+      "endFrame": 518,
+      "words": [
+        {
+          "word": "लगे",
+          "startFrame": 501,
+          "endFrame": 509
+        },
+        {
+          "word": "तो",
+          "startFrame": 509,
+          "endFrame": 515
+        },
+        {
+          "word": "यह",
+          "startFrame": 515,
+          "endFrame": 518
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "sceneIndex": 7,
+      "slug": "clip_07_hand_cut_fire",
+      "text": "सूजन बचा लेती",
+      "startFrame": 518,
+      "endFrame": 542,
+      "words": [
+        {
+          "word": "सूजन",
+          "startFrame": 518,
+          "endFrame": 527
+        },
+        {
+          "word": "बचा",
+          "startFrame": 527,
+          "endFrame": 536
+        },
+        {
+          "word": "लेती",
+          "startFrame": 536,
+          "endFrame": 542
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "sceneIndex": 7,
+      "slug": "clip_07_hand_cut_fire",
+      "text": "है, जैसे आग",
+      "startFrame": 542,
+      "endFrame": 558,
+      "words": [
+        {
+          "word": "है,",
+          "startFrame": 542,
+          "endFrame": 544
+        },
+        {
+          "word": "जैसे",
+          "startFrame": 551,
+          "endFrame": 553
+        },
+        {
+          "word": "आग",
+          "startFrame": 552,
+          "endFrame": 558
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "sceneIndex": 7,
+      "slug": "clip_07_hand_cut_fire",
+      "text": "पर पानी।",
+      "startFrame": 558,
+      "endFrame": 569,
+      "words": [
+        {
+          "word": "पर",
+          "startFrame": 558,
+          "endFrame": 562
+        },
+        {
+          "word": "पानी।",
+          "startFrame": 562,
+          "endFrame": 569
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "sceneIndex": 8,
+      "slug": "clip_08_laptop_water",
+      "text": "पर वही पानी",
+      "startFrame": 570,
+      "endFrame": 592,
+      "words": [
+        {
+          "word": "पर",
+          "startFrame": 570,
+          "endFrame": 575
+        },
+        {
+          "word": "वही",
+          "startFrame": 575,
+          "endFrame": 583
+        },
+        {
+          "word": "पानी",
+          "startFrame": 583,
+          "endFrame": 592
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "sceneIndex": 8,
+      "slug": "clip_08_laptop_water",
+      "text": "चलते लैपटॉप पर",
+      "startFrame": 592,
+      "endFrame": 615,
+      "words": [
+        {
+          "word": "चलते",
+          "startFrame": 592,
+          "endFrame": 602
+        },
+        {
+          "word": "लैपटॉप",
+          "startFrame": 602,
+          "endFrame": 612
+        },
+        {
+          "word": "पर",
+          "startFrame": 612,
+          "endFrame": 615
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "sceneIndex": 8,
+      "slug": "clip_08_laptop_water",
+      "text": "डाल दो,",
+      "startFrame": 615,
+      "endFrame": 624,
+      "words": [
+        {
+          "word": "डाल",
+          "startFrame": 615,
+          "endFrame": 620
+        },
+        {
+          "word": "दो,",
+          "startFrame": 620,
+          "endFrame": 624
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "sceneIndex": 8,
+      "slug": "clip_08_laptop_water",
+      "text": "तो मशीन हमेशा",
+      "startFrame": 624,
+      "endFrame": 652,
+      "words": [
+        {
+          "word": "तो",
+          "startFrame": 624,
+          "endFrame": 631
+        },
+        {
+          "word": "मशीन",
+          "startFrame": 631,
+          "endFrame": 640
+        },
+        {
+          "word": "हमेशा",
+          "startFrame": 640,
+          "endFrame": 652
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "sceneIndex": 8,
+      "slug": "clip_08_laptop_water",
+      "text": "के लिए खत्म।",
+      "startFrame": 652,
+      "endFrame": 665,
+      "words": [
+        {
+          "word": "के",
+          "startFrame": 652,
+          "endFrame": 654
+        },
+        {
+          "word": "लिए",
+          "startFrame": 654,
+          "endFrame": 658
+        },
+        {
+          "word": "खत्म।",
+          "startFrame": 658,
+          "endFrame": 665
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "sceneIndex": 9,
+      "slug": "clip_09_retina_damage",
+      "text": "आंख का नाजुक",
+      "startFrame": 667,
+      "endFrame": 691,
+      "words": [
+        {
+          "word": "आंख",
+          "startFrame": 667,
+          "endFrame": 675
+        },
+        {
+          "word": "का",
+          "startFrame": 675,
+          "endFrame": 680
+        },
+        {
+          "word": "नाजुक",
+          "startFrame": 680,
+          "endFrame": 691
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "sceneIndex": 9,
+      "slug": "clip_09_retina_damage",
+      "text": "पर्दा भी वैसा",
+      "startFrame": 691,
+      "endFrame": 709,
+      "words": [
+        {
+          "word": "पर्दा",
+          "startFrame": 691,
+          "endFrame": 698
+        },
+        {
+          "word": "भी",
+          "startFrame": 698,
+          "endFrame": 701
+        },
+        {
+          "word": "वैसा",
+          "startFrame": 701,
+          "endFrame": 709
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "sceneIndex": 9,
+      "slug": "clip_09_retina_damage",
+      "text": "ही है।",
+      "startFrame": 709,
+      "endFrame": 715,
+      "words": [
+        {
+          "word": "ही",
+          "startFrame": 709,
+          "endFrame": 711
+        },
+        {
+          "word": "है।",
+          "startFrame": 711,
+          "endFrame": 714
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "sceneIndex": 9,
+      "slug": "clip_09_retina_damage",
+      "text": "सूजन आई,",
+      "startFrame": 716,
+      "endFrame": 730,
+      "words": [
+        {
+          "word": "सूजन",
+          "startFrame": 716,
+          "endFrame": 725
+        },
+        {
+          "word": "आई,",
+          "startFrame": 725,
+          "endFrame": 730
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "sceneIndex": 9,
+      "slug": "clip_09_retina_damage",
+      "text": "तो रोशनी गई।",
+      "startFrame": 730,
+      "endFrame": 752,
+      "words": [
+        {
+          "word": "तो",
+          "startFrame": 730,
+          "endFrame": 737
+        },
+        {
+          "word": "रोशनी",
+          "startFrame": 737,
+          "endFrame": 748
+        },
+        {
+          "word": "गई।",
+          "startFrame": 748,
+          "endFrame": 752
+        }
+      ]
+    },
+    {
+      "id": 39,
+      "sceneIndex": 10,
+      "slug": "clip_10_thin_wall_privilege",
+      "text": "इसीलिए शरीर ने",
+      "startFrame": 755,
+      "endFrame": 778,
+      "words": [
+        {
+          "word": "इसीलिए",
+          "startFrame": 755,
+          "endFrame": 764
+        },
+        {
+          "word": "शरीर",
+          "startFrame": 764,
+          "endFrame": 775
+        },
+        {
+          "word": "ने",
+          "startFrame": 775,
+          "endFrame": 778
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "sceneIndex": 10,
+      "slug": "clip_10_thin_wall_privilege",
+      "text": "आंखों के चारों",
+      "startFrame": 778,
+      "endFrame": 803,
+      "words": [
+        {
+          "word": "आंखों",
+          "startFrame": 778,
+          "endFrame": 787
+        },
+        {
+          "word": "के",
+          "startFrame": 787,
+          "endFrame": 792
+        },
+        {
+          "word": "चारों",
+          "startFrame": 792,
+          "endFrame": 803
+        }
+      ]
+    },
+    {
+      "id": 41,
+      "sceneIndex": 10,
+      "slug": "clip_10_thin_wall_privilege",
+      "text": "तरफ एक पतली",
+      "startFrame": 803,
+      "endFrame": 828,
+      "words": [
+        {
+          "word": "तरफ",
+          "startFrame": 803,
+          "endFrame": 808
+        },
+        {
+          "word": "एक",
+          "startFrame": 808,
+          "endFrame": 818
+        },
+        {
+          "word": "पतली",
+          "startFrame": 818,
+          "endFrame": 828
+        }
+      ]
+    },
+    {
+      "id": 42,
+      "sceneIndex": 10,
+      "slug": "clip_10_thin_wall_privilege",
+      "text": "दीवार बना दी,",
+      "startFrame": 828,
+      "endFrame": 846,
+      "words": [
+        {
+          "word": "दीवार",
+          "startFrame": 828,
+          "endFrame": 837
+        },
+        {
+          "word": "बना",
+          "startFrame": 837,
+          "endFrame": 842
+        },
+        {
+          "word": "दी,",
+          "startFrame": 842,
+          "endFrame": 846
+        }
+      ]
+    },
+    {
+      "id": 43,
+      "sceneIndex": 10,
+      "slug": "clip_10_thin_wall_privilege",
+      "text": "जहां इम्यून सेल्स",
+      "startFrame": 846,
+      "endFrame": 871,
+      "words": [
+        {
+          "word": "जहां",
+          "startFrame": 846,
+          "endFrame": 854
+        },
+        {
+          "word": "इम्यून",
+          "startFrame": 854,
+          "endFrame": 863
+        },
+        {
+          "word": "सेल्स",
+          "startFrame": 863,
+          "endFrame": 871
+        }
+      ]
+    },
+    {
+      "id": 44,
+      "sceneIndex": 10,
+      "slug": "clip_10_thin_wall_privilege",
+      "text": "की एंट्री ही",
+      "startFrame": 871,
+      "endFrame": 887,
+      "words": [
+        {
+          "word": "की",
+          "startFrame": 871,
+          "endFrame": 875
+        },
+        {
+          "word": "एंट्री",
+          "startFrame": 875,
+          "endFrame": 885
+        },
+        {
+          "word": "ही",
+          "startFrame": 885,
+          "endFrame": 887
+        }
+      ]
+    },
+    {
+      "id": 45,
+      "sceneIndex": 10,
+      "slug": "clip_10_thin_wall_privilege",
+      "text": "बंद है।",
+      "startFrame": 887,
+      "endFrame": 896,
+      "words": [
+        {
+          "word": "बंद",
+          "startFrame": 887,
+          "endFrame": 890
+        },
+        {
+          "word": "है।",
+          "startFrame": 890,
+          "endFrame": 896
+        }
+      ]
+    },
+    {
+      "id": 46,
+      "sceneIndex": 10,
+      "slug": "clip_10_thin_wall_privilege",
+      "text": "साइंस में इसे",
+      "startFrame": 896,
+      "endFrame": 917,
+      "words": [
+        {
+          "word": "साइंस",
+          "startFrame": 896,
+          "endFrame": 905
+        },
+        {
+          "word": "में",
+          "startFrame": 905,
+          "endFrame": 910
+        },
+        {
+          "word": "इसे",
+          "startFrame": 910,
+          "endFrame": 917
+        }
+      ]
+    },
+    {
+      "id": 47,
+      "sceneIndex": 10,
+      "slug": "clip_10_thin_wall_privilege",
+      "text": "इम्यून प्रिविलेज कहते हैं।",
+      "startFrame": 917,
+      "endFrame": 951,
+      "words": [
+        {
+          "word": "इम्यून",
+          "startFrame": 917,
+          "endFrame": 928
+        },
+        {
+          "word": "प्रिविलेज",
+          "startFrame": 928,
+          "endFrame": 940
+        },
+        {
+          "word": "कहते",
+          "startFrame": 940,
+          "endFrame": 948
+        },
+        {
+          "word": "हैं।",
+          "startFrame": 948,
+          "endFrame": 951
+        }
+      ]
+    },
+    {
+      "id": 48,
+      "sceneIndex": 11,
+      "slug": "clip_11_wall_shatters",
+      "text": "पर एक आंख",
+      "startFrame": 952,
+      "endFrame": 967,
+      "words": [
+        {
+          "word": "पर",
+          "startFrame": 952,
+          "endFrame": 955
+        },
+        {
+          "word": "एक",
+          "startFrame": 955,
+          "endFrame": 962
+        },
+        {
+          "word": "आंख",
+          "startFrame": 962,
+          "endFrame": 967
+        }
+      ]
+    },
+    {
+      "id": 49,
+      "sceneIndex": 11,
+      "slug": "clip_11_wall_shatters",
+      "text": "में गहरी चोट",
+      "startFrame": 967,
+      "endFrame": 987,
+      "words": [
+        {
+          "word": "में",
+          "startFrame": 967,
+          "endFrame": 971
+        },
+        {
+          "word": "गहरी",
+          "startFrame": 977,
+          "endFrame": 980
+        },
+        {
+          "word": "चोट",
+          "startFrame": 980,
+          "endFrame": 987
+        }
+      ]
+    },
+    {
+      "id": 50,
+      "sceneIndex": 11,
+      "slug": "clip_11_wall_shatters",
+      "text": "लगते ही यह",
+      "startFrame": 987,
+      "endFrame": 1006,
+      "words": [
+        {
+          "word": "लगते",
+          "startFrame": 987,
+          "endFrame": 995
+        },
+        {
+          "word": "ही",
+          "startFrame": 995,
+          "endFrame": 1000
+        },
+        {
+          "word": "यह",
+          "startFrame": 1000,
+          "endFrame": 1006
+        }
+      ]
+    },
+    {
+      "id": 51,
+      "sceneIndex": 11,
+      "slug": "clip_11_wall_shatters",
+      "text": "दीवार टूट जाती है।",
+      "startFrame": 1006,
+      "endFrame": 1032,
+      "words": [
+        {
+          "word": "दीवार",
+          "startFrame": 1006,
+          "endFrame": 1015
+        },
+        {
+          "word": "टूट",
+          "startFrame": 1015,
+          "endFrame": 1021
+        },
+        {
+          "word": "जाती",
+          "startFrame": 1021,
+          "endFrame": 1030
+        },
+        {
+          "word": "है।",
+          "startFrame": 1030,
+          "endFrame": 1032
+        }
+      ]
+    },
+    {
+      "id": 52,
+      "sceneIndex": 12,
+      "slug": "clip_12_proteins_leak",
+      "text": "आंख के अंदर",
+      "startFrame": 1034,
+      "endFrame": 1051,
+      "words": [
+        {
+          "word": "आंख",
+          "startFrame": 1034,
+          "endFrame": 1042
+        },
+        {
+          "word": "के",
+          "startFrame": 1042,
+          "endFrame": 1045
+        },
+        {
+          "word": "अंदर",
+          "startFrame": 1045,
+          "endFrame": 1051
+        }
+      ]
+    },
+    {
+      "id": 53,
+      "sceneIndex": 12,
+      "slug": "clip_12_proteins_leak",
+      "text": "के प्रोटीन खून",
+      "startFrame": 1051,
+      "endFrame": 1071,
+      "words": [
+        {
+          "word": "के",
+          "startFrame": 1051,
+          "endFrame": 1054
+        },
+        {
+          "word": "प्रोटीन",
+          "startFrame": 1054,
+          "endFrame": 1063
+        },
+        {
+          "word": "खून",
+          "startFrame": 1063,
+          "endFrame": 1071
+        }
+      ]
+    },
+    {
+      "id": 54,
+      "sceneIndex": 12,
+      "slug": "clip_12_proteins_leak",
+      "text": "में मिल जाते",
+      "startFrame": 1071,
+      "endFrame": 1087,
+      "words": [
+        {
+          "word": "में",
+          "startFrame": 1071,
+          "endFrame": 1076
+        },
+        {
+          "word": "मिल",
+          "startFrame": 1076,
+          "endFrame": 1078
+        },
+        {
+          "word": "जाते",
+          "startFrame": 1078,
+          "endFrame": 1087
+        }
+      ]
+    },
+    {
+      "id": 55,
+      "sceneIndex": 12,
+      "slug": "clip_12_proteins_leak",
+      "text": "हैं। इम्यून सेल्स",
+      "startFrame": 1087,
+      "endFrame": 1103,
+      "words": [
+        {
+          "word": "हैं।",
+          "startFrame": 1087,
+          "endFrame": 1091
+        },
+        {
+          "word": "इम्यून",
+          "startFrame": 1088,
+          "endFrame": 1098
+        },
+        {
+          "word": "सेल्स",
+          "startFrame": 1098,
+          "endFrame": 1103
+        }
+      ]
+    },
+    {
+      "id": 56,
+      "sceneIndex": 12,
+      "slug": "clip_12_proteins_leak",
+      "text": "ने इन्हें पहले",
+      "startFrame": 1103,
+      "endFrame": 1119,
+      "words": [
+        {
+          "word": "ने",
+          "startFrame": 1103,
+          "endFrame": 1108
+        },
+        {
+          "word": "इन्हें",
+          "startFrame": 1108,
+          "endFrame": 1111
+        },
+        {
+          "word": "पहले",
+          "startFrame": 1112,
+          "endFrame": 1119
+        }
+      ]
+    },
+    {
+      "id": 57,
+      "sceneIndex": 12,
+      "slug": "clip_12_proteins_leak",
+      "text": "कभी नहीं देखा,",
+      "startFrame": 1119,
+      "endFrame": 1137,
+      "words": [
+        {
+          "word": "कभी",
+          "startFrame": 1119,
+          "endFrame": 1125
+        },
+        {
+          "word": "नहीं",
+          "startFrame": 1125,
+          "endFrame": 1128
+        },
+        {
+          "word": "देखा,",
+          "startFrame": 1128,
+          "endFrame": 1135
+        }
+      ]
+    },
+    {
+      "id": 58,
+      "sceneIndex": 12,
+      "slug": "clip_12_proteins_leak",
+      "text": "तो वह इन्हें",
+      "startFrame": 1138,
+      "endFrame": 1148,
+      "words": [
+        {
+          "word": "तो",
+          "startFrame": 1138,
+          "endFrame": 1141
+        },
+        {
+          "word": "वह",
+          "startFrame": 1141,
+          "endFrame": 1144
+        },
+        {
+          "word": "इन्हें",
+          "startFrame": 1144,
+          "endFrame": 1147
+        }
+      ]
+    },
+    {
+      "id": 59,
+      "sceneIndex": 12,
+      "slug": "clip_12_proteins_leak",
+      "text": "खतरनाक दुश्मन समझ",
+      "startFrame": 1149,
+      "endFrame": 1179,
+      "words": [
+        {
+          "word": "खतरनाक",
+          "startFrame": 1149,
+          "endFrame": 1163
+        },
+        {
+          "word": "दुश्मन",
+          "startFrame": 1163,
+          "endFrame": 1172
+        },
+        {
+          "word": "समझ",
+          "startFrame": 1172,
+          "endFrame": 1179
+        }
+      ]
+    },
+    {
+      "id": 60,
+      "sceneIndex": 12,
+      "slug": "clip_12_proteins_leak",
+      "text": "लेते हैं।",
+      "startFrame": 1179,
+      "endFrame": 1188,
+      "words": [
+        {
+          "word": "लेते",
+          "startFrame": 1179,
+          "endFrame": 1187
+        },
+        {
+          "word": "हैं।",
+          "startFrame": 1187,
+          "endFrame": 1188
+        }
+      ]
+    },
+    {
+      "id": 61,
+      "sceneIndex": 13,
+      "slug": "clip_13_second_eye_attack",
+      "text": "अब वही सेम",
+      "startFrame": 1189,
+      "endFrame": 1211,
+      "words": [
+        {
+          "word": "अब",
+          "startFrame": 1189,
+          "endFrame": 1195
+        },
+        {
+          "word": "वही",
+          "startFrame": 1195,
+          "endFrame": 1201
+        },
+        {
+          "word": "सेम",
+          "startFrame": 1201,
+          "endFrame": 1211
+        }
+      ]
+    },
+    {
+      "id": 62,
+      "sceneIndex": 13,
+      "slug": "clip_13_second_eye_attack",
+      "text": "प्रोटीन आपकी दूसरी",
+      "startFrame": 1211,
+      "endFrame": 1246,
+      "words": [
+        {
+          "word": "प्रोटीन",
+          "startFrame": 1211,
+          "endFrame": 1222
+        },
+        {
+          "word": "आपकी",
+          "startFrame": 1222,
+          "endFrame": 1234
+        },
+        {
+          "word": "दूसरी",
+          "startFrame": 1234,
+          "endFrame": 1246
+        }
+      ]
+    },
+    {
+      "id": 63,
+      "sceneIndex": 13,
+      "slug": "clip_13_second_eye_attack",
+      "text": "स्वस्थ आंख में",
+      "startFrame": 1246,
+      "endFrame": 1264,
+      "words": [
+        {
+          "word": "स्वस्थ",
+          "startFrame": 1246,
+          "endFrame": 1255
+        },
+        {
+          "word": "आंख",
+          "startFrame": 1255,
+          "endFrame": 1259
+        },
+        {
+          "word": "में",
+          "startFrame": 1259,
+          "endFrame": 1264
+        }
+      ]
+    },
+    {
+      "id": 64,
+      "sceneIndex": 13,
+      "slug": "clip_13_second_eye_attack",
+      "text": "भी हैं,",
+      "startFrame": 1264,
+      "endFrame": 1271,
+      "words": [
+        {
+          "word": "भी",
+          "startFrame": 1264,
+          "endFrame": 1267
+        },
+        {
+          "word": "हैं,",
+          "startFrame": 1267,
+          "endFrame": 1269
+        }
+      ]
+    },
+    {
+      "id": 65,
+      "sceneIndex": 13,
+      "slug": "clip_13_second_eye_attack",
+      "text": "तो यह सेल्स",
+      "startFrame": 1272,
+      "endFrame": 1288,
+      "words": [
+        {
+          "word": "तो",
+          "startFrame": 1272,
+          "endFrame": 1274
+        },
+        {
+          "word": "यह",
+          "startFrame": 1274,
+          "endFrame": 1278
+        },
+        {
+          "word": "सेल्स",
+          "startFrame": 1278,
+          "endFrame": 1288
+        }
+      ]
+    },
+    {
+      "id": 66,
+      "sceneIndex": 13,
+      "slug": "clip_13_second_eye_attack",
+      "text": "उसे भी खत्म",
+      "startFrame": 1288,
+      "endFrame": 1303,
+      "words": [
+        {
+          "word": "उसे",
+          "startFrame": 1288,
+          "endFrame": 1294
+        },
+        {
+          "word": "भी",
+          "startFrame": 1294,
+          "endFrame": 1295
+        },
+        {
+          "word": "खत्म",
+          "startFrame": 1294,
+          "endFrame": 1298
+        }
+      ]
+    },
+    {
+      "id": 67,
+      "sceneIndex": 13,
+      "slug": "clip_13_second_eye_attack",
+      "text": "करने निकल पड़ते हैं।",
+      "startFrame": 1304,
+      "endFrame": 1324,
+      "words": [
+        {
+          "word": "करने",
+          "startFrame": 1304,
+          "endFrame": 1310
+        },
+        {
+          "word": "निकल",
+          "startFrame": 1310,
+          "endFrame": 1315
+        },
+        {
+          "word": "पड़ते",
+          "startFrame": 1319,
+          "endFrame": 1322
+        },
+        {
+          "word": "हैं।",
+          "startFrame": 1322,
+          "endFrame": 1324
+        }
+      ]
+    },
+    {
+      "id": 68,
+      "sceneIndex": 14,
+      "slug": "clip_14_scariest_twist",
+      "text": "पर सबसे खौफनाक",
+      "startFrame": 1325,
+      "endFrame": 1351,
+      "words": [
+        {
+          "word": "पर",
+          "startFrame": 1325,
+          "endFrame": 1330
+        },
+        {
+          "word": "सबसे",
+          "startFrame": 1330,
+          "endFrame": 1340
+        },
+        {
+          "word": "खौफनाक",
+          "startFrame": 1340,
+          "endFrame": 1351
+        }
+      ]
+    },
+    {
+      "id": 69,
+      "sceneIndex": 14,
+      "slug": "clip_14_scariest_twist",
+      "text": "बात? सिम्पैथेटिक ऑप्थैल्मिया",
+      "startFrame": 1351,
+      "endFrame": 1390,
+      "words": [
+        {
+          "word": "बात?",
+          "startFrame": 1351,
+          "endFrame": 1357
+        },
+        {
+          "word": "सिम्पैथेटिक",
+          "startFrame": 1357,
+          "endFrame": 1377
+        },
+        {
+          "word": "ऑप्थैल्मिया",
+          "startFrame": 1377,
+          "endFrame": 1390
+        }
+      ]
+    },
+    {
+      "id": 70,
+      "sceneIndex": 14,
+      "slug": "clip_14_scariest_twist",
+      "text": "का यह दुर्लभ",
+      "startFrame": 1390,
+      "endFrame": 1408,
+      "words": [
+        {
+          "word": "का",
+          "startFrame": 1390,
+          "endFrame": 1394
+        },
+        {
+          "word": "यह",
+          "startFrame": 1394,
+          "endFrame": 1398
+        },
+        {
+          "word": "दुर्लभ",
+          "startFrame": 1398,
+          "endFrame": 1408
+        }
+      ]
+    },
+    {
+      "id": 71,
+      "sceneIndex": 14,
+      "slug": "clip_14_scariest_twist",
+      "text": "हमला हमेशा तुरंत",
+      "startFrame": 1408,
+      "endFrame": 1442,
+      "words": [
+        {
+          "word": "हमला",
+          "startFrame": 1408,
+          "endFrame": 1418
+        },
+        {
+          "word": "हमेशा",
+          "startFrame": 1418,
+          "endFrame": 1432
+        },
+        {
+          "word": "तुरंत",
+          "startFrame": 1432,
+          "endFrame": 1442
+        }
+      ]
+    },
+    {
+      "id": 72,
+      "sceneIndex": 14,
+      "slug": "clip_14_scariest_twist",
+      "text": "नहीं होता।",
+      "startFrame": 1442,
+      "endFrame": 1453,
+      "words": [
+        {
+          "word": "नहीं",
+          "startFrame": 1442,
+          "endFrame": 1447
+        },
+        {
+          "word": "होता।",
+          "startFrame": 1447,
+          "endFrame": 1453
+        }
+      ]
+    },
+    {
+      "id": 73,
+      "sceneIndex": 15,
+      "slug": "clip_15_30_years_sleeper",
+      "text": "यह दो हफ्ते",
+      "startFrame": 1457,
+      "endFrame": 1474,
+      "words": [
+        {
+          "word": "यह",
+          "startFrame": 1457,
+          "endFrame": 1460
+        },
+        {
+          "word": "दो",
+          "startFrame": 1460,
+          "endFrame": 1465
+        },
+        {
+          "word": "हफ्ते",
+          "startFrame": 1465,
+          "endFrame": 1474
+        }
+      ]
+    },
+    {
+      "id": 74,
+      "sceneIndex": 15,
+      "slug": "clip_15_30_years_sleeper",
+      "text": "बाद या तीस",
+      "startFrame": 1474,
+      "endFrame": 1501,
+      "words": [
+        {
+          "word": "बाद",
+          "startFrame": 1474,
+          "endFrame": 1481
+        },
+        {
+          "word": "या",
+          "startFrame": 1481,
+          "endFrame": 1491
+        },
+        {
+          "word": "तीस",
+          "startFrame": 1491,
+          "endFrame": 1501
+        }
+      ]
+    },
+    {
+      "id": 75,
+      "sceneIndex": 15,
+      "slug": "clip_15_30_years_sleeper",
+      "text": "साल बाद भी",
+      "startFrame": 1501,
+      "endFrame": 1519,
+      "words": [
+        {
+          "word": "साल",
+          "startFrame": 1501,
+          "endFrame": 1508
+        },
+        {
+          "word": "बाद",
+          "startFrame": 1508,
+          "endFrame": 1513
+        },
+        {
+          "word": "भी",
+          "startFrame": 1513,
+          "endFrame": 1519
+        }
+      ]
+    },
+    {
+      "id": 76,
+      "sceneIndex": 15,
+      "slug": "clip_15_30_years_sleeper",
+      "text": "अचानक शुरू हो",
+      "startFrame": 1519,
+      "endFrame": 1540,
+      "words": [
+        {
+          "word": "अचानक",
+          "startFrame": 1519,
+          "endFrame": 1531
+        },
+        {
+          "word": "शुरू",
+          "startFrame": 1531,
+          "endFrame": 1537
+        },
+        {
+          "word": "हो",
+          "startFrame": 1537,
+          "endFrame": 1540
+        }
+      ]
+    },
+    {
+      "id": 77,
+      "sceneIndex": 15,
+      "slug": "clip_15_30_years_sleeper",
+      "text": "सकता है।",
+      "startFrame": 1540,
+      "endFrame": 1548,
+      "words": [
+        {
+          "word": "सकता",
+          "startFrame": 1540,
+          "endFrame": 1546
+        },
+        {
+          "word": "है।",
+          "startFrame": 1546,
+          "endFrame": 1548
+        }
+      ]
+    },
+    {
+      "id": 78,
+      "sceneIndex": 16,
+      "slug": "clip_16_medicines_ending",
+      "text": "आज दवाइयां इसे",
+      "startFrame": 1551,
+      "endFrame": 1573,
+      "words": [
+        {
+          "word": "आज",
+          "startFrame": 1551,
+          "endFrame": 1557
+        },
+        {
+          "word": "दवाइयां",
+          "startFrame": 1557,
+          "endFrame": 1568
+        },
+        {
+          "word": "इसे",
+          "startFrame": 1570,
+          "endFrame": 1573
+        }
+      ]
+    },
+    {
+      "id": 79,
+      "sceneIndex": 16,
+      "slug": "clip_16_medicines_ending",
+      "text": "रोक सकती हैं।",
+      "startFrame": 1573,
+      "endFrame": 1589,
+      "words": [
+        {
+          "word": "रोक",
+          "startFrame": 1573,
+          "endFrame": 1578
+        },
+        {
+          "word": "सकती",
+          "startFrame": 1578,
+          "endFrame": 1586
+        },
+        {
+          "word": "हैं।",
+          "startFrame": 1586,
+          "endFrame": 1587
+        }
+      ]
+    },
+    {
+      "id": 80,
+      "sceneIndex": 16,
+      "slug": "clip_16_medicines_ending",
+      "text": "पर जरा सोचिए,",
+      "startFrame": 1590,
+      "endFrame": 1609,
+      "words": [
+        {
+          "word": "पर",
+          "startFrame": 1590,
+          "endFrame": 1594
+        },
+        {
+          "word": "जरा",
+          "startFrame": 1594,
+          "endFrame": 1598
+        },
+        {
+          "word": "सोचिए,",
+          "startFrame": 1598,
+          "endFrame": 1609
+        }
+      ]
+    },
+    {
+      "id": 81,
+      "sceneIndex": 16,
+      "slug": "clip_16_medicines_ending",
+      "text": "आप यह दुनिया",
+      "startFrame": 1609,
+      "endFrame": 1631,
+      "words": [
+        {
+          "word": "आप",
+          "startFrame": 1609,
+          "endFrame": 1619
+        },
+        {
+          "word": "यह",
+          "startFrame": 1619,
+          "endFrame": 1622
+        },
+        {
+          "word": "दुनिया",
+          "startFrame": 1622,
+          "endFrame": 1631
+        }
+      ]
+    },
+    {
+      "id": 82,
+      "sceneIndex": 16,
+      "slug": "clip_16_medicines_ending",
+      "text": "सिर्फ इसलिए देख",
+      "startFrame": 1631,
+      "endFrame": 1656,
+      "words": [
+        {
+          "word": "सिर्फ",
+          "startFrame": 1631,
+          "endFrame": 1637
+        },
+        {
+          "word": "इसलिए",
+          "startFrame": 1637,
+          "endFrame": 1651
+        },
+        {
+          "word": "देख",
+          "startFrame": 1651,
+          "endFrame": 1656
+        }
+      ]
+    },
+    {
+      "id": 83,
+      "sceneIndex": 16,
+      "slug": "clip_16_medicines_ending",
+      "text": "रहे हैं,",
+      "startFrame": 1656,
+      "endFrame": 1663,
+      "words": [
+        {
+          "word": "रहे",
+          "startFrame": 1656,
+          "endFrame": 1661
+        },
+        {
+          "word": "हैं,",
+          "startFrame": 1661,
+          "endFrame": 1663
+        }
+      ]
+    },
+    {
+      "id": 84,
+      "sceneIndex": 16,
+      "slug": "clip_16_medicines_ending",
+      "text": "क्योंकि आपके इम्यून",
+      "startFrame": 1663,
+      "endFrame": 1685,
+      "words": [
+        {
+          "word": "क्योंकि",
+          "startFrame": 1663,
+          "endFrame": 1671
+        },
+        {
+          "word": "आपके",
+          "startFrame": 1671,
+          "endFrame": 1678
+        },
+        {
+          "word": "इम्यून",
+          "startFrame": 1678,
+          "endFrame": 1685
+        }
+      ]
+    },
+    {
+      "id": 85,
+      "sceneIndex": 16,
+      "slug": "clip_16_medicines_ending",
+      "text": "सिस्टम को आज",
+      "startFrame": 1685,
+      "endFrame": 1707,
+      "words": [
+        {
+          "word": "सिस्टम",
+          "startFrame": 1685,
+          "endFrame": 1693
+        },
+        {
+          "word": "को",
+          "startFrame": 1693,
+          "endFrame": 1700
+        },
+        {
+          "word": "आज",
+          "startFrame": 1700,
+          "endFrame": 1707
+        }
+      ]
+    },
+    {
+      "id": 86,
+      "sceneIndex": 16,
+      "slug": "clip_16_medicines_ending",
+      "text": "तक आपकी आंखों",
+      "startFrame": 1707,
+      "endFrame": 1729,
+      "words": [
+        {
+          "word": "तक",
+          "startFrame": 1707,
+          "endFrame": 1715
+        },
+        {
+          "word": "आपकी",
+          "startFrame": 1715,
+          "endFrame": 1722
+        },
+        {
+          "word": "आंखों",
+          "startFrame": 1722,
+          "endFrame": 1729
+        }
+      ]
+    },
+    {
+      "id": 87,
+      "sceneIndex": 16,
+      "slug": "clip_16_medicines_ending",
+      "text": "का पता नहीं चला।",
+      "startFrame": 1729,
+      "endFrame": 1758,
+      "words": [
+        {
+          "word": "का",
+          "startFrame": 1729,
+          "endFrame": 1737
+        },
+        {
+          "word": "पता",
+          "startFrame": 1737,
+          "endFrame": 1744
+        },
+        {
+          "word": "नहीं",
+          "startFrame": 1744,
+          "endFrame": 1751
+        },
+        {
+          "word": "चला।",
+          "startFrame": 1751,
+          "endFrame": 1758
+        }
+      ]
+    }
+  ]
+}

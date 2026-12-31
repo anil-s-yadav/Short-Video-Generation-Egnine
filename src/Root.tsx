@@ -93,6 +93,9 @@ import { SLEEP_IN_CAR_FPS, SLEEP_IN_CAR_TOTAL_FRAMES } from "./config/timeline";
 import { OutcomeBiasShepherdShort } from "./scenes/outcome-bias-shepherd/OutcomeBiasShepherdShort";
 import { OutcomeBiasShepherdThumb } from "./scenes/outcome-bias-shepherd/OutcomeBiasShepherdThumb";
 import outcomeBiasShepherdTimeline from "./data/outcome_bias_shepherd_timeline.json";
+import { ImmunePrivilegeEyes } from "./scenes/immune-privilege-eyes/ImmunePrivilegeEyes";
+import { ImmunePrivilegeEyesThumb } from "./scenes/immune-privilege-eyes/ImmunePrivilegeEyesThumb";
+import immunePrivilegeEyesTimeline from "./data/immune_privilege_eyes_timeline.json";
 // __AUTO_EPISODE_IMPORTS__
 
 export const RemotionRoot: React.FC = () => {
@@ -105,6 +108,21 @@ export const RemotionRoot: React.FC = () => {
   return (
     <>
       {/* __AUTO_EPISODES__ */}
+      {/* --- Seinen Anime Science-Thriller: Immune Privilege Eyes (1080x1920, 30fps) --- */}
+      <Composition
+        id="ImmunePrivilegeEyes"
+        component={ImmunePrivilegeEyes}
+        durationInFrames={immunePrivilegeEyesTimeline.totalFrames}
+        fps={immunePrivilegeEyesTimeline.fps}
+        width={1080}
+        height={1920}
+      />
+      <Still
+        id="ImmunePrivilegeEyesThumb"
+        component={ImmunePrivilegeEyesThumb}
+        width={1080}
+        height={1920}
+      />
       {/* --- Storybook 3D: Outcome Bias / Shepherd & Guard Dog (1080x1920, 30fps) --- */}
       <Composition
         id="OutcomeBiasShepherdShort"

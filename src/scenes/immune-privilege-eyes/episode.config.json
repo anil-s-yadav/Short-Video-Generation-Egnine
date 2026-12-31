@@ -1,0 +1,122 @@
+{
+  "slug": "immune-privilege-eyes",
+  "fps": 30,
+  "totalFrames": 1759,
+  "compositionId": "ImmunePrivilegeEyes",
+  "thumbId": "ImmunePrivilegeEyesThumb",
+  "outFile": "immune-privilege-eyes-final.mp4",
+  "scenes": [
+    {
+      "id": 1,
+      "name": "Scene01",
+      "clip": "immune-privilege-eyes/processed/clip_01_hook_two_eyes.mp4",
+      "start": 0,
+      "end": 107
+    },
+    {
+      "id": 2,
+      "name": "Scene02",
+      "clip": "immune-privilege-eyes/clip_02_unscratched_eye.png",
+      "start": 108,
+      "end": 211
+    },
+    {
+      "id": 3,
+      "name": "Scene03",
+      "clip": "immune-privilege-eyes/clip_03_bodyguard_reveal.png",
+      "start": 212,
+      "end": 252
+    },
+    {
+      "id": 4,
+      "name": "Scene04",
+      "clip": "immune-privilege-eyes/clip_04_blind_immune_system.png",
+      "start": 253,
+      "end": 339
+    },
+    {
+      "id": 5,
+      "name": "Scene05",
+      "clip": "immune-privilege-eyes/clip_05_why_hide_eyes.png",
+      "start": 340,
+      "end": 393
+    },
+    {
+      "id": 6,
+      "name": "Scene06",
+      "clip": "immune-privilege-eyes/processed/clip_06_heat_swelling_attack.mp4",
+      "start": 394,
+      "end": 485
+    },
+    {
+      "id": 7,
+      "name": "Scene07",
+      "clip": "immune-privilege-eyes/clip_07_hand_cut_fire.png",
+      "start": 486,
+      "end": 569
+    },
+    {
+      "id": 8,
+      "name": "Scene08",
+      "clip": "immune-privilege-eyes/processed/clip_08_laptop_water.mp4",
+      "start": 570,
+      "end": 665
+    },
+    {
+      "id": 9,
+      "name": "Scene09",
+      "clip": "immune-privilege-eyes/processed/clip_09_retina_damage.mp4",
+      "start": 666,
+      "end": 753
+    },
+    {
+      "id": 10,
+      "name": "Scene10",
+      "clip": "immune-privilege-eyes/clip_10_thin_wall_privilege.png",
+      "start": 754,
+      "end": 951
+    },
+    {
+      "id": 11,
+      "name": "Scene11",
+      "clip": "immune-privilege-eyes/processed/clip_11_wall_shatters.mp4",
+      "start": 952,
+      "end": 1032
+    },
+    {
+      "id": 12,
+      "name": "Scene12",
+      "clip": "immune-privilege-eyes/processed/clip_12_proteins_leak.mp4",
+      "start": 1033,
+      "end": 1188
+    },
+    {
+      "id": 13,
+      "name": "Scene13",
+      "clip": "immune-privilege-eyes/clip_13_second_eye_attack.png",
+      "start": 1189,
+      "end": 1324
+    },
+    {
+      "id": 14,
+      "name": "Scene14",
+      "clip": "immune-privilege-eyes/clip_14_scariest_twist.png",
+      "start": 1325,
+      "end": 1454
+    },
+    {
+      "id": 15,
+      "name": "Scene15",
+      "clip": "immune-privilege-eyes/clip_15_30_years_sleeper.png",
+      "start": 1455,
+      "end": 1549
+    },
+    {
+      "id": 16,
+      "name": "Scene16",
+      "clip": "immune-privilege-eyes/processed/clip_16_medicines_ending.mp4",
+      "start": 1550,
+      "end": 1758
+    }
+  ]
+}
